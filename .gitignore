@@ -172,4 +172,4 @@ youtube-transcript/
 library/.system/
 
 # gstack plugin (installed separately, symlinked by install.sh)
-library/gstack
+library/gstack.claude/settings.local.json

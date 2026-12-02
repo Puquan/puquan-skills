@@ -1,0 +1,537 @@
+{
+  "upstreams": {
+    "mattpocock": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "branch": "main",
+      "author": "Matt Pocock",
+      "license": "MIT",
+      "url": "https://github.com/mattpocock/skills",
+      "skills_roots": [
+        "skills/engineering",
+        "skills/productivity"
+      ],
+      "last_scanned_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+    },
+    "emilkowalski": {
+      "repo": "https://github.com/emilkowalski/skills.git",
+      "branch": "main",
+      "author": "Emil Kowalski",
+      "license": "MIT",
+      "url": "https://github.com/emilkowalski/skills",
+      "skills_roots": [
+        "skills"
+      ],
+      "last_scanned_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95"
+    },
+    "cursor-pstack": {
+      "repo": "https://github.com/cursor/plugins.git",
+      "branch": "main",
+      "author": "Lauren Tan (poteto) / Cursor",
+      "license": "MIT",
+      "url": "https://github.com/cursor/plugins/tree/main/pstack",
+      "skills_roots": [
+        "pstack/skills"
+      ],
+      "last_scanned_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a"
+    },
+    "tw93-waza": {
+      "repo": "https://github.com/tw93/Waza.git",
+      "branch": "main",
+      "author": "Tw93",
+      "license": "MIT",
+      "url": "https://github.com/tw93/Waza",
+      "skills_roots": [
+        "skills"
+      ],
+      "last_scanned_sha": "b944ba7b815f0c6fec21049e42e7d16efb2da565"
+    },
+    "chrome-web-guidance": {
+      "repo": "https://github.com/googlechrome/modern-web-guidance.git",
+      "branch": "main",
+      "author": "Google Chrome",
+      "license": "Apache-2.0",
+      "url": "https://github.com/googlechrome/modern-web-guidance",
+      "skills_roots": [
+        "skills"
+      ],
+      "last_scanned_sha": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6"
+    },
+    "everyinc-ce": {
+      "repo": "https://github.com/EveryInc/compound-engineering-plugin.git",
+      "branch": "main",
+      "author": "EveryInc",
+      "license": "MIT",
+      "url": "https://github.com/EveryInc/compound-engineering-plugin",
+      "skills_roots": [
+        "skills"
+      ],
+      "last_scanned_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45"
+    }
+  },
+  "skills": {
+    "break-ui": {
+      "local_path": "skills/frontend/break-ui",
+      "invocation": "user",
+      "relationship": "customized-fork",
+      "local_customizations": "Set disable-model-invocation: true; pruned description; removed Initial Response boilerplate and dangling references to uninstalled sibling skills.",
+      "sources": [
+        {
+          "upstream": "emilkowalski",
+          "paths": [
+            "skills/break-ui"
+          ],
+          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "code-review": {
+      "local_path": "skills/engineering/code-review",
+      "invocation": "model",
+      "relationship": "customized-fork",
+      "local_customizations": "Wired on-demand relative pointers to ../comment-audit/SKILL.md and ../test-audit/SKILL.md in Step 3 & 4 when diffs touch comments, suppressions, or tests.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/code-review"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "codebase-design": {
+      "local_path": "skills/engineering/codebase-design",
+      "invocation": "model",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Direct copy from mattpocock/skills.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/codebase-design"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "comment-audit": {
+      "local_path": "skills/engineering/comment-audit",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Synthesized from Matt Pocock's comment-ratchet workflow (tweet 2123798388227403983) and pstack's no-comments + comment-sicko agent. Set disable-model-invocation: true; split Diff Mode vs. Ratchet Mode; broadened public API doc exemptions across TS/Rust/Go/Python; tightened guilty suppression checks.",
+      "sources": [
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/no-comments",
+            "pstack/agents/comment-sicko.md"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "decision-examples": {
+      "local_path": "skills/productivity/decision-examples",
+      "invocation": "model",
+      "relationship": "local-original",
+      "local_customizations": "Original local skill for translating abstract architectural tradeoffs into concrete scenarios.",
+      "sources": []
+    },
+    "diagnosing-bugs": {
+      "local_path": "skills/engineering/diagnosing-bugs",
+      "invocation": "model",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Direct copy from mattpocock/skills.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/diagnosing-bugs"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "domain-modeling": {
+      "local_path": "skills/engineering/domain-modeling",
+      "invocation": "model",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Direct copy from mattpocock/skills.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/domain-modeling"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "emil-design-eng": {
+      "local_path": "skills/frontend/emil-design-eng",
+      "invocation": "model",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Pruned always-loaded description to 24 words; removed Initial Response boilerplate; folded core multi-element choreography rules (one entrance per container, Lead/Support/Decoration roles, simultaneous directional exits, reduced-motion collapse) from skills/choreograph into ## Stagger & Choreography.",
+      "sources": [
+        {
+          "upstream": "emilkowalski",
+          "paths": [
+            "skills/emil-design-eng",
+            "skills/choreograph"
+          ],
+          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "grill-me": {
+      "local_path": "skills/productivity/grill-me",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Inlined mattpocock/grilling design-tree rounds and fused ce-brainstorm's codebase-first grounding, lightweight short-circuit, and explicit handoff menu (/puquan-plan, /to-tickets, /puquan-work).",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/productivity/grill-me",
+            "skills/productivity/grilling"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        },
+        {
+          "upstream": "everyinc-ce",
+          "paths": [
+            "skills/ce-brainstorm"
+          ],
+          "last_synced_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "grill-with-docs": {
+      "local_path": "skills/engineering/grill-with-docs",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Inlined mattpocock/grilling alongside calling domain-modeling, plus ce-brainstorm grounding and lightweight exit.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/grill-with-docs",
+            "skills/productivity/grilling"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        },
+        {
+          "upstream": "everyinc-ce",
+          "paths": [
+            "skills/ce-brainstorm"
+          ],
+          "last_synced_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "interrogate": {
+      "local_path": "skills/engineering/interrogate",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Standalone synthesis of pstack's interrogate, arena (parallel isolated subagents & lead verification), and in-your-own-words (intent restatement). Removed dependency on pstack-models.mdc and arena; added harness-adaptive ask_user panel/model selection, orthogonal-angle red-team seats, and a dedicated Plan & Architecture Design proof bar.",
+      "sources": [
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/interrogate",
+            "pstack/skills/arena",
+            "pstack/skills/in-your-own-words"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "mobile-native": {
+      "local_path": "skills/frontend/mobile-native",
+      "invocation": "user",
+      "relationship": "customized-fork",
+      "local_customizations": "Set disable-model-invocation: true; pruned description; removed Initial Response boilerplate and dangling sibling references.",
+      "sources": [
+        {
+          "upstream": "emilkowalski",
+          "paths": [
+            "skills/mobile-native"
+          ],
+          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "modern-web-guidance": {
+      "local_path": "skills/frontend/modern-web-guidance",
+      "invocation": "model",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Tracks GoogleChrome/modern-web-guidance (skills/modern-web-guidance).",
+      "sources": [
+        {
+          "upstream": "chrome-web-guidance",
+          "paths": [
+            "skills/modern-web-guidance"
+          ],
+          "last_synced_sha": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "pick-ui-library": {
+      "local_path": "skills/frontend/pick-ui-library",
+      "invocation": "user",
+      "relationship": "customized-fork",
+      "local_customizations": "Removed Initial Response boilerplate; kept disable-model-invocation: true.",
+      "sources": [
+        {
+          "upstream": "emilkowalski",
+          "paths": [
+            "skills/pick-ui-library"
+          ],
+          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "pr": {
+      "local_path": "skills/engineering/pr",
+      "invocation": "model",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Direct copy from mattpocock/skills.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/pr"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "prototype": {
+      "local_path": "skills/frontend/prototype",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Primary base from emilkowalski/skills/prototype (+ PICKER.md); removed Initial Response and dangling sibling references; incorporated dev-only route guard (NODE_ENV !== 'production') and hybrid variant promotion (`keep <A> with <B>'s <trait>`) inspired by mattpocock/skills/engineering/prototype/UI.md.",
+      "sources": [
+        {
+          "upstream": "emilkowalski",
+          "paths": [
+            "skills/prototype"
+          ],
+          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+          "last_synced_at": "2026-12-02"
+        },
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/prototype"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "puquan-plan": {
+      "local_path": "skills/engineering/puquan-plan",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Renamed to puquan-plan to avoid built-in /plan collisions. Synthesizes ce-plan's 3-tier sizing (Chat Brief / Architect Sketch / Durable docs/plans/*.md), pstack/architect's two-shape comparison, and mattpocock/to-spec's testing seams & non-goals.",
+      "sources": [
+        {
+          "upstream": "everyinc-ce",
+          "paths": [
+            "skills/ce-plan"
+          ],
+          "last_synced_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
+          "last_synced_at": "2026-12-02"
+        },
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/architect"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        },
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/to-spec"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "puquan-work": {
+      "local_path": "skills/engineering/puquan-work",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs; switches automatically between inline Vertical-Slice TDD and parallel worktree subagents; wires ../test-audit/SKILL.md and ../comment-audit/SKILL.md alongside code-review.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/implement-spec",
+            "skills/engineering/implement",
+            "skills/engineering/tdd"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        },
+        {
+          "upstream": "everyinc-ce",
+          "paths": [
+            "skills/ce-work"
+          ],
+          "last_synced_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
+          "last_synced_at": "2026-12-02"
+        },
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/tdd"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "reframe": {
+      "local_path": "skills/productivity/reframe",
+      "invocation": "user",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Direct copy from cursor/plugins pstack/skills/reframe.",
+      "sources": [
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/reframe"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "setup-matt-pocock-skills": {
+      "local_path": "skills/engineering/setup-matt-pocock-skills",
+      "invocation": "user",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Direct copy from mattpocock/skills.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/setup-matt-pocock-skills"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "sharpen": {
+      "local_path": "skills/productivity/sharpen",
+      "invocation": "user",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Direct copy from cursor/plugins pstack/skills/sharpen.",
+      "sources": [
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/sharpen"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "test-audit": {
+      "local_path": "skills/engineering/test-audit",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Synthesized from Matt Pocock's audit-ratchet pattern and pstack's principle-test-behavior-not-implementation (two-edit test). Set disable-model-invocation: true; split Diff Mode vs. Ratchet Mode; added co-located test discovery (*.test.*, *_test.go, #[cfg(test)]); protected last-guard rewrites.",
+      "sources": [
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/principle-test-behavior-not-implementation",
+            "pstack/skills/tdd"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "to-tickets": {
+      "local_path": "skills/engineering/to-tickets",
+      "invocation": "user",
+      "relationship": "customized-fork",
+      "local_customizations": "Adapted from mattpocock/to-tickets to accept docs/plans/*.md, parent issues, or chat context, link source plans in ticket bodies, and hand off directly to /puquan-work #id1 #id2.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/engineering/to-tickets"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "unslop": {
+      "local_path": "skills/productivity/unslop",
+      "invocation": "user",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Synthesized from cursor/plugins pstack/skills/unslop (stable rule IDs, surgical density) and tw93/Waza skills/write (Voice > Rules, Material Gate, zh/en prose craft, surface modes, deterministic gate.py). Set disable-model-invocation: true; added Slides & PPTX surface.",
+      "sources": [
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/unslop"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        },
+        {
+          "upstream": "tw93-waza",
+          "paths": [
+            "skills/write"
+          ],
+          "last_synced_sha": "b944ba7b815f0c6fec21049e42e7d16efb2da565",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
+    "writing-for-agents": {
+      "local_path": "skills/productivity/writing-for-agents",
+      "invocation": "model",
+      "relationship": "upstream-mirror",
+      "local_customizations": "Direct copy from mattpocock/skills.",
+      "sources": [
+        {
+          "upstream": "mattpocock",
+          "paths": [
+            "skills/productivity/writing-for-agents"
+          ],
+          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

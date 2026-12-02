@@ -1,0 +1,40 @@
+---
+name: puquan-work
+description: Execute an issue (#123 / URL), multiple tickets (#133 #144), a docs/plans/ file, or a chat brief end-to-end with Vertical-Slice TDD and mandatory code-review.
+disable-model-invocation: true
+---
+
+# Puquan Work
+
+Execute concrete engineering work from any structured entry point through local verification and review. Never negotiate away settled requirements; surface real blockers explicitly.
+
+## Step 1: Input Triage & Workspace Safety
+
+1. **Resolve the input**:
+   - **Single or multiple Issues (`#133`, `#144`, GitHub/Linear URLs)**: fetch each issue's full body and comments via the repo's tracker (`gh issue view`, Linear, or local ticket files). Also read any linked `docs/plans/*.md` or parent issue for context, and parse `Blocked by` edges.
+   - **Durable Plan (`docs/plans/*.md`)**: read the plan and extract its Vertical-Slice Task Units and dependency edges.
+   - **Chat brief / direct prompt**: use the agreed scope from conversation without re-planning.
+2. **Branch safety**: check `git status` and current branch. Never write directly on the default branch (`main`/`master`) unless the user explicitly directed that in this session; create or switch to a feature/integration branch. Do not absorb unrelated pre-existing dirty files into your commits.
+
+## Step 2: Pick Execution Mode (Adaptive)
+
+- **Inline Mode** (single issue, small task, or strictly sequential chain): execute directly on the feature branch slice by slice using the **Vertical-Slice TDD Loop** below.
+- **Parallel Worktree Mode** (multiple independent issues such as `/puquan-work #133 #144`, or a multi-unit plan with an open parallel frontier):
+  1. Create an **integration branch** (and optionally a draft PR once the first unit merges if the repo closes work via PRs).
+  2. Maintain the dependency frontier: for each unblocked unit/ticket, spawn a fresh-context **implementer subagent** in its own isolated `git worktree` / branch based on the integration branch. Pass sparse context pointers (issue/plan path, `GLOSSARY.md`/ADRs, prior relevant commits) plus the **Vertical-Slice TDD Loop** below.
+  3. As each implementer finishes, merge its branch into the integration branch (resolving conflicts cleanly) and unblock downstream frontier tickets until every ticket is complete.
+  4. Clean up all temporary implementer worktrees at the end.
+
+## Vertical-Slice TDD Loop (Applies to Every Unit)
+
+- **Test at public seams**: identify the public interface / seam first (consult `codebase-design` if module boundaries are unclear) and follow `GLOSSARY.md` / ADRs. Every test must pass the two-edit bar in [`../test-audit/SKILL.md`](../test-audit/SKILL.md): fail when observable behavior breaks, survive when internals change.
+- **One vertical slice at a time (Red -> Green)**: write one focused failing test with expected values derived from the spec/issue (not recomputed by code under test), confirm it fails for the right reason, then write the minimal implementation to turn it green. Repeat slice by slice; never batch horizontal tests up front.
+- **Prefer no test over a bad test**: if a behavior cannot be unit-tested without brittle mocks or heavy harness churn, skip adding a bad test and run the closest executable verification (integration test, CLI/script repro, browser check) and record before/after evidence.
+- **Zero comment rot**: follow [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md) exemptions; never leave tautologies, workaround excuses, or unverified lint/type suppressions.
+- **Scoped commits**: commit only files owned by the completed unit (`git add <owned-files>`), never blind `git add -A` when unrelated changes exist.
+
+## Step 3: Quality Gate & Delivery
+
+1. Run the relevant test suite, typecheck, and linter on the full branch changes.
+2. Run `code-review` against the base branch (its Standards axis automatically loads [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md) and [`../test-audit/SKILL.md`](../test-audit/SKILL.md) when comments or tests changed). Fix all verified issues and re-run checks.
+3. Clean up any temporary worktrees. Report: completed issues/units, branch name, verification commands and results, and review outcome. If the user asked for a PR, use the `pr` skill to write the body (including `Closes #<id>` for completed issues).

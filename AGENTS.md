@@ -1,0 +1,4 @@
+- After adding, renaming, moving, or deleting a skill, run `./scripts/link-skills.sh --clean` so global symlinks in `~/.agents/skills` and `~/.claude/skills` stay valid.
+- Register every published skill in `upstreams.json`, the top-level `README.md`, and its bucket `README.md`.
+- `.agents/skills/` holds repo-only maintenance skills (e.g. `/sync-upstreams`); they are never published or linked globally.
+- Skills that link each other by relative path (e.g. `code-review` -> `../comment-audit/SKILL.md`) must stay in the same bucket.
