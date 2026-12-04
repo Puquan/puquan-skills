@@ -31,7 +31,7 @@ Present the proposed breakdown as a numbered list showing **Title**, **Blocked b
 
 ### 4. Publish Tickets
 
-Check the repo's configured tracker (from `/setup-matt-pocock-skills` in `docs/agents/issue-tracker.md`, or detect `gh` / Linear / ask the user if unconfigured):
+Check the repo's configured tracker (from `/setup-repo` in `docs/agents/issue-tracker.md`, or detect `gh` / Linear / ask the user if unconfigured):
 
 - **Real issue tracker (GitHub, Linear, etc.)**: publish one issue per ticket in dependency order (blockers first) so `Blocked by` references real issue IDs. Link the source `docs/plans/*.md` path or parent issue in each ticket body, and apply the `ready-for-agent` label unless told otherwise. Never close or overwrite the parent issue.
 - **Local files (fallback or when requested)**: write one file per ticket under `.scratch/<slug>/issues/<NN>-<ticket-slug>.md` in dependency order.

@@ -1,11 +1,11 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Build domain language and maintain architecture decisions. Use for glossary or ADR work, and when design, planning, implementation, or review settles, replaces, or conflicts with a consequential architecture decision.
 ---
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Build the project's shared vocabulary and preserve the reasoning behind consequential decisions. This discipline applies in any workflow, not only during a design interview.
 
 ## File structure
 
@@ -16,6 +16,8 @@ Most repos have a single context:
 ├── GLOSSARY.md
 ├── docs/
 │   └── adr/
+│       ├── README.md
+│       ├── template.md
 │       ├── 0001-event-sourced-orders.md
 │       └── 0002-postgres-for-write-model.md
 └── src/
@@ -37,7 +39,9 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Respect an established project layout. Setup may seed `README.md` and `template.md` without creating a numbered ADR. Otherwise create files lazily: a glossary when the first term is resolved, an ADR directory when the first decision needs recording.
+
+Before writing, read the repo's `docs/agents/domain.md`, the relevant ADR root's `README.md`, and its `template.md` when present. Project-local rules and format take precedence over the bundled references.
 
 ## During the session
 
@@ -57,18 +61,42 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### Update GLOSSARY.md inline
+### Update the glossary inline
 
 When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+`GLOSSARY.md` is devoid of implementation details. It is not a spec, scratch pad, or repository for implementation decisions.
 
-### Offer ADRs sparingly
+## Capture architecture decisions
 
-Only offer to create an ADR when all three are true:
+### Trigger on the decision, not the workflow
 
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
+Watch for decisions during clarification, planning, implementation, review, and setup. A new plan, an implementation constraint, or a review finding can reveal a decision just as readily as a design interview.
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+Record an ADR only when all three are true:
+
+1. **Hard to reverse:** the cost of changing your mind later is meaningful.
+2. **Surprising without context:** a future reader will wonder why the project works this way.
+3. **The result of a real tradeoff:** genuine alternatives were considered and rejected for specific reasons.
+
+If any condition is missing, skip the ADR. A routine bug fix, obvious best practice, or local implementation choice does not qualify.
+
+### Draft from evidence
+
+Use explicit user choices, approved specs, commit or PR records, and observed constraints. Mark the record `Accepted` only when an authoritative project source approved the decision; otherwise use `Proposed` and report what needs approval.
+
+For an existing project, record new decisions as they occur. Backfill an old decision only when evidence establishes its actual context and rationale. Code shape alone establishes current behavior, not historical intent.
+
+Use the project's `docs/adr/template.md` when present. Otherwise use the appropriate bundled template: [English](./references/adr/template.md) or [Chinese](./references/adr/template-zh.md), matching the repo's documentation language. The project's `docs/adr/README.md` owns any local maintenance variations.
+
+### Replace rather than accumulate revisions
+
+When a decision changes, create the next ADR with `Supersedes: ADR-XXXX`. Explain the old direction and the evidence for replacing it, update references, and delete the superseded file after the replacement is recorded. Git retains the history.
+
+Do not append dated revisions that force readers to reconcile obsolete and current decisions. If the project explicitly requires immutable ADRs, follow its local README and mark the old record superseded instead.
+
+When code conflicts with an ADR, surface the conflict rather than silently rewriting either side. Determine whether the implementation drifted or the decision changed, then fix the code or record the replacement decision.
+
+### Keep enforcement visible
+
+When a type, lint, test, CI check, runtime guard, or script protects the decision, name it in `Enforcement` (`执行保障` in the Chinese template). If no mechanism exists, say so. Convert mechanically enforceable prose into tooling when that change is within the task's scope; the ADR retains only the reasoning and remaining judgment.

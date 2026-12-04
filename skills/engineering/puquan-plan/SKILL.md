@@ -16,6 +16,8 @@ Read the named files, issue, or conversation context (plus `GLOSSARY.md` and rel
 - **Tier 2 (Architect Sketch, Medium)**: crosses modules or has a real interface/data-shape decision, without needing a multi-phase project doc. Trace every touched system, sketch **two genuinely different shapes** (types, signatures, module boundaries), pick the one where each piece of state has one owner and callers need to know least (consult `codebase-design` if module depth/seams are tricky), and confirm with the user. Save to `docs/plans/` only if requested.
 - **Tier 3 (Durable Plan, Large / Risky / Explicit Doc Request)**: multi-phase work, touches high-risk surfaces (auth, payments, migrations, concurrency, public APIs), will be split into issues, or the user asks for a plan document. Continue to Step 2 and write a file under `docs/plans/YYYY-MM-DD-<slug>.md` (or the repo's existing plans directory if one already exists).
 
+At every tier, when a chosen shape meets the ADR bar, call the Skill tool with `domain-modeling` before finalizing the design. An agent recommendation without user or project approval stays `Proposed`; an unresolved consequential decision remains an explicit open question.
+
 If key product behavior (WHAT) is still ambiguous, ask focused blocking questions one round at a time (or suggest `/grill-me` if the scope is wide open) before locking the plan.
 
 ## Step 2: Compose the Durable Plan (Tier 3)

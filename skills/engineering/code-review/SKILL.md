@@ -10,7 +10,7 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+The issue tracker should have been provided to you. If not, tell the user to run `/setup-repo`.
 
 ## Process
 
@@ -59,6 +59,8 @@ Check the diff for two additional rot surfaces and load their criteria on demand
 
 - **Comments & suppressions**: if the diff adds comments or lint/type suppressions (`@ts-ignore`, `eslint-disable`, `# noqa`, `#[allow]`), read [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md) (Exemptions + Phase 1) and include those classification rules (`Tautology`, `Stale`, `Excuse`, ungrounded `Constraint`, guilty `Suppression`) in the Standards sub-agent prompt.
 - **Tests**: if the diff adds or modifies tests, read [`../test-audit/SKILL.md`](../test-audit/SKILL.md) (Phase 1) and include its two-edit behavior check (`Tautology`, `Change Detector`, `Excuse`, `Skeleton`) in the Standards sub-agent prompt.
+- **Decision records**: read the ADR rules and records relevant to the diff. Report code that contradicts an accepted ADR, or a newly settled decision that meets the repo's ADR bar without the required record. Review remains read-only; the caller can invoke `domain-modeling` to resolve accepted findings.
+- **Repeated mistakes**: distinguish a first finding from recurrence across independent work units, commits, PRs, or sessions; retries within one task do not qualify. If a rule already exists, report whether its enforcement is missing, bypassed, or too broad. For a new rule, cite `correct` as a non-blocking proposal path. Review never introduces project policy, a check, or a baseline.
 
 ### 4. Spawn both sub-agents in parallel
 

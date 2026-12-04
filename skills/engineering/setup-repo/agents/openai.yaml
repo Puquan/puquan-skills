@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Repo"
+  short_description: "Set up a new or existing repo for the full agent workflow"
+policy:
+  allow_implicit_invocation: false

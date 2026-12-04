@@ -117,11 +117,27 @@
         }
       ]
     },
+    "correct": {
+      "local_path": "skills/engineering/correct",
+      "invocation": "model",
+      "relationship": "customized-fork",
+      "local_customizations": "Expanded pstack/correct with independent-work-unit recurrence evidence, read-only nonblocking automatic diagnosis, explicit implementation authority, tiered proposals, native rollout semantics, per-rule strict graduation, fail-closed and anti-gaming verification, and lightweight documentation without trend state.",
+      "sources": [
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/correct"
+          ],
+          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "last_synced_at": "2026-12-02"
+        }
+      ]
+    },
     "comment-audit": {
       "local_path": "skills/engineering/comment-audit",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Synthesized from Matt Pocock's comment-ratchet workflow (tweet 2123798388227403983) and pstack's no-comments + comment-sicko agent. Set disable-model-invocation: true; split Diff Mode vs. Ratchet Mode; broadened public API doc exemptions across TS/Rust/Go/Python; tightened guilty suppression checks.",
+      "local_customizations": "Synthesized from Matt Pocock's comment-ratchet workflow (tweet 2123798388227403983) and pstack's no-comments + comment-sicko agent. Set disable-model-invocation: true; separated scan, cleanup, enforcement scope, and policy status; added full-clean, strict, ratchet, and production-follow-up paths; centralized enforcement details in correct; removed lines-shed estimates.",
       "sources": [
         {
           "upstream": "cursor-pstack",
@@ -160,8 +176,8 @@
     "domain-modeling": {
       "local_path": "skills/engineering/domain-modeling",
       "invocation": "model",
-      "relationship": "upstream-mirror",
-      "local_customizations": "Direct copy from mattpocock/skills.",
+      "relationship": "customized-fork",
+      "local_customizations": "Expanded ADR capture beyond design interviews into planning, implementation, and review; added evidence-based acceptance, replacement instead of appended revisions, project-local templates, enforcement tracking, and bundled English/Chinese ADR guidance under references/adr/.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -428,11 +444,11 @@
         }
       ]
     },
-    "setup-matt-pocock-skills": {
-      "local_path": "skills/engineering/setup-matt-pocock-skills",
+    "setup-repo": {
+      "local_path": "skills/engineering/setup-repo",
       "invocation": "user",
-      "relationship": "upstream-mirror",
-      "local_customizations": "Direct copy from mattpocock/skills.",
+      "relationship": "customized-fork",
+      "local_customizations": "Renamed from setup-matt-pocock-skills and expanded into a comprehensive new/existing repo setup: AGENTS/README baselines, stack-derived quality gates and CI, workflow routing, issue tracking, and English/Chinese ADR seeding from domain-modeling/references/adr/.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -464,7 +480,7 @@
       "local_path": "skills/engineering/test-audit",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Synthesized from Matt Pocock's audit-ratchet pattern and pstack's principle-test-behavior-not-implementation (two-edit test). Set disable-model-invocation: true; split Diff Mode vs. Ratchet Mode; added co-located test discovery (*.test.*, *_test.go, #[cfg(test)]); protected last-guard rewrites.",
+      "local_customizations": "Synthesized from Matt Pocock's audit-ratchet pattern and pstack's principle-test-behavior-not-implementation (two-edit test). Set disable-model-invocation: true; separated scan, cleanup, enforcement scope, and policy status; added full-clean, strict, ratchet, and production-follow-up paths; centralized enforcement details in correct; removed lines-shed estimates.",
       "sources": [
         {
           "upstream": "cursor-pstack",

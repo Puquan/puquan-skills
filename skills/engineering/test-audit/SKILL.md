@@ -1,66 +1,68 @@
 ---
 name: test-audit
-description: Audit tests in a diff or suite using the two-edit behavior test, delete or rewrite tautologies and change detectors, and optionally install a test-quality ratchet.
+description: Audit tests in a diff, directory, or suite using the two-edit behavior test; clean accepted findings and optionally enforce an accepted policy with strict or ratchet rollout.
 disable-model-invocation: true
 ---
 
 # Test Audit
 
-A test earns its place only when it **fails if observable behavior breaks** and **passes if internal implementation changes**. Everything else is dead weight or refactor friction. Run the phases in order without widening the scope fence mid-run.
+A test earns its place only when it **fails if observable behavior breaks** and **passes if internal implementation changes**. Everything else is dead weight or refactor friction. Classification and cleanup are separate from the decision to install a standing gate.
 
-## Scope & Mode
+## Scope, cleanup, and enforcement
 
-Determine scope and mode from the caller's arguments:
+Resolve these independently from the request:
 
-- **Diff mode (default when no directory/full-suite scope or `ratchet` flag is given)**: audit test files in the caller's named files/diff, or `git diff main...HEAD` plus working-tree changes. Run **Phase 1 -> Phase 2 -> Phase 3** (skip Phase 4 so routine self-checks never inject repo hooks uninvited).
-- **Ratchet mode (when auditing a test directory, full suite, or when `ratchet` / `enforce` is requested)**: run all four phases (**Scan -> Adjudicate -> Clean -> Enforce**).
+- **Scan scope:** named test diff/files by default, a directory, or the full suite. A larger scan never implies enforcement.
+- **Action:** `Report` only, or `Clean` accepted findings. Run Phases 1–3 for clean and Phases 1–2 for report.
+- **Cleanup scope:** defaults to the scan scope and never exceeds it. Directory/full cleanup changes tests and behavior-preserving fixtures only. Production fixes exposed by an `Excuse` become follow-ups unless explicitly approved.
+- **Enforcement:** `None` by default, or explicitly `Strict` / `Ratchet`. `Full + Report + Ratchet` is valid for freezing debt without cleaning it.
+- **Enforcement scope:** name it independently. Before any enforcement, run a read-only census of that full scope even when cleanup covers only a diff or directory. Never install a suite-wide gate from diff-only evidence.
+- **Policy status:** enforcement requires an accepted project policy. The two-edit bar guides classification; each static ban still needs project-fit approval. Hand new policies to `correct` as a non-blocking proposal without adding a gate or baseline.
 
-**Test file discovery**: cover both dedicated directories (`tests/`, `test/`, `__tests__/`, `spec/`) and co-located test files (`*.test.*`, `*.spec.*`, `*_test.go`, `*_test.py`, inline Rust `#[cfg(test)]` modules) within scope. Production code stays untouched unless an `Excuse` test exposes a production workaround that needs a root-cause fix.
+Discover dedicated directories (`tests/`, `test/`, `__tests__/`, `spec/`) and co-located tests (`*.test.*`, `*.spec.*`, `*_test.go`, `*_test.py`, inline Rust `#[cfg(test)]`) within scan scope. Run Phase 4 only for explicit enforcement of an accepted policy.
 
 ## Phase 1: Scan
 
-Spawn a read-only subagent with the scoped test files. It evaluates every test against **two imagined edits**:
+Spawn a read-only subagent with the scoped test files. It evaluates every test against two imagined edits:
 
-1. **Break observable behavior** (wrong return value, skipped or duplicated external side effect, violated boundary). If the test still passes, it proves nothing.
-2. **Refactor internals** (rename/inline private helpers, reorder internal calls, change intermediate data structures while preserving public outputs and external effects). If the test fails, it pins implementation details.
+1. **Break observable behavior**: wrong return value, skipped or duplicated external side effect, violated boundary. If the test still passes, it proves nothing.
+2. **Refactor internals**: rename/inline private helpers, reorder internal calls, change intermediate data structures while preserving outputs and external effects. If the test fails, it pins implementation details.
 
 Classify each test:
 
-- **Tautology**: passes even when behavior breaks: asserts mocks returning what the test stubbed, computes expected output using the code under test, or checks loose truthiness (`toBeDefined()`) where an exact value matters. `MUST KILL`.
-- **Change Detector**: fails when internals move while behavior holds: asserts private helper calls, internal call counts/order, component state internals, or brittle implementation snapshots. `MUST KILL` or **rewrite through the public interface**.
-- **Excuse**: asserts buggy or workaround behavior as if it were the spec. `MUST KILL` the test and flag the production workaround for a root-cause fix.
+- **Tautology**: asserts mocks returning what the test stubbed, computes expected output using the code under test, or checks loose truthiness where an exact value matters. `MUST KILL`.
+- **Change Detector**: fails when internals move while behavior holds, including private helper calls, internal call counts/order, component state internals, or brittle implementation snapshots. `MUST KILL` or rewrite through the public interface.
+- **Excuse**: asserts buggy or workaround behavior as if it were the spec. `MUST KILL` the test and flag the production workaround.
 - **Skeleton**: `.skip` without a linked active issue, empty body, or zero real assertions. `MUST KILL` or implement/report missing coverage.
-- **Behavior Guard**: drives the public interface with concrete inputs, derives expected results from requirements, catches edit #1, and survives edit #2. **Keep** (name the exact contract it guards).
+- **Behavior Guard**: drives the public interface with concrete inputs, derives expected results from requirements, catches edit #1, and survives edit #2. Keep and name the exact contract guarded.
 
 ## Phase 2: Adjudicate
 
 Audit the subagent's report before deleting or rewriting. Reject any finding that:
 
-- escapes the scope fence;
+- escapes the scan scope;
 - condemns a `Behavior Guard` without demonstrating which imagined edit it fails;
 - keeps a test without naming the user-observable contract it protects;
-- proposes deleting (rather than rewriting) the **last guard** covering a real defect regression, auth/tenant boundary, persistence invariant, or concurrency semantic.
+- proposes deleting, rather than rewriting, the last guard covering a real defect regression, auth/tenant boundary, persistence invariant, or concurrency semantic.
 
-When a test is the sole guard of real behavior but written as a `Change Detector`, mandate **rewrite**, never naked deletion. Rerun a rejected scan once with the defect named.
+When a sole guard is a `Change Detector`, mandate rewrite rather than naked deletion. Rerun a rejected scan once with the defect named.
 
 ## Phase 3: Clean
 
-Act on accepted findings within scope:
+Act on accepted findings within cleanup scope:
 
-- **Tautology / Dead Skeleton** -> delete, and remove orphaned mocks/fixtures left behind.
-- **Change Detector** -> delete if another `Behavior Guard` already proves the behavior; otherwise **rewrite** through the public API with concrete inputs and observable assertions (assert error types/codes callers branch on, not brittle prose messages; mock only true external boundaries).
-- **Excuse** -> delete the excuse test, fix the smallest root-cause bug in production if in scope, and replace with a real `Behavior Guard` (or report out-of-scope production work explicitly).
+- **Tautology / Dead Skeleton**: delete and remove orphaned mocks/fixtures.
+- **Change Detector**: delete if another `Behavior Guard` proves the behavior; otherwise rewrite through the public API with concrete inputs and observable assertions. Assert error types/codes callers branch on, and mock only true external boundaries.
+- **Excuse**: delete only with a behavior-preserving cleanup or an explicitly approved production fix. Replace it with a real `Behavior Guard`; otherwise report the production follow-up without weakening the test to manufacture green.
 
 Run the scoped test suite, typecheck, and linter. Confirm every rewritten test passes and genuinely fails if its target behavior is inverted.
 
-## Phase 4: Enforce (Ratchet Mode Only)
+## Phase 4: Enforce accepted policy
 
-Prevent dead-weight tests from creeping back:
+Use `Strict` when the full enforcement-scope census is zero. Use `Ratchet` only when accepted debt remains and its shrink-only rollout is approved; no cleanup is required to freeze current debt.
 
-1. Record surviving legacy violations as a grandfathered baseline so only new/touched tests are gated.
-2. Match the repo's existing lint/hook stack (`eslint-plugin-vitest` / `jest`, `biome`, `lefthook`, `husky`, `pre-commit`, CI scripts) to block newly added anti-patterns: unlinked `.skip`/`.only`, empty test blocks, zero-assertion tests, or internal spy call-count assertions where lintable. Ask before adding new dependencies or hook runners.
-3. Document the two-edit test bar in the repo's existing testing/contributing guide if one exists.
+Read [`../correct/SKILL.md`](../correct/SKILL.md) for tool selection, native suppression semantics, validation, baseline/allowlist boundaries, CI wiring, lightweight documentation, per-rule graduation, and retirement. This audit owns finding classification and cleanup, not a second enforcement policy.
 
 ## Report
 
-Summarize: mode & scope, tests deleted, tests rewritten (naming the preserved contracts), root-cause fixes landed, skips audited, and test-runner verification output. In Ratchet Mode, append a rough lines-shed estimate (classification counts x expected kill rate, method stated).
+Summarize scan scope, action, cleanup scope, enforcement scope and mode, policy status, tests deleted or rewritten with preserved contracts, production follow-ups, skips audited, verification results, and current debt per rule when applicable. State false-positive and coverage limitations without estimates or invented trends.
