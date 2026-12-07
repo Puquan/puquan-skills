@@ -7,13 +7,10 @@ on:
 
 jobs:
   validate:
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - uses: actions/checkout@v6
 
       - name: Validate skill catalog, manifest, and links
         run: python3 scripts/check-skills.py --stats
