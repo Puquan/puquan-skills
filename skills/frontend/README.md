@@ -12,4 +12,5 @@ Design engineering, web platform APIs, prototyping, worst-case stress testing, a
 - **[prototype](./prototype/SKILL.md)**: Build 3-5 genuinely different working UI variants behind a live glass picker.
 - **[pick-ui-library](./pick-ui-library/SKILL.md)**: Recommend curated, battle-tested frontend libraries over hand-rolled primitives.
 - **[break-ui](./break-ui/SKILL.md)**: Stress-test components with realistic worst-case data behind a dev toggle.
+- **[fix-layout-shift](./fix-layout-shift/SKILL.md)**: Find and fix load-time and post-interaction layout shifts (CLS) on Slow 4G with before/after video proof.
 - **[mobile-native](./mobile-native/SKILL.md)**: Audit and fix mobile browser tells so web apps feel native on hardware.

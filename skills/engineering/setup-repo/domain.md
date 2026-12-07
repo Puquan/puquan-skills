@@ -21,4 +21,4 @@ Keep the actual paths and glossary-map location recorded here when the repositor
 
 ## Decision routing
 
-Invoke `domain-modeling` whenever clarification, planning, implementation, or review settles, replaces, or conflicts with a consequential architecture decision (or introduces/changes a domain term). Follow the local `docs/adr/README.md` as the single source of truth for ADR rules.
+Encode constraints in types, lints, or tests first. Invoke `/domain-modeling` manually only when clarifying domain terms or recording an irreducible architecture tradeoff that structure cannot express, and retire ADRs once code or checks fully enforce them. Follow the local `docs/adr/README.md` when present.

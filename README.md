@@ -1,6 +1,6 @@
 # puquan-skills
 
-Personal curated collection of AI agent skills for software engineering, UI craft, and clear prose. Built to prevent code and doc rot while pushing AI coding toward reliable automation—with strict **context-budget discipline** (10 high-leverage skills model-invoked in always-on context; 16 specialized workflows user-invoked via `disable-model-invocation: true` at zero idle token cost).
+Personal curated collection of AI agent skills for software engineering, UI craft, and clear prose. Built to prevent code and doc rot while pushing AI coding toward reliable automation—with strict **context-budget discipline** (9 high-leverage skills model-invoked in always-on context; 18 specialized workflows user-invoked via `disable-model-invocation: true` at zero idle token cost).
 
 ## Philosophy
 
@@ -14,7 +14,7 @@ Personal curated collection of AI agent skills for software engineering, UI craf
 puquan-skills/
 ├── skills/
 │   ├── engineering/     # Architecture, planning, red-team, issue execution, reviews, hygiene (14)
-│   ├── frontend/        # UI craft, motion, prototyping, stress-testing, mobile web (6)
+│   ├── frontend/        # UI craft, motion, prototyping, stress-testing, CLS, mobile web (7)
 │   └── productivity/    # Prose unslopping, prompt sharpening/reframing, decision framing, agent-doc craft (6)
 ├── .agents/skills/
 │   └── sync-upstreams/  # Repo-local skill (/sync-upstreams) for maintaining upstream forks
@@ -54,38 +54,39 @@ cd puquan-skills
 
 ---
 
-## Skills Catalog (26 Total)
+## Skills Catalog (27 Total)
 
-### Model-invoked (10 skills: active automatically when relevant)
+### Model-invoked (9 skills: active automatically when relevant)
 
 | Skill | Bucket | Purpose | Upstream Lineage |
 | :--- | :--- | :--- | :--- |
-| **[code-review](./skills/engineering/code-review/SKILL.md)** | `engineering` | Parallel two-axis diff review (Standards + Spec), with on-demand comment & test rot gates | Fork of [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) |
+| **[code-review](./skills/engineering/code-review/SKILL.md)** | `engineering` | Parallel two-axis diff review (Standards + Spec, including WIP) with on-demand comment, test & prose rot gates | Fork of [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) |
 | **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** | `engineering` | Deep-module vocabulary for interface boundaries, seams, and AI navigability | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) |
 | **[correct](./skills/engineering/correct/SKILL.md)** | `engineering` | Turn evidenced repeated mistakes into maintainable safeguards, with separate policy approval and enforcement paths | [pstack/correct](https://github.com/cursor/plugins/tree/main/pstack/skills/correct) |
 | **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)** | `engineering` | Tight reproduction and hypothesis-elimination loop for hard bugs and regressions | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) |
-| **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)** | `engineering` | Sharpen domain terminology, `GLOSSARY.md`, and ADRs | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) |
 | **[pr](./skills/engineering/pr/SKILL.md)** | `engineering` | Write clear, structured Pull Request descriptions | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr) |
 | **[emil-design-eng](./skills/frontend/emil-design-eng/SKILL.md)** | `frontend` | UI polish, micro-interactions, easing/timing decisions, and multi-element choreography | Synthesis of [emilkowalski/skills](https://github.com/emilkowalski/skills) (`emil-design-eng` + `choreograph`) |
 | **[modern-web-guidance](./skills/frontend/modern-web-guidance/SKILL.md)** | `frontend` | Query up-to-date HTML, CSS, and Web API best practices before building web UI | [googlechrome/modern-web-guidance](https://github.com/googlechrome/modern-web-guidance) |
-| **[decision-examples](./skills/productivity/decision-examples/SKILL.md)** | `productivity` | Turn abstract architectural or product branches into concrete actor/state scenarios | Original |
+| **[plain-decision](./skills/productivity/plain-decision/SKILL.md)** | `productivity` | Ground jargon-heavy choices and abstract tradeoffs in plain language and concrete consequences | Original |
 | **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** | `productivity` | Principles for writing predictable `SKILL.md`, `AGENTS.md`, and `CLAUDE.md` files | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
 
-### User-invoked (16 skills: `disable-model-invocation: true`, zero idle context load)
+### User-invoked (18 skills: `disable-model-invocation: true`, zero idle context load)
 
 | Command | Bucket | Purpose | Upstream Lineage |
 | :--- | :--- | :--- | :--- |
 | **`/comment-audit`** ([SKILL.md](./skills/engineering/comment-audit/SKILL.md)) | `engineering` | Audit comments & suppressions with independent scan/cleanup scopes and optional strict/ratchet enforcement | Synthesis of [Matt Pocock's prompt](https://x.com/mattpocockuk/status/2123798388227403983) + [pstack/no-comments](https://github.com/cursor/plugins/tree/main/pstack/skills/no-comments) (standalone, harness-agnostic) |
 | **`/test-audit`** ([SKILL.md](./skills/engineering/test-audit/SKILL.md)) | `engineering` | Audit tests via the two-edit behavior bar, with full-clean and optional strict/ratchet paths | Synthesis of Matt Pocock's ratchet pattern + [pstack/principle-test-behavior-not-implementation](https://github.com/cursor/plugins/tree/main/pstack/skills/principle-test-behavior-not-implementation) |
-| **`/grill-with-docs`** ([SKILL.md](./skills/engineering/grill-with-docs/SKILL.md)) | `engineering` | Relentless design interview that drafts ADRs and glossary entries along the way | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs) |
+| **`/no-prose`** ([SKILL.md](./skills/engineering/no-prose/SKILL.md)) | `engineering` | Audit agent-facing prose & ADR docs, replace enforceable rules with checks, and prune surviving text by blinded ablation | Fork of [pstack/no-prose](https://github.com/cursor/plugins/tree/main/pstack/skills/no-prose) (standalone, harness-agnostic) |
+| **`/domain-modeling`** ([SKILL.md](./skills/engineering/domain-modeling/SKILL.md)) | `engineering` | Sharpen domain terminology (`GLOSSARY.md`) and maintain high-bar ADRs for irreducible architecture tradeoffs | Fork of [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) |
 | **`/puquan-plan`** ([SKILL.md](./skills/engineering/puquan-plan/SKILL.md)) | `engineering` | Right-sized planning: chat brief, two-shape architecture sketch, or durable `docs/plans/*.md` | Synthesis of [ce-plan](https://github.com/EveryInc/compound-engineering-plugin/tree/main/skills/ce-plan), [pstack/architect](https://github.com/cursor/plugins/tree/main/pstack/skills/architect), `to-spec` |
 | **`/to-tickets`** ([SKILL.md](./skills/engineering/to-tickets/SKILL.md)) | `engineering` | Split a plan or issue into vertical-slice tracer-bullet issues with `Blocked by` edges | Fork of [mattpocock/to-tickets](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets) |
 | **`/puquan-work`** ([SKILL.md](./skills/engineering/puquan-work/SKILL.md)) | `engineering` | Execute issues (`#133 #144`), `docs/plans/*.md`, or briefs via adaptive inline/parallel TDD + review | Synthesis of [mattpocock/implement-spec](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement-spec), `implement`, [ce-work](https://github.com/EveryInc/compound-engineering-plugin/tree/main/skills/ce-work), `tdd` |
 | **`/interrogate`** ([SKILL.md](./skills/engineering/interrogate/SKILL.md)) | `engineering` | Parallel red-team stress-test for code changes, plans, and large designs (proof-only findings, adaptive cross-model panel) | Synthesis of [pstack/interrogate](https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate), `arena`, `in-your-own-words` |
-| **`/setup-repo`** ([SKILL.md](./skills/engineering/setup-repo/SKILL.md)) | `engineering` | Set up new/existing repos with agent instructions, quality gates, workflow routing, trackers, and ADR maintenance | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills) |
+| **`/setup-repo`** ([SKILL.md](./skills/engineering/setup-repo/SKILL.md)) | `engineering` | Set up new/existing repos with agent instructions, quality gates, workflow routing, trackers, and optional domain docs | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills) |
 | **`/prototype`** ([SKILL.md](./skills/frontend/prototype/SKILL.md)) | `frontend` | Build 3-5 working UI variants on an isolated dev-guarded route behind a live glass picker | Synthesis of [emilkowalski/prototype](https://github.com/emilkowalski/skills/tree/main/skills/prototype) + [mattpocock/prototype](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype) |
 | **`/pick-ui-library`** ([SKILL.md](./skills/frontend/pick-ui-library/SKILL.md)) | `frontend` | Pick battle-tested frontend libraries (Base UI, Sonner, cmdk, Motion, Virtuoso) | Fork of [emilkowalski/pick-ui-library](https://github.com/emilkowalski/skills/tree/main/skills/pick-ui-library) |
 | **`/break-ui`** ([SKILL.md](./skills/frontend/break-ui/SKILL.md)) | `frontend` | Feed UI components realistic worst-case data behind a dev toggle and report layout breaks | Fork of [emilkowalski/break-ui](https://github.com/emilkowalski/skills/tree/main/skills/break-ui) |
+| **`/fix-layout-shift`** ([SKILL.md](./skills/frontend/fix-layout-shift/SKILL.md)) | `frontend` | Find and fix load-time and post-interaction layout shifts (CLS) on Slow 4G with before/after video proof | Fork of [emilkowalski/fix-layout-shift](https://github.com/emilkowalski/skills/tree/main/skills/fix-layout-shift) |
 | **`/mobile-native`** ([SKILL.md](./skills/frontend/mobile-native/SKILL.md)) | `frontend` | Fix mobile web tells (sticky hover, tap highlight, `100dvh`, input zoom, safe areas) | Fork of [emilkowalski/mobile-native](https://github.com/emilkowalski/skills/tree/main/skills/mobile-native) |
 | **`/unslop`** ([SKILL.md](./skills/productivity/unslop/SKILL.md)) | `productivity` | Strip AI tells from Chinese/English prose, docs, release/social copy & PPTX + `gate.py` | Synthesis of [pstack/unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) + [tw93/Waza `write`](https://github.com/tw93/Waza/tree/main/skills/write) |
 | **`/grill-me`** ([SKILL.md](./skills/productivity/grill-me/SKILL.md)) | `productivity` | High-pressure interview to resolve every open branch of a plan or idea | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) |
@@ -116,8 +117,8 @@ python3 scripts/check-upstreams.py --skip prototype --reason "Branding-only upst
 
 Grateful to the open-source authors whose work grounds this collection:
 - **[Matt Pocock: `mattpocock/skills`](https://github.com/mattpocock/skills)** (MIT): `writing-for-agents`, deep-module engineering workflows, spec/review pipelines, and symlinked bucket organization.
-- **[Emil Kowalski: `emilkowalski/skills`](https://github.com/emilkowalski/skills)** (MIT): design engineering craft, animation physics, `prototype` picker, `break-ui`, `mobile-native`, and `pick-ui-library`.
-- **[Lauren Tan (`@poteto`) & Cursor: `cursor/plugins` (`pstack`)](https://github.com/cursor/plugins/tree/main/pstack)** (MIT): `unslop` stable-rule density, `no-comments` review rules, `interrogate`, `architect`, `correct` safeguard loop, `sharpen`, `reframe`, and `principle-test-behavior-not-implementation`.
+- **[Emil Kowalski: `emilkowalski/skills`](https://github.com/emilkowalski/skills)** (MIT): design engineering craft, animation physics, `prototype` picker, `break-ui`, `fix-layout-shift`, `mobile-native`, and `pick-ui-library`.
+- **[Lauren Tan (`@poteto`) & Cursor: `cursor/plugins` (`pstack`)](https://github.com/cursor/plugins/tree/main/pstack)** (MIT): `unslop` stable-rule density, `no-comments` review rules, `no-prose` doc-rot audit & ablation, `interrogate`, `architect`, `correct` safeguard loop, `sharpen`, `reframe`, and `principle-test-behavior-not-implementation`.
 - **[Tw93: `tw93/Waza`](https://github.com/tw93/Waza)** (MIT): Chinese/English editorial stance (`Voice > Rules`, `Material Gate`) and deterministic CJK/Latin punctuation checking.
 - **[Google Chrome: `modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance)** (Apache-2.0): modern HTML, CSS, and Web API best practices.
 - **[EveryInc: `compound-engineering-plugin`](https://github.com/EveryInc/compound-engineering-plugin)** (MIT): output-contract sizing (`ce-plan`), lightweight brainstorm grounding (`ce-brainstorm`), and execution triage (`ce-work`).

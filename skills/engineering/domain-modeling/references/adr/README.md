@@ -4,7 +4,7 @@ ADRs record why the project chose a consequential direction. Code remains the so
 
 ## When to write one
 
-Create an ADR only when all three hold:
+Encode constraints in types, lints, tests, or module boundaries first. Create an ADR only when executable structure cannot express the rationale **and** all three hold:
 
 1. **Hard to reverse:** changing the decision later carries meaningful cost.
 2. **Surprising without context:** a future reader may otherwise "fix" a deliberate choice.
@@ -19,9 +19,11 @@ Skip routine bug fixes, obvious conventions, and implementation details already 
 - Use `Proposed` until the user or another authoritative project record approves the decision. An agent's recommendation alone is not acceptance.
 - Keep the decision readable without opening the implementation. Link to code, tests, or external evidence rather than copying them.
 
-## Replace a decision
+## Replace or retire a decision
 
 Create a new ADR with `Supersedes: ADR-XXXX` and explain why the old direction no longer holds. Update references to the old record, then delete it; Git retains its history. Do not append revisions that leave old and current rules active in one file.
+
+When types, lints, tests, or architecture fully enforce a decision—or the context is no longer surprising—retire and delete the ADR rather than leaving duplicate prose beside executable checks.
 
 When code contradicts an ADR, surface the conflict instead of silently rewriting either side. Establish whether the implementation drifted or the decision changed.
 

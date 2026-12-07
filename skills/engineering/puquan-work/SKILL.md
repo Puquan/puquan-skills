@@ -21,13 +21,14 @@ Execute concrete engineering work from any structured entry point through local 
 - **Inline Mode** (single issue, small task, or strictly sequential chain): execute directly on the feature branch slice by slice using the **Vertical-Slice TDD Loop** below.
 - **Parallel Worktree Mode** (multiple independent issues such as `/puquan-work #133 #144`, or a multi-unit plan with an open parallel frontier):
   1. Create an **integration branch** (and optionally a draft PR once the first unit merges if the repo closes work via PRs).
-  2. Maintain the dependency frontier: for each unblocked unit/ticket, spawn a fresh-context **implementer subagent** in its own isolated `git worktree` / branch based on the integration branch. Pass sparse context pointers (issue/plan path, `GLOSSARY.md`/ADRs, prior relevant commits) plus the **Vertical-Slice TDD Loop** below.
-  3. As each implementer finishes, merge its branch into the integration branch (resolving conflicts cleanly) and unblock downstream frontier tickets until every ticket is complete.
-  4. Clean up all temporary implementer worktrees at the end.
+  2. Delegate all hands-on work—including debugging and post-review fixes—to fresh-context subagents so the coordinator stays sparse.
+  3. Maintain the dependency frontier: for each unblocked unit/ticket, spawn a fresh-context **implementer subagent** in its own isolated `git worktree` / branch based on the integration branch. Pass sparse context pointers (issue/plan path, `GLOSSARY.md`/ADRs, prior relevant commits) plus the **Vertical-Slice TDD Loop** below.
+  4. As each implementer finishes, merge its branch into the integration branch (resolving conflicts cleanly) and unblock downstream frontier tickets until every ticket is complete.
+  5. Clean up all temporary implementer worktrees at the end.
 
 ## Vertical-Slice TDD Loop (Applies to Every Unit)
 
-- **Capture consequential decisions**: when implementation reveals a new hard-to-reverse tradeoff or requires departing from the agreed plan or an ADR, call the Skill tool with `domain-modeling`. Record the replacement before building on the new direction; leave it `Proposed` when approval is still needed.
+- **Surface plan or ADR conflicts**: when implementation reveals a constraint that contradicts the agreed plan or an existing accepted ADR, stop and surface the conflict rather than silently drifting.
 - **Escalate repeated mistakes**: when the same mistake class appears in at least two independent work units, commits, PRs, or sessions, call the Skill tool with `correct` for read-only, non-blocking diagnosis. Retries within this task do not qualify. Continue the business delivery without changing lint, baselines, CI, or policy; implement accepted hardening only through an explicit `/correct` request or confirmed separate unit, and keep new rules as proposals.
 - **Test at public seams**: identify the public interface / seam first (consult `codebase-design` if module boundaries are unclear) and follow `GLOSSARY.md` / ADRs. Every test must pass the two-edit bar in [`../test-audit/SKILL.md`](../test-audit/SKILL.md): fail when observable behavior breaks, survive when internals change.
 - **One vertical slice at a time (Red -> Green)**: write one focused failing test with expected values derived from the spec/issue (not recomputed by code under test), confirm it fails for the right reason, then write the minimal implementation to turn it green. Repeat slice by slice; never batch horizontal tests up front.
@@ -38,5 +39,5 @@ Execute concrete engineering work from any structured entry point through local 
 ## Step 3: Quality Gate & Delivery
 
 1. Run the relevant test suite, typecheck, and linter on the full branch changes.
-2. Run `code-review` against the base branch (its Standards axis automatically loads [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md) and [`../test-audit/SKILL.md`](../test-audit/SKILL.md) when comments or tests changed). Fix all verified issues and re-run checks.
-3. Clean up any temporary worktrees. Report: completed issues/units, branch name, verification commands and results, and review outcome. If the user asked for a PR, use the `pr` skill to write the body (including `Closes #<id>` for completed issues).
+2. Run `code-review` against the base branch (its Standards axis automatically loads [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md), [`../test-audit/SKILL.md`](../test-audit/SKILL.md), and [`../no-prose/SKILL.md`](../no-prose/SKILL.md) static rules when those surfaces changed). Fix all verified issues (in Parallel Worktree Mode, delegate fixes to a single fresh implementer subagent) and re-run checks.
+3. Clean up any temporary worktrees. If a draft PR exists, rewrite its body via `pr` (preserving closing references such as `Closes #<id>`), comment the `code-review` reports on it, and mark it ready for review. Otherwise report completed issues/units, branch name, verification commands and results, and review outcome (using `pr` when a new PR body is requested).

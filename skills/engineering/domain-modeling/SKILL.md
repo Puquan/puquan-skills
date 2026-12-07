@@ -1,15 +1,16 @@
 ---
 name: domain-modeling
-description: Build domain language and maintain architecture decisions. Use for glossary or ADR work, and when design, planning, implementation, or review settles, replaces, or conflicts with a consequential architecture decision.
+description: Build domain language (GLOSSARY.md) and maintain high-bar ADRs for irreducible architecture tradeoffs.
+disable-model-invocation: true
 ---
 
 # Domain Modeling
 
-Build the project's shared vocabulary and preserve the reasoning behind consequential decisions. This discipline applies in any workflow, not only during a design interview.
+Build the project's shared vocabulary and preserve reasoning behind rare, irreducible architecture tradeoffs. Encode constraints in code shape, types, lints, or tests first; use ADRs only for what executable structure cannot express.
 
 ## File structure
 
-Most repos have a single context:
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /
@@ -69,34 +70,36 @@ When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up:
 
 ## Capture architecture decisions
 
-### Trigger on the decision, not the workflow
+### Structure first, ADR last
 
-Watch for decisions during clarification, planning, implementation, review, and setup. A new plan, an implementation constraint, or a review finding can reveal a decision just as readily as a design interview.
+Encode invariants in types, module boundaries, lints, or behavior tests before writing prose.
 
-Record an ADR only when all three are true:
+Record an ADR only when code and tooling cannot reliably express the constraint or rationale **and** all three hold:
 
 1. **Hard to reverse:** the cost of changing your mind later is meaningful.
 2. **Surprising without context:** a future reader will wonder why the project works this way.
 3. **The result of a real tradeoff:** genuine alternatives were considered and rejected for specific reasons.
 
-If any condition is missing, skip the ADR. A routine bug fix, obvious best practice, or local implementation choice does not qualify.
+If any condition is missing, skip the ADR. Routine fixes, conventions enforceable by lints/types, and local implementation choices do not qualify.
 
 ### Draft from evidence
 
 Use explicit user choices, approved specs, commit or PR records, and observed constraints. Mark the record `Accepted` only when an authoritative project source approved the decision; otherwise use `Proposed` and report what needs approval.
 
-For an existing project, record new decisions as they occur. Backfill an old decision only when evidence establishes its actual context and rationale. Code shape alone establishes current behavior, not historical intent.
+For an existing project, record new decisions only as they occur. Backfill an old decision only when evidence establishes its actual context and rationale. Code shape alone establishes current behavior, not historical intent.
 
 Use the project's `docs/adr/template.md` when present. Otherwise use the appropriate bundled template: [English](./references/adr/template.md) or [Chinese](./references/adr/template-zh.md), matching the repo's documentation language. The project's `docs/adr/README.md` owns any local maintenance variations.
 
-### Replace rather than accumulate revisions
+### Replace or retire
 
 When a decision changes, create the next ADR with `Supersedes: ADR-XXXX`. Explain the old direction and the evidence for replacing it, update references, and delete the superseded file after the replacement is recorded. Git retains the history.
 
 Do not append dated revisions that force readers to reconcile obsolete and current decisions. If the project explicitly requires immutable ADRs, follow its local README and mark the old record superseded instead.
 
-When code conflicts with an ADR, surface the conflict rather than silently rewriting either side. Determine whether the implementation drifted or the decision changed, then fix the code or record the replacement decision.
+**Retire absorbed or obvious ADRs:** once types, lints, tests, or architecture fully enforce a decision—or the context is no longer surprising—delete the ADR instead of keeping duplicate prose beside executable checks (see [`../no-prose/SKILL.md`](../no-prose/SKILL.md)).
+
+When code conflicts with an existing ADR, surface the conflict rather than silently rewriting either side. Determine whether the implementation drifted or the decision changed, then fix the code or record the replacement decision.
 
 ### Keep enforcement visible
 
-When a type, lint, test, CI check, runtime guard, or script protects the decision, name it in `Enforcement` (`执行保障` in the Chinese template). If no mechanism exists, say so. Convert mechanically enforceable prose into tooling when that change is within the task's scope; the ADR retains only the reasoning and remaining judgment.
+When a type, lint, test, CI check, runtime guard, or script protects the decision, name it in `Enforcement` (`执行保障` in the Chinese template). If no mechanism exists, say so. When converting prose into a check is within scope, prefer doing so and retiring the ADR if the check and its diagnostic already carry the full explanation.

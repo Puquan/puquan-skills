@@ -4,7 +4,7 @@ Prose editing, concrete decision framing, and agent documentation craft.
 
 ## Model-invoked
 
-- **[decision-examples](./decision-examples/SKILL.md)**: Turn abstract technical tradeoffs into concrete actor/state scenarios before deciding.
+- **[plain-decision](./plain-decision/SKILL.md)**: Ground jargon-heavy choices and abstract tradeoffs in plain language and concrete consequences before deciding.
 - **[writing-for-agents](./writing-for-agents/SKILL.md)**: Principles for writing predictable `SKILL.md`, `AGENTS.md`, and `CLAUDE.md` documents.
 
 ## User-invoked

@@ -8,7 +8,7 @@ Interview the user relentlessly until you reach a shared understanding of **WHAT
 
 ## Grounding & Lightweight Exit
 
-- **Look up facts first**: finding facts is your job, never the user's. Before asking or whenever a frontier question needs codebase facts (files, schemas, `GLOSSARY.md`, ADRs), dispatch a read-only subagent with a fresh context window to inspect the repo. Don't block unrelated frontier questions while it runs.
+- **Look up facts first**: finding facts is your job, never the user's. Before asking or whenever a frontier question needs codebase facts (files, schemas, `GLOSSARY.md`, ADRs), dispatch a read-only subagent with a fresh context window to inspect the repo.
 - **Lightweight short-circuit**: if the request is already small, bounded, and low-ambiguity after a quick grounding read, do not manufacture interview rounds. Summarize the settled WHAT in one short paragraph and hand off directly to `/puquan-plan` or `/puquan-work`.
 
 ## Design-Tree Rounds

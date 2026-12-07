@@ -10,7 +10,7 @@
         "skills/engineering",
         "skills/productivity"
       ],
-      "last_scanned_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+      "last_scanned_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762"
     },
     "emilkowalski": {
       "repo": "https://github.com/emilkowalski/skills.git",
@@ -21,7 +21,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95"
+      "last_scanned_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
     },
     "cursor-pstack": {
       "repo": "https://github.com/cursor/plugins.git",
@@ -32,7 +32,7 @@
       "skills_roots": [
         "pstack/skills"
       ],
-      "last_scanned_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a"
+      "last_scanned_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543"
     },
     "tw93-waza": {
       "repo": "https://github.com/tw93/Waza.git",
@@ -43,7 +43,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "b944ba7b815f0c6fec21049e42e7d16efb2da565"
+      "last_scanned_sha": "cf99ad7c39079bfe3f333f2e21a9b66de2b6400b"
     },
     "chrome-web-guidance": {
       "repo": "https://github.com/googlechrome/modern-web-guidance.git",
@@ -65,7 +65,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45"
+      "last_scanned_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13"
     }
   },
   "skills": {
@@ -80,8 +80,8 @@
           "paths": [
             "skills/break-ui"
           ],
-          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -89,15 +89,15 @@
       "local_path": "skills/engineering/code-review",
       "invocation": "model",
       "relationship": "customized-fork",
-      "local_customizations": "Wired on-demand relative pointers to ../comment-audit/SKILL.md and ../test-audit/SKILL.md in Step 3 & 4 when diffs touch comments, suppressions, or tests.",
+      "local_customizations": "Wired on-demand relative pointers to ../comment-audit/SKILL.md, ../test-audit/SKILL.md, and ../no-prose/SKILL.md (Steps 1-2 static criteria only) in Step 3 & 4 when diffs touch comments, suppressions, tests, or agent/architecture docs; read-only ADR conflict check without demanding new ADRs.",
       "sources": [
         {
           "upstream": "mattpocock",
           "paths": [
             "skills/engineering/code-review"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -112,8 +112,8 @@
           "paths": [
             "skills/engineering/codebase-design"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -128,8 +128,8 @@
           "paths": [
             "pstack/skills/correct"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -145,17 +145,10 @@
             "pstack/skills/no-comments",
             "pstack/agents/comment-sicko.md"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         }
       ]
-    },
-    "decision-examples": {
-      "local_path": "skills/productivity/decision-examples",
-      "invocation": "model",
-      "relationship": "local-original",
-      "local_customizations": "Original local skill for translating abstract architectural tradeoffs into concrete scenarios.",
-      "sources": []
     },
     "diagnosing-bugs": {
       "local_path": "skills/engineering/diagnosing-bugs",
@@ -168,24 +161,24 @@
           "paths": [
             "skills/engineering/diagnosing-bugs"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
     "domain-modeling": {
       "local_path": "skills/engineering/domain-modeling",
-      "invocation": "model",
+      "invocation": "user",
       "relationship": "customized-fork",
-      "local_customizations": "Expanded ADR capture beyond design interviews into planning, implementation, and review; added evidence-based acceptance, replacement instead of appended revisions, project-local templates, enforcement tracking, and bundled English/Chinese ADR guidance under references/adr/.",
+      "local_customizations": "Set disable-model-invocation: true; structure-first ADR bar (record only irreducible tradeoffs that code/types/lints/tests cannot express); evidence-based acceptance, replacement/retirement when absorbed by checks, project-local templates, enforcement tracking, and bundled English/Chinese ADR guidance under references/adr/.",
       "sources": [
         {
           "upstream": "mattpocock",
           "paths": [
             "skills/engineering/domain-modeling"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -201,8 +194,24 @@
             "skills/emil-design-eng",
             "skills/choreograph"
           ],
-          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "last_synced_at": "2026-12-07"
+        }
+      ]
+    },
+    "fix-layout-shift": {
+      "local_path": "skills/frontend/fix-layout-shift",
+      "invocation": "user",
+      "relationship": "customized-fork",
+      "local_customizations": "Set disable-model-invocation: true; pruned description; removed Initial Response boilerplate, dangling references to uninstalled sibling skills, and stray upstream Untitled file; preserved CATALOG.md and scripts/shifts.cjs.",
+      "sources": [
+        {
+          "upstream": "emilkowalski",
+          "paths": [
+            "skills/fix-layout-shift"
+          ],
+          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -218,41 +227,16 @@
             "skills/productivity/grill-me",
             "skills/productivity/grilling"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         },
         {
           "upstream": "everyinc-ce",
           "paths": [
             "skills/ce-brainstorm"
           ],
-          "last_synced_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
-          "last_synced_at": "2026-12-02"
-        }
-      ]
-    },
-    "grill-with-docs": {
-      "local_path": "skills/engineering/grill-with-docs",
-      "invocation": "user",
-      "relationship": "multi-source-synthesis",
-      "local_customizations": "Inlined mattpocock/grilling alongside calling domain-modeling, plus ce-brainstorm grounding and lightweight exit.",
-      "sources": [
-        {
-          "upstream": "mattpocock",
-          "paths": [
-            "skills/engineering/grill-with-docs",
-            "skills/productivity/grilling"
-          ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
-        },
-        {
-          "upstream": "everyinc-ce",
-          "paths": [
-            "skills/ce-brainstorm"
-          ],
-          "last_synced_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -269,8 +253,8 @@
             "pstack/skills/arena",
             "pstack/skills/in-your-own-words"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -285,8 +269,8 @@
           "paths": [
             "skills/mobile-native"
           ],
-          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -306,6 +290,23 @@
         }
       ]
     },
+    "no-prose": {
+      "local_path": "skills/engineering/no-prose",
+      "invocation": "user",
+      "relationship": "customized-fork",
+      "local_customizations": "Standalone harness-agnostic adaptation of pstack/no-prose; removed dependencies on pstack internal skills (principle-encode-lessons-in-structure, poteto-mode/playbooks/eval.md), folded core blinding hygiene inline, expanded scope to ADR docs, and wired new project-wide lint/baseline policies through ../correct/SKILL.md.",
+      "sources": [
+        {
+          "upstream": "cursor-pstack",
+          "paths": [
+            "pstack/skills/no-prose",
+            "pstack/skills/poteto-mode/playbooks/eval.md"
+          ],
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
+        }
+      ]
+    },
     "pick-ui-library": {
       "local_path": "skills/frontend/pick-ui-library",
       "invocation": "user",
@@ -317,10 +318,17 @@
           "paths": [
             "skills/pick-ui-library"
           ],
-          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "last_synced_at": "2026-12-07"
         }
       ]
+    },
+    "plain-decision": {
+      "local_path": "skills/productivity/plain-decision",
+      "invocation": "model",
+      "relationship": "local-original",
+      "local_customizations": "Original local skill (evolved from decision-examples) for grounding jargon-heavy technical/product choices in plain language and concrete consequences.",
+      "sources": []
     },
     "pr": {
       "local_path": "skills/engineering/pr",
@@ -333,8 +341,8 @@
           "paths": [
             "skills/engineering/pr"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -349,16 +357,32 @@
           "paths": [
             "skills/prototype"
           ],
-          "last_synced_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "last_synced_at": "2026-12-07"
         },
         {
           "upstream": "mattpocock",
           "paths": [
             "skills/engineering/prototype"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "emilkowalski",
+          "from_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+          "to_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "date": "2026-12-07",
+          "reason": "Upstream #1545 only shortens mattpocock LOGIC/UI router summaries; local skill uses emilkowalski UI-only workflow."
+        },
+        {
+          "upstream": "mattpocock",
+          "from_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "to_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "date": "2026-12-07",
+          "reason": "Upstream #1545 only shortens mattpocock LOGIC/UI router summaries; local skill uses emilkowalski UI-only workflow."
         }
       ]
     },
@@ -373,24 +397,47 @@
           "paths": [
             "skills/ce-plan"
           ],
-          "last_synced_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+          "last_synced_at": "2026-12-07"
         },
         {
           "upstream": "cursor-pstack",
           "paths": [
             "pstack/skills/architect"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         },
         {
           "upstream": "mattpocock",
           "paths": [
             "skills/engineering/to-spec"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "everyinc-ce",
+          "from_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
+          "to_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+          "date": "2026-12-07",
+          "reason": "Upstream ce-plan changes are CE-specific compound.yaml packs and ce-doc-review handoff menu state."
+        },
+        {
+          "upstream": "cursor-pstack",
+          "from_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "to_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "date": "2026-12-07",
+          "reason": "Upstream ce-plan changes are CE-specific compound.yaml packs and ce-doc-review handoff menu state."
+        },
+        {
+          "upstream": "mattpocock",
+          "from_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+          "to_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "date": "2026-12-07",
+          "reason": "Upstream ce-plan changes are CE-specific compound.yaml packs and ce-doc-review handoff menu state."
         }
       ]
     },
@@ -398,7 +445,7 @@
       "local_path": "skills/engineering/puquan-work",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs; switches automatically between inline Vertical-Slice TDD and parallel worktree subagents; wires ../test-audit/SKILL.md and ../comment-audit/SKILL.md alongside code-review.",
+      "local_customizations": "Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs; switches automatically between inline Vertical-Slice TDD and parallel worktree subagents (delegating all hands-on work/debugging/review fixes to fresh subagents); wires ../test-audit/SKILL.md, ../comment-audit/SKILL.md, and ../no-prose/SKILL.md alongside code-review, and updates draft PRs on completion.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -407,24 +454,24 @@
             "skills/engineering/implement",
             "skills/engineering/tdd"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         },
         {
           "upstream": "everyinc-ce",
           "paths": [
             "skills/ce-work"
           ],
-          "last_synced_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+          "last_synced_at": "2026-12-07"
         },
         {
           "upstream": "cursor-pstack",
           "paths": [
             "pstack/skills/tdd"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -439,8 +486,8 @@
           "paths": [
             "pstack/skills/reframe"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -448,15 +495,15 @@
       "local_path": "skills/engineering/setup-repo",
       "invocation": "user",
       "relationship": "customized-fork",
-      "local_customizations": "Renamed from setup-matt-pocock-skills and expanded into a comprehensive new/existing repo setup: AGENTS/README baselines, stack-derived quality gates and CI, workflow routing, issue tracking, and English/Chinese ADR seeding from domain-modeling/references/adr/.",
+      "local_customizations": "Renamed from setup-matt-pocock-skills and expanded into a comprehensive new/existing repo setup: AGENTS/README baselines, stack-derived quality gates and CI, workflow routing (including /no-prose maintenance), issue tracking (with GitLab MR -> pr), and opt-in English/Chinese domain/ADR seeding from domain-modeling/references/adr/.",
       "sources": [
         {
           "upstream": "mattpocock",
           "paths": [
             "skills/engineering/setup-matt-pocock-skills"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -471,8 +518,8 @@
           "paths": [
             "pstack/skills/sharpen"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -488,8 +535,8 @@
             "pstack/skills/principle-test-behavior-not-implementation",
             "pstack/skills/tdd"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -504,8 +551,8 @@
           "paths": [
             "skills/engineering/to-tickets"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         }
       ]
     },
@@ -520,16 +567,32 @@
           "paths": [
             "pstack/skills/unslop"
           ],
-          "last_synced_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "last_synced_at": "2026-12-07"
         },
         {
           "upstream": "tw93-waza",
           "paths": [
             "skills/write"
           ],
-          "last_synced_sha": "b944ba7b815f0c6fec21049e42e7d16efb2da565",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "cf99ad7c39079bfe3f333f2e21a9b66de2b6400b",
+          "last_synced_at": "2026-12-07"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "cursor-pstack",
+          "from_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+          "to_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+          "date": "2026-12-07",
+          "reason": "Upstream tw93/Waza 5dd453c mostly deduplicates its longer write skill; local unslop synthesis is already compact."
+        },
+        {
+          "upstream": "tw93-waza",
+          "from_sha": "b944ba7b815f0c6fec21049e42e7d16efb2da565",
+          "to_sha": "cf99ad7c39079bfe3f333f2e21a9b66de2b6400b",
+          "date": "2026-12-07",
+          "reason": "Upstream tw93/Waza 5dd453c mostly deduplicates its longer write skill; local unslop synthesis is already compact."
         }
       ]
     },
@@ -544,8 +607,8 @@
           "paths": [
             "skills/productivity/writing-for-agents"
           ],
-          "last_synced_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "last_synced_at": "2026-12-07"
         }
       ]
     }

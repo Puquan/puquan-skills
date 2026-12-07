@@ -1,6 +1,6 @@
 ---
 name: setup-repo
-description: "Set up a new or existing repository for the full agent workflow: repo instructions, README, quality gates, issue tracking, domain docs, and ADR maintenance. Run once before first use, or rerun to audit setup drift."
+description: "Set up a new or existing repository for the agent workflow: repo instructions, README, quality gates, issue tracking, and optional domain docs. Run once before first use, or rerun to audit setup drift."
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,7 @@ Configure the repository as a working environment for humans and agents. This is
 ## Operating rules
 
 - Preserve existing files, user edits, package managers, lockfiles, and toolchain choices. Treat an uncertain repository as existing.
-- Keep `AGENTS.md` as a small routing layer. Put detailed workflow, domain, and ADR rules in the referenced docs.
+- Keep `AGENTS.md` as a small routing layer. Put detailed workflow and optional domain rules in the referenced docs.
 - Derive commands from manifests and scripts actually present. Never invent product facts, quality commands, or historical decision rationale.
 - Use the repo's existing tools. Add a tool or dependency only when it fills an approved gap; use its package manager CLI and keep manifests and lockfiles consistent.
 - Setup is idempotent. Rerunning updates owned blocks and reports drift without duplicating sections or resetting local choices.
@@ -61,10 +61,10 @@ Add or update one `## Agent workflow` block. Replace that block in place on reru
 - Work routing and installed skills: see `docs/agents/workflow.md`.
 - Issue tracker: <one-line summary>. See `docs/agents/issue-tracker.md`.
 - Triage labels: see `docs/agents/triage-labels.md`.  # only when triage is installed
-- Domain docs and decision capture: see `docs/agents/domain.md`. When planning, implementation, or review settles, changes, or conflicts with a consequential architecture decision, invoke `domain-modeling`; ADR rules live in `docs/adr/README.md`.
+- Domain docs: see `docs/agents/domain.md`.  # only when glossary/ADR docs exist or the user requested them
 ```
 
-Adapt the ADR path for a documented multi-context layout. The instruction file carries triggers and pointers, not the full ADR policy.
+On GitLab, end the issue tracker summary with: `Write merge request (MR) descriptions with the \`pr\` skill.` Keep the instruction file to triggers and pointers, never full policy prose.
 
 ### README and ignore rules
 
@@ -97,16 +97,13 @@ Choose the tracker from the remote and existing configuration:
 
 The default route is clarification when needed, right-sized planning, optional ticket decomposition, execution with verification and review, then PR or delivery. Do not force every task through every stage.
 
-## 6. Configure domain docs and ADR maintenance
+## 6. Configure domain docs (optional)
 
-Default to a single context: one glossary and `docs/adr/`. Offer a multi-context layout only when the repository has real bounded contexts, not merely multiple packages. Record the chosen layout and consumption rules in `docs/agents/domain.md` using [domain.md](./domain.md).
+Do not scaffold `docs/adr/` or `docs/agents/domain.md` on every repository by default. Configure them only when the repo already has glossary/ADR docs or the user explicitly asks for them.
 
-Seed each configured ADR root from `../domain-modeling/references/adr/`: use [README.md](../domain-modeling/references/adr/README.md) and [template.md](../domain-modeling/references/adr/template.md) for English, or [README-zh.md](../domain-modeling/references/adr/README-zh.md) and [template-zh.md](../domain-modeling/references/adr/template-zh.md) for Chinese. Copy the selected pair to the canonical target names, only when absent:
+When configuring domain docs, default to a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html) (one glossary and `docs/adr/`). Offer a multi-context layout only when the repository has real bounded contexts, not merely multiple packages. Record the chosen layout and consumption rules in `docs/agents/domain.md` using [domain.md](./domain.md).
 
-- `docs/adr/README.md`
-- `docs/adr/template.md`
-
-These files establish the maintenance mechanism; they are not an ADR and do not justify creating `0001`. Create a glossary or a numbered ADR only when a real term or decision exists. Never backfill historical rationale from code shape alone.
+If the user explicitly wants ADR scaffolding, seed each configured ADR root from `../domain-modeling/references/adr/`: use [README.md](../domain-modeling/references/adr/README.md) and [template.md](../domain-modeling/references/adr/template.md) for English, or [README-zh.md](../domain-modeling/references/adr/README-zh.md) and [template-zh.md](../domain-modeling/references/adr/template-zh.md) for Chinese, copying to `docs/adr/README.md` and `docs/adr/template.md` only when absent. Never create a placeholder `0001` or backfill historical rationale from code shape alone.
 
 For an existing ADR root, preserve its custom rules and template. Report duplicate numbers, broken supersession links, conflicting current decisions, and missing local guidance. Renumbering, merging, deleting, or rewriting historical ADRs requires separate explicit approval.
 
