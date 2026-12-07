@@ -159,6 +159,32 @@ class TestCheckSkills(unittest.TestCase):
             self.assertTrue(any("invalid last_synced_sha" in e for e in errors), errors)
             self.assertTrue(any("invalid last_scanned_sha" in e for e in errors), errors)
 
+    def test_validates_repo_local_skills_frontmatter_and_links(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            build_minimal_repo(
+                root,
+                skill_md="---\nname: sample\ndescription: Clean skill.\n---\n",
+                extra_files={
+                    ".agents/skills/local-tool/SKILL.md": (
+                        "---\n"
+                        "name: wrong-name\n"
+                        "description: Local maintenance skill.\n"
+                        "---\n"
+                        "See [missing](./does-not-exist.md).\n"
+                    )
+                },
+            )
+            errors, _ = check_skills.check_repo(root)
+            self.assertTrue(
+                any(".agents/skills/local-tool/SKILL.md: frontmatter name 'wrong-name' != directory 'local-tool'" in e for e in errors),
+                errors,
+            )
+            self.assertTrue(
+                any(".agents/skills/local-tool/SKILL.md: broken relative link './does-not-exist.md'" in e for e in errors),
+                errors,
+            )
+
 
 class TestCheckUpstreamsCli(unittest.TestCase):
     def test_accepts_bump_and_discovery_with_all_flag(self) -> None:

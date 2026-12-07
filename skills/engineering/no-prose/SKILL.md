@@ -39,8 +39,8 @@ Run this step whenever surviving prose remains to justify:
    - **Condition B**: domain-only instructions.
    - **Condition C**: minimal root instructions only, with zero extra docs or skills.
 3. **Maintain blinding hygiene**: write organic user prompts and sanitized project-shaped names (no `eval`, `judge`, `rubric`, `benchmark`, `candidate`, or `compare` strings visible to candidates), and never ask candidates to self-report which docs or skills they followed.
-4. **Audit raw transcripts**: distinguish files the agent actually opened from files merely sitting in system context, and flag any cross-condition read of git history, sibling branches, or other runs.
-5. **Grade blinded artifacts**: strip branch names, commit SHAs, and agent notes before grading. Run deterministic probe tests first; when subjective scoring is needed, use a separate judge model from another vendor, swapping A/B order across two passes (counting order flips as ties) and checking for verbosity bias.
+4. **Audit raw transcripts**: distinguish files the agent actually opened from files merely sitting in system context, and flag any cross-condition read of git history, sibling branches, or other runs. If the active harness exposes only final subagent summaries with no raw tool/file trace, judge from observable artifact shape and record `transcript audit: unavailable (summary-only subagent)` in the report.
+5. **Grade blinded artifacts**: strip branch names, commit SHAs, and agent notes before grading. Run deterministic probe tests first; when subjective scoring is needed, prefer a blinded judge model from another vendor, swapping A/B order across two passes (counting order flips as ties) and checking for verbosity bias. If no second vendor is available, fall back to a fresh-context same-model judge with mandatory swapped-order A/B two-pass judging and note `judge == generator` as a limitation in the scorecard.
 
 ## 4. Report, prune by the rule, and encode failures
 

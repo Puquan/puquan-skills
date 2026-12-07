@@ -17,11 +17,13 @@ puquan-skills/
 │   ├── frontend/        # UI craft, motion, prototyping, stress-testing, CLS, mobile web (7)
 │   └── productivity/    # Prose unslopping, prompt sharpening/reframing, decision framing, agent-doc craft (6)
 ├── .agents/skills/
+│   ├── eval-skill/      # Repo-local skill for change-scaled blinded skill evals & ablations
 │   └── sync-upstreams/  # Repo-local skill (/sync-upstreams) for maintaining upstream forks
 ├── scripts/
 │   ├── check-skills.py      # Validates skill frontmatter, manifest/README parity, and relative links
+│   ├── check-upstreams.py   # Tracks upstream git commits/diffs per skill without overwriting local edits
 │   ├── link-skills.sh       # Symlinks every skill into ~/.agents/skills and ~/.claude/skills
-│   └── check-upstreams.py   # Tracks upstream git commits/diffs per skill without overwriting local edits
+│   └── test_scripts.py      # Behavior tests for repo maintenance and gate scripts
 ├── upstreams.json       # Source-of-truth lineage manifest (upstream repos, paths, synced SHAs, local guardrails)
 └── LICENSE              # MIT (with full upstream attributions)
 ```

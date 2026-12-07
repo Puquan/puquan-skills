@@ -12,4 +12,5 @@ Goal: evolve an engineering standard and skill set that prevents code and doc ro
 ## Repo Maintenance
 
 - After adding, renaming, moving, or deleting a skill, run `./scripts/check-skills.py` and `./scripts/link-skills.sh --clean`.
-- `.agents/skills/` holds repo-only maintenance skills (e.g. `/sync-upstreams`); they are never published or linked globally.
+- After editing a skill's `description`/triggers or runtime behavior instructions (not typos, phrasing polish, links, or manifests), batch edits and run `eval-skill` at the Light regression tier at most once before committing or opening a PR; reserve Full blinded ablation for explicit `/eval-skill` requests or major rewrites/pruning.
+- `.agents/skills/` holds repo-only maintenance skills (`sync-upstreams`, `eval-skill`); they are never published or linked globally.

@@ -178,12 +178,38 @@ def check_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], dict[str, dict[s
             "bytes": skill_md.stat().st_size,
         }
 
-    # Check repo-only skills do not leak into published skills or upstreams.json
-    local_only_names = (
-        {p.parent.name for p in local_skills_root.rglob("SKILL.md")}
-        if local_skills_root.exists()
-        else set()
-    )
+    # Check repo-only skills under .agents/skills/ for valid layout, frontmatter, and relative links,
+    # while ensuring they never leak into published skills or upstreams.json
+    local_only_names: set[str] = set()
+    if local_skills_root.exists():
+        for local_skill_md in sorted(local_skills_root.rglob("SKILL.md")):
+            rel = local_skill_md.relative_to(local_skills_root)
+            if len(rel.parts) != 2:
+                errors.append(
+                    f".agents/skills/{rel.as_posix()}: expected .agents/skills/<name>/SKILL.md"
+                )
+                continue
+            local_name = rel.parts[0]
+            local_only_names.add(local_name)
+
+            fm, fm_errors = parse_frontmatter(local_skill_md, repo_root)
+            errors.extend(fm_errors)
+            fm_name = fm.get("name", "")
+            if fm_name != local_name:
+                errors.append(
+                    f".agents/skills/{rel.as_posix()}: frontmatter name '{fm_name}' != directory '{local_name}'"
+                )
+            if not fm.get("description", "").strip():
+                errors.append(
+                    f".agents/skills/{rel.as_posix()}: missing frontmatter description"
+                )
+            dmi_raw = fm.get("disable-model-invocation", "")
+            if dmi_raw and dmi_raw.lower() not in {"true", "false"}:
+                errors.append(
+                    f".agents/skills/{rel.as_posix()}: disable-model-invocation must be true or false (got '{dmi_raw}')"
+                )
+            for md_path in sorted(local_skill_md.parent.rglob("*.md")):
+                errors.extend(check_relative_links(md_path, repo_root))
 
     # 2. Check upstreams.json parity and schema integrity
     manifest = json.loads(upstreams_path.read_text(encoding="utf-8"))

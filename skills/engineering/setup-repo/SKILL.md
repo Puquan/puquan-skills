@@ -15,7 +15,7 @@ Configure the repository as a working environment for humans and agents. This is
 - Derive commands from manifests and scripts actually present. Never invent product facts, quality commands, or historical decision rationale.
 - Use the repo's existing tools. Add a tool or dependency only when it fills an approved gap; use its package manager CLI and keep manifests and lockfiles consistent.
 - Setup is idempotent. Rerunning updates owned blocks and reports drift without duplicating sections or resetting local choices.
-- Do not commit, publish, create tracker items, or enable CI schedules as a side effect. Creating labels is allowed only as part of the confirmed tracker setup.
+- Do not commit, publish, create tracker items, or enable CI schedules as a side effect.
 
 ## 1. Explore and classify
 
@@ -26,7 +26,7 @@ Inspect the whole repository root before proposing changes:
 - Instruction files: `AGENTS.md`, `CLAUDE.md`, symlinks, local overrides, and nested instruction files.
 - Project surface: README, `.gitignore`, source directories, manifests, lockfiles, package-manager fields, and runtime version files.
 - Quality gates: formatter, lint, typecheck, test, build, hooks, and CI configuration. Record exact commands and any gaps.
-- Workflow: issue tracker configuration, installed skills, existing triage labels, `docs/plans/`, and `docs/agents/`.
+- Workflow: issue tracker configuration, installed skills, `docs/plans/`, and `docs/agents/`.
 - Domain docs: glossary locations, `docs/adr/` and context-scoped ADR directories, existing templates, indexes, and architecture docs.
 
 For an existing repo, distinguish observed facts from inferred intent. Use Git history or PR records when available; leave unknown historical rationale unknown.
@@ -60,7 +60,6 @@ Add or update one `## Agent workflow` block. Replace that block in place on reru
 
 - Work routing and installed skills: see `docs/agents/workflow.md`.
 - Issue tracker: <one-line summary>. See `docs/agents/issue-tracker.md`.
-- Triage labels: see `docs/agents/triage-labels.md`.  # only when triage is installed
 - Domain docs: see `docs/agents/domain.md`.  # only when glossary/ADR docs exist or the user requested them
 ```
 
@@ -92,7 +91,6 @@ Choose the tracker from the remote and existing configuration:
 
 - GitHub, GitLab, local Markdown, or an explicitly described external tracker.
 - Write `docs/agents/issue-tracker.md` from the matching seed template in this skill folder.
-- If `triage` is installed, confirm the label vocabulary and write `docs/agents/triage-labels.md`; create missing remote labels only after the confirmed plan. Otherwise omit both the file and its AGENTS pointer.
 - Write `docs/agents/workflow.md` using [workflow.md](./workflow.md) as the seed. Include only installed skills and replace every placeholder with a verified repo command or an explicit `not configured`.
 
 The default route is clarification when needed, right-sized planning, optional ticket decomposition, execution with verification and review, then PR or delivery. Do not force every task through every stage.
