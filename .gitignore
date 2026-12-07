@@ -173,3 +173,7 @@ library/.system/
 
 # gstack plugin (installed separately, symlinked by install.sh)
 library/gstack.claude/settings.local.json
+
+# Python bytecode
+__pycache__/
+*.py[cod]

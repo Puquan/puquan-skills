@@ -122,19 +122,61 @@ def find_new_upstream_skills(cache: RepoCache, repo_url: str, base_sha: str, hea
     return sorted(p for p in out.splitlines() if p.endswith("/SKILL.md") or p == "SKILL.md")
 
 
-def main() -> int:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Track upstream skill repositories.")
     parser.add_argument("--skill", help="Filter status check to one local skill name")
     parser.add_argument("--diff", metavar="SKILL", help="Show upstream git log + diff for SKILL")
-    parser.add_argument("--bump", nargs="?", const="--all", metavar="SKILL_OR_ALL", help="Bump last_synced_sha to remote HEAD (pass skill name or --all)")
+    parser.add_argument(
+        "--bump",
+        nargs="?",
+        const="--all",
+        metavar="SKILL",
+        help="Bump last_synced_sha to remote HEAD (pass skill name, omit, or combine with --all)",
+    )
     parser.add_argument("--skip", metavar="SKILL", help="Bump last_synced_sha for SKILL and record skip reason in upstreams.json")
     parser.add_argument("--reason", help="Reason for --skip (required with --skip)")
-    parser.add_argument("--bump-discovery", nargs="?", const="--all", metavar="UPSTREAM_OR_ALL", help="Advance last_scanned_sha for upstream new-skill discovery")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--bump-discovery",
+        nargs="?",
+        const="--all",
+        metavar="UPSTREAM",
+        help="Advance last_scanned_sha for upstream new-skill discovery (pass upstream name, omit, or combine with --all)",
+    )
+    parser.add_argument(
+        "--all",
+        dest="all_targets",
+        action="store_true",
+        help="Target all skills with --bump or all upstreams with --bump-discovery",
+    )
+    args = parser.parse_args(argv)
+
+    actions = sum(bool(x) for x in (args.diff, args.bump, args.skip, args.bump_discovery))
+    if actions > 1:
+        parser.error("choose at most one of --diff, --bump, --skip, or --bump-discovery")
+
+    if args.all_targets:
+        if args.bump is not None:
+            if args.bump != "--all":
+                parser.error("--all cannot be combined with an explicit skill name for --bump")
+        elif args.bump_discovery is not None:
+            if args.bump_discovery != "--all":
+                parser.error("--all cannot be combined with an explicit upstream name for --bump-discovery")
+        else:
+            parser.error("--all requires --bump or --bump-discovery")
+
+    if args.bump == "all":
+        args.bump = "--all"
+    if args.bump_discovery == "all":
+        args.bump_discovery = "--all"
 
     if args.skip and not args.reason:
-        print("error: --skip requires --reason \"...\"", file=sys.stderr)
-        return 2
+        parser.error('--skip requires --reason "..."')
+
+    return args
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
 
     manifest = load_manifest()
     repos = manifest["upstreams"]

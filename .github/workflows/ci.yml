@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skill catalog, manifest, and links
+        run: python3 scripts/check-skills.py --stats
+
+      - name: Run maintenance and gate script tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Check shell script syntax
+        run: bash -n scripts/link-skills.sh
