@@ -333,8 +333,8 @@
     "pr": {
       "local_path": "skills/engineering/pr",
       "invocation": "model",
-      "relationship": "upstream-mirror",
-      "local_customizations": "Direct copy from mattpocock/skills.",
+      "relationship": "customized-fork",
+      "local_customizations": "Added one-line pointer to docs/agents/issue-tracker.md when creating or updating PRs so non-GitHub hosts (Gitea/tea, GitLab/glab) are used instead of assuming gh.",
       "sources": [
         {
           "upstream": "mattpocock",

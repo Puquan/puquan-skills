@@ -9,7 +9,7 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-Use this template for writing the PR body:
+Use this template for writing the PR body. If the user also asks to create or update the PR, use the repository's `docs/agents/issue-tracker.md` commands (for example `tea`, `gh`, or `glab`) rather than assuming `gh`:
 
 ```markdown
 ## Summary

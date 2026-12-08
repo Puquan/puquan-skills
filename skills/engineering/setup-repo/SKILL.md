@@ -26,7 +26,8 @@ Inspect the whole repository root before proposing changes:
 - Instruction files: `AGENTS.md`, `CLAUDE.md`, symlinks, local overrides, and nested instruction files.
 - Project surface: README, `.gitignore`, source directories, manifests, lockfiles, package-manager fields, and runtime version files.
 - Quality gates: formatter, lint, typecheck, test, build, hooks, and CI configuration. Record exact commands and any gaps.
-- Workflow: issue tracker configuration, installed skills, `docs/plans/`, and `docs/agents/`.
+- Workflow: issue/PR tracker configuration, existing repo rules, installed skills, `docs/plans/`, and `docs/agents/`.
+- Tracker prerequisites: when a remote tracker is detected or configured, check whether its CLI (`tea`, `gh`, `glab`) is available on `PATH` and authenticated for the target host.
 - Domain docs: glossary locations, `docs/adr/` and context-scoped ADR directories, existing templates, indexes, and architecture docs.
 
 For an existing repo, distinguish observed facts from inferred intent. Use Git history or PR records when available; leave unknown historical rationale unknown.
@@ -43,7 +44,13 @@ Report:
 4. Missing quality gates and the least disruptive tool for each, if any.
 5. External actions such as label creation, listed separately.
 
-Ask only for choices exploration cannot settle. A new repo normally needs its intended stack and tracker; an existing repo usually needs confirmation only for consequential replacements or migrations. Do not proceed with writes until the user approves the plan.
+Ask only for choices exploration cannot settle:
+
+- **New repo**: ask for the intended stack, documentation language (if unknown), and which platform/tracker manages issues and PRs (Gitea, GitHub, GitLab, local Markdown, or another external tracker).
+- **Existing repo with established rules** (existing `AGENTS.md` / `docs/agents/issue-tracker.md` or unambiguous tracker config): preserve established choices and report any drift or missing prerequisites.
+- **Existing repo without tracker rules (or ambiguous self-hosted / multi-remote host)**: present observed clues (`.gitea/`, `.gitlab-ci.yml`, `.github/`, remotes) and explicitly ask which platform/tracker manages the repo.
+
+Include missing prerequisites (missing tracker CLI, unauthenticated host login, or missing quality-gate tools) as explicit opt-in items: offer to help install missing tools using the current OS's package manager or official installer, or guide interactive login. Do not proceed with writes or installations until the user approves the plan.
 
 ## 3. Establish the repo baseline
 
@@ -59,11 +66,11 @@ Add or update one `## Agent workflow` block. Replace that block in place on reru
 ## Agent workflow
 
 - Work routing and installed skills: see `docs/agents/workflow.md`.
-- Issue tracker: <one-line summary>. See `docs/agents/issue-tracker.md`.
+- Issues & PRs (<platform>, `<remote>`, `<owner>/<repo>` via `<cli>`): read `docs/agents/issue-tracker.md` before creating, reading, commenting on, or reviewing any issue or PR.
 - Domain docs: see `docs/agents/domain.md`.  # only when glossary/ADR docs exist or the user requested them
 ```
 
-On GitLab, end the issue tracker summary with: `Write merge request (MR) descriptions with the \`pr\` skill.` Keep the instruction file to triggers and pointers, never full policy prose.
+For a local Markdown tracker, replace the `Issues & PRs` line with `- Issues: local Markdown in \`.scratch/\`. See \`docs/agents/issue-tracker.md\`.` On GitLab, replace `PRs` / `PR` with `MRs` / `MR` and end the line with `Write merge request (MR) descriptions with the \`pr\` skill.` Keep the instruction file to triggers and pointers, never full policy prose.
 
 ### README and ignore rules
 
@@ -88,12 +95,12 @@ Document one exact command per available gate (plus any fast inner-loop command)
 
 ## 5. Configure work tracking and routing
 
-Choose the tracker from the remote and existing configuration:
+Choose or confirm the tracker using the new vs. existing-rules classification from Steps 1–2:
 
 - GitHub, GitLab, Gitea, local Markdown, or an explicitly described external tracker.
-- Self-hosted hosts (Gitea, self-hosted GitLab) cannot always be inferred from the remote domain alone: check `.gitea/`, configured CLI logins (`tea logins list`, `glab`), or ask the user when the host or primary remote is ambiguous.
-- If the chosen tracker's CLI (`tea`, `gh`, `glab`) is missing (`command -v <cli>`), ask the user whether to install it (or fall back to REST API / local Markdown) instead of installing without approval or failing silently.
-- Write `docs/agents/issue-tracker.md` from the matching seed template in this skill folder ([issue-tracker-github.md](./issue-tracker-github.md), [issue-tracker-gitlab.md](./issue-tracker-gitlab.md), [issue-tracker-gitea.md](./issue-tracker-gitea.md), or [issue-tracker-local.md](./issue-tracker-local.md)).
+- Self-hosted hosts (Gitea, self-hosted GitLab) cannot always be inferred from the remote domain alone: check `.gitea/`, `.gitlab-ci.yml`, configured CLI logins (`tea logins status`, `glab auth status`), or ask the user when the host or primary remote is ambiguous.
+- If the chosen tracker's CLI (`tea`, `gh`, `glab`) is missing from `PATH` or not authenticated for the target host, ask the user whether to help install it (using the current OS's package manager or official installer) and guide login (never install unapproved tools or store tokens in repo files); otherwise document the agreed fallback (REST API or local Markdown).
+- Write `docs/agents/issue-tracker.md` from the matching seed template in this skill folder ([issue-tracker-github.md](./issue-tracker-github.md), [issue-tracker-gitlab.md](./issue-tracker-gitlab.md), [issue-tracker-gitea.md](./issue-tracker-gitea.md), or [issue-tracker-local.md](./issue-tracker-local.md)), replacing repository placeholders (`<gitea-remote>`, `<owner>`, `<repo>`) with the repo's verified values.
 - Write `docs/agents/workflow.md` using [workflow.md](./workflow.md) as the seed. Include only installed skills and replace every placeholder with a verified repo command or an explicit `not configured`.
 
 The default route is clarification when needed, right-sized planning, optional ticket decomposition, execution with verification and review, then PR or delivery. Do not force every task through every stage.
@@ -115,4 +122,4 @@ For an existing ADR root, preserve its custom rules and template. Report duplica
 - Confirm a second setup pass would update the same owned blocks without duplication.
 - Review `git status` and the final diff for unrelated changes and generated artifacts.
 
-Report the new/existing path taken, files changed, exact checks and results, unconfigured capabilities, and any existing-repo findings left for a separate migration. Mention `/puquan-plan`, `/to-tickets`, `/puquan-work`, and `/pr` only when installed and relevant to the next task.
+Report the new/existing path taken, files changed, exact checks and results, unconfigured capabilities, any remaining CLI install/login prerequisites awaiting user action, and any existing-repo findings left for a separate migration. Mention `/puquan-plan`, `/to-tickets`, `/puquan-work`, and `/pr` only when installed and relevant to the next task.

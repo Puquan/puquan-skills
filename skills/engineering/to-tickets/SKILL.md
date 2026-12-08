@@ -31,7 +31,7 @@ Present the proposed breakdown as a numbered list showing **Title**, **Blocked b
 
 ### 4. Publish Tickets
 
-Follow the repo's `docs/agents/issue-tracker.md` when present; otherwise detect the tracker from remotes and configured CLIs (`tea`, `gh`, `glab`, Linear) or ask the user when the host or primary remote is ambiguous. If the required tracker CLI is missing, ask the user whether to install it before falling back to REST API or local files:
+Follow the repo's `docs/agents/issue-tracker.md` when present; otherwise detect the tracker from remotes and configured CLIs (`tea`, `gh`, `glab`, Linear) or ask the user when the host or primary remote is ambiguous. If the required tracker CLI is missing from `PATH`, ask the user whether to help install it before falling back to REST API or local files:
 
 - **Real issue tracker (Gitea, GitHub, GitLab, Linear, etc.)**: publish one issue per ticket in dependency order (blockers first) so both native blocking dependencies (when supported) and the body's `Blocked by` section reference real issue IDs. Link the source `docs/plans/*.md` path or parent issue in each ticket body, and apply the `ready-for-agent` label when it exists or can be created unless told otherwise. Never close or overwrite the parent issue.
 - **Local files (fallback or when requested)**: write one file per ticket under `.scratch/<slug>/issues/<NN>-<ticket-slug>.md` in dependency order.
