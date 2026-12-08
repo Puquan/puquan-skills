@@ -24,7 +24,7 @@ If key product behavior (WHAT) is still ambiguous, ask focused blocking question
 
 1. **Trace before designing**: read the real modules, schemas, and callers the work touches so no premise contradicts the live codebase.
 2. **Sketch two shapes**: for any non-trivial boundary or state model, compare two competing designs (types, ownership, data flow) and explain why the chosen shape wins.
-3. **Pick testing seams**: choose the fewest, highest public seams that verify observable behavior without coupling to internals (aligned with [`../test-audit/SKILL.md`](../test-audit/SKILL.md)).
+3. **Pick testing seams**: choose the fewest, highest public seams that verify observable behavior without coupling to internals (aligned with [`../test-audit/SKILL.md`](../test-audit/SKILL.md)). Match verification style to the problem: integration tests at public seams, contract tests across adapters, property/fuzz or differential tests for parsers, state machines, and migrations, and minimal smoke E2E only for critical end-to-end wiring.
 4. **Write `docs/plans/YYYY-MM-DD-<slug>.md`** with these sections (drop any section that genuinely does not apply):
 
 ```markdown

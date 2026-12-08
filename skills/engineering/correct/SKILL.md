@@ -47,7 +47,7 @@ A custom count ratchet is a last resort for deterministic custom rules with acce
 
 ## 4. Implement and verify
 
-Choose the weakest sufficient mechanism: remove unsupported paths through architecture, represent illegal states through types, use standard lint for deterministic patterns, custom static checks only for gaps, behavior tests for observable behavior, and concise docs for judgment.
+Choose the weakest sufficient mechanism: delete dead code and legacy patterns so agents cannot imitate them (using AST-based codemods rather than find-and-replace for repo-wide migrations), remove unsupported paths through architecture, represent illegal states through types, use standard linters plus module-boundary or dead-code checks for deterministic patterns, custom static checks only for gaps, behavior tests for observable behavior, and concise docs for judgment.
 
 Before broad rollout, prove:
 

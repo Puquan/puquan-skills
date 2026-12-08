@@ -21,10 +21,12 @@ Keep only rows whose skills are installed. Add repo-specific routes below this t
 
 Run the gates that cover the changed surface, using the repository's configured package manager:
 
+- Fast inner loop (changed lint / targeted test): `<fast-inner-loop-command-or-not-configured>`
 - Format: `<format-command-or-not-configured>`
 - Lint: `<lint-command-or-not-configured>`
 - Typecheck: `<typecheck-command-or-not-configured>`
-- Test: `<test-command-or-not-configured>`
+- Dead-code / boundary check: `<boundary-or-dead-code-command-or-not-configured>`
+- Test (full): `<test-command-or-not-configured>`
 - Build / production verification: `<build-command-or-not-configured>`
 
 A gate is complete only when its command ran and its output supports the result. Report blocked or unconfigured checks instead of treating them as passes.

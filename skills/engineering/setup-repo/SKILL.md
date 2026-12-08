@@ -78,12 +78,13 @@ Use the detected package manager and existing scripts as the interface. Cover on
 - formatting;
 - lint;
 - typecheck where the language supports it;
-- tests at the project's existing seams;
+- dead-code / unused-export and module-boundary checks where relevant;
+- tests at the project's existing seams (separating a fast diff-scoped / targeted inner loop from full verification when the suite is slow);
 - build or production verification when the project has a deployable artifact.
 
-For a new repo, configure the approved stack's conventional strict defaults. For an existing repo, prefer composing current commands over replacing tools. Do not reformat the tree, relax rules, or create a broad lint baseline to make setup green.
+For a new repo, configure the approved stack's conventional strict defaults. For an existing repo, prefer composing current commands over replacing tools. Do not reformat the tree, relax rules, or create a broad lint baseline to make setup green. Prefer hermetic local gates that isolate external third-party walls (external auth providers, hardware, remote APIs) at the system boundary via test-only adapters or HTTP stubs rather than live external services.
 
-Document one exact command per available gate in `docs/agents/workflow.md`. Add or update hooks only when a hook manager already exists or the user approved one. Mirror the same commands in CI when CI exists or the user approved a new pipeline; otherwise leave CI absent and report it. Setup establishes execution paths, not new project policy: repeated-mistake hardening and new lint rules go through `correct` with their own evidence and approval gates.
+Document one exact command per available gate (plus any fast inner-loop command) in `docs/agents/workflow.md`. Add or update hooks only when a hook manager already exists or the user approved one. Mirror the same commands in CI when CI exists or the user approved a new pipeline; otherwise leave CI absent and report it. Setup establishes execution paths, not new project policy: repeated-mistake hardening and new lint rules go through `correct` with their own evidence and approval gates.
 
 ## 5. Configure work tracking and routing
 

@@ -54,6 +54,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
+- **Silent Fallback / Zombie Compat**: swallowing errors to return empty or default values, disguising dependency failure as valid empty data, failing open on access/auth checks, or keeping unreferenced dual-path compatibility shims instead of cutting over. → fail loud at the boundary, expose degraded state explicitly, or delete the obsolete path.
 
 Check the diff for three additional rot surfaces and load their criteria on demand (resolved relative to this `SKILL.md`):
 
