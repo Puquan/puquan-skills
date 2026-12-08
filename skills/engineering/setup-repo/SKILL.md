@@ -84,14 +84,16 @@ Use the detected package manager and existing scripts as the interface. Cover on
 
 For a new repo, configure the approved stack's conventional strict defaults. For an existing repo, prefer composing current commands over replacing tools. Do not reformat the tree, relax rules, or create a broad lint baseline to make setup green. Prefer hermetic local gates that isolate external third-party walls (external auth providers, hardware, remote APIs) at the system boundary via test-only adapters or HTTP stubs rather than live external services.
 
-Document one exact command per available gate (plus any fast inner-loop command) in `docs/agents/workflow.md`. Add or update hooks only when a hook manager already exists or the user approved one. Mirror the same commands in CI when CI exists or the user approved a new pipeline; otherwise leave CI absent and report it. Setup establishes execution paths, not new project policy: repeated-mistake hardening and new lint rules go through `correct` with their own evidence and approval gates.
+Document one exact command per available gate (plus any fast inner-loop command) in `docs/agents/workflow.md`. Add or update hooks only when a hook manager already exists or the user approved one. Mirror the same commands in CI when CI exists (`.github/workflows/`, `.gitea/workflows/`, `.gitlab-ci.yml`, etc.) or the user approved a new pipeline; otherwise leave CI absent and report it. On self-hosted CI such as Gitea Actions, verify runner images and offline/network constraints rather than assuming GitHub-hosted actions work unchanged (note that Gitea Actions falls back to `.github/workflows/` when `.gitea/workflows/` is absent). Setup establishes execution paths, not new project policy: repeated-mistake hardening and new lint rules go through `correct` with their own evidence and approval gates.
 
 ## 5. Configure work tracking and routing
 
 Choose the tracker from the remote and existing configuration:
 
-- GitHub, GitLab, local Markdown, or an explicitly described external tracker.
-- Write `docs/agents/issue-tracker.md` from the matching seed template in this skill folder.
+- GitHub, GitLab, Gitea, local Markdown, or an explicitly described external tracker.
+- Self-hosted hosts (Gitea, self-hosted GitLab) cannot always be inferred from the remote domain alone: check `.gitea/`, configured CLI logins (`tea logins list`, `glab`), or ask the user when the host or primary remote is ambiguous.
+- If the chosen tracker's CLI (`tea`, `gh`, `glab`) is missing (`command -v <cli>`), ask the user whether to install it (or fall back to REST API / local Markdown) instead of installing without approval or failing silently.
+- Write `docs/agents/issue-tracker.md` from the matching seed template in this skill folder ([issue-tracker-github.md](./issue-tracker-github.md), [issue-tracker-gitlab.md](./issue-tracker-gitlab.md), [issue-tracker-gitea.md](./issue-tracker-gitea.md), or [issue-tracker-local.md](./issue-tracker-local.md)).
 - Write `docs/agents/workflow.md` using [workflow.md](./workflow.md) as the seed. Include only installed skills and replace every placeholder with a verified repo command or an explicit `not configured`.
 
 The default route is clarification when needed, right-sized planning, optional ticket decomposition, execution with verification and review, then PR or delivery. Do not force every task through every stage.

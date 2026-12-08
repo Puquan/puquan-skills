@@ -11,7 +11,7 @@ Execute concrete engineering work from any structured entry point through local 
 ## Step 1: Input Triage & Workspace Safety
 
 1. **Resolve the input**:
-   - **Single or multiple Issues (`#133`, `#144`, GitHub/Linear URLs)**: fetch each issue's full body and comments via the repo's tracker (`gh issue view`, Linear, or local ticket files). Also read any linked `docs/plans/*.md` or parent issue for context, and parse `Blocked by` edges.
+   - **Single or multiple Issues (`#133`, `#144`, or tracker issue URLs)**: fetch each issue's full body and comments via `docs/agents/issue-tracker.md` (falling back to the detected tracker CLI such as `tea`, `gh`, `glab`, Linear, or local ticket files; if the required tracker CLI is missing, ask the user whether to install it). Also read any linked `docs/plans/*.md` or parent issue for context, and inspect both native blocking dependencies and `Blocked by` edges.
    - **Durable Plan (`docs/plans/*.md`)**: read the plan and extract its Vertical-Slice Task Units and dependency edges.
    - **Chat brief / direct prompt**: use the agreed scope from conversation without re-planning.
 2. **Branch safety**: check `git status` and current branch. Never write directly on the default branch (`main`/`master`) unless the user explicitly directed that in this session; create or switch to a feature/integration branch. Do not absorb unrelated pre-existing dirty files into your commits.
@@ -20,7 +20,7 @@ Execute concrete engineering work from any structured entry point through local 
 
 - **Inline Mode** (single issue, small task, or strictly sequential chain): execute directly on the feature branch slice by slice using the **Vertical-Slice TDD Loop** below.
 - **Parallel Worktree Mode** (multiple independent issues such as `/puquan-work #133 #144`, or a multi-unit plan with an open parallel frontier):
-  1. Create an **integration branch** (and optionally a draft PR once the first unit merges if the repo closes work via PRs).
+  1. Create an **integration branch** (and optionally push it and open a draft PR via the tracker's PR commands once the first unit merges if the repo closes work via PRs).
   2. Delegate all hands-on work—including debugging and post-review fixes—to fresh-context subagents so the coordinator stays sparse.
   3. Maintain the dependency frontier: for each unblocked unit/ticket, spawn a fresh-context **implementer subagent** in its own isolated `git worktree` / branch based on the integration branch. Pass sparse context pointers (issue/plan path, `GLOSSARY.md`/ADRs, prior relevant commits) plus the **Vertical-Slice TDD Loop** below.
   4. As each implementer finishes, merge its branch into the integration branch (resolving conflicts cleanly) and unblock downstream frontier tickets until every ticket is complete.
@@ -40,4 +40,4 @@ Execute concrete engineering work from any structured entry point through local 
 
 1. Run the repo's full verification gates (configured in `docs/agents/workflow.md`: test suite, typecheck, linter, and build if applicable) on the full branch changes.
 2. Run `code-review` against the base branch (its Standards axis automatically loads [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md), [`../test-audit/SKILL.md`](../test-audit/SKILL.md), and [`../no-prose/SKILL.md`](../no-prose/SKILL.md) static rules when those surfaces changed). Fix all verified issues (in Parallel Worktree Mode, delegate fixes to a single fresh implementer subagent) and re-run checks.
-3. Clean up any temporary worktrees. If a draft PR exists, rewrite its body via `pr` (preserving closing references such as `Closes #<id>`), comment the `code-review` reports on it, and mark it ready for review. Otherwise report completed issues/units, branch name, verification commands and results, and review outcome (using `pr` when a new PR body is requested).
+3. Clean up any temporary worktrees. If a draft PR exists, use the tracker's PR commands (`docs/agents/issue-tracker.md`) to rewrite its body via `pr` (preserving closing references such as `Closes #<id>`), comment the `code-review` reports on it, and mark it ready for review. Otherwise report completed issues/units, branch name, verification commands and results, and review outcome (using `pr` when a new PR body is requested).

@@ -54,5 +54,5 @@ Numbered, end-to-end verifiable slices sized for a single fresh context window:
 - **Tier 1 / Tier 2**: present the brief/sketch and ask whether to proceed with `/puquan-work` (or save as a durable plan).
 - **Tier 3**: report the saved path (`docs/plans/YYYY-MM-DD-<slug>.md`) and present three next-step options, then stop:
   1. **`/interrogate`**: red-team this plan against the live codebase before writing code (recommended for large or risky designs).
-  2. **`/to-tickets`**: split this plan into vertical-slice issues (GitHub/Linear or local files) for team delegation or parallel automation.
+  2. **`/to-tickets`**: split this plan into vertical-slice issues (configured issue tracker or local files) for team delegation or parallel automation.
   3. **`/puquan-work`**: implement directly from this plan file.
