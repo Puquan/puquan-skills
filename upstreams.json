@@ -475,6 +475,13 @@
         }
       ]
     },
+    "rebuild-repo": {
+      "local_path": "skills/engineering/rebuild-repo",
+      "invocation": "user",
+      "relationship": "local-original",
+      "local_customizations": "Original stack-agnostic brownfield repository audit and staged rebuild skill covering forge/CI mismatch, false-green diff-only and fail-open checks, paper gates in sprawling instruction trees, stale/feature-spec ADRs, zombie transition scaffolding, and hygiene debt baselines; orchestrates setup-repo, correct, no-prose (including blinded ablation), domain-modeling, test-audit, and comment-audit without duplicating their policies.",
+      "sources": []
+    },
     "reframe": {
       "local_path": "skills/productivity/reframe",
       "invocation": "user",

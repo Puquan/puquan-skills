@@ -1,6 +1,6 @@
 # puquan-skills
 
-Personal curated collection of AI agent skills for software engineering, UI craft, and clear prose. Built to prevent code and doc rot while pushing AI coding toward reliable automation—with strict **context-budget discipline** (9 high-leverage skills model-invoked in always-on context; 18 specialized workflows user-invoked via `disable-model-invocation: true` at zero idle token cost).
+Personal curated collection of AI agent skills for software engineering, UI craft, and clear prose. Built to prevent code and doc rot while pushing AI coding toward reliable automation—with strict **context-budget discipline** (9 high-leverage skills model-invoked in always-on context; 19 specialized workflows user-invoked via `disable-model-invocation: true` at zero idle token cost).
 
 ## Philosophy
 
@@ -13,7 +13,7 @@ Personal curated collection of AI agent skills for software engineering, UI craf
 ```text
 puquan-skills/
 ├── skills/
-│   ├── engineering/     # Architecture, planning, red-team, issue execution, reviews, hygiene (14)
+│   ├── engineering/     # Architecture, planning, red-team, issue execution, reviews, hygiene (15)
 │   ├── frontend/        # UI craft, motion, prototyping, stress-testing, CLS, mobile web (7)
 │   └── productivity/    # Prose unslopping, prompt sharpening/reframing, decision framing, agent-doc craft (6)
 ├── .agents/skills/
@@ -56,7 +56,7 @@ cd puquan-skills
 
 ---
 
-## Skills Catalog (27 Total)
+## Skills Catalog (28 Total)
 
 ### Model-invoked (9 skills: active automatically when relevant)
 
@@ -72,7 +72,7 @@ cd puquan-skills
 | **[plain-decision](./skills/productivity/plain-decision/SKILL.md)** | `productivity` | Ground jargon-heavy choices and abstract tradeoffs in plain language and concrete consequences | Original |
 | **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** | `productivity` | Principles for writing predictable `SKILL.md`, `AGENTS.md`, and `CLAUDE.md` files | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
 
-### User-invoked (18 skills: `disable-model-invocation: true`, zero idle context load)
+### User-invoked (19 skills: `disable-model-invocation: true`, zero idle context load)
 
 | Command | Bucket | Purpose | Upstream Lineage |
 | :--- | :--- | :--- | :--- |
@@ -85,6 +85,7 @@ cd puquan-skills
 | **`/puquan-work`** ([SKILL.md](./skills/engineering/puquan-work/SKILL.md)) | `engineering` | Execute issues (`#133 #144`), `docs/plans/*.md`, or briefs via adaptive inline/parallel TDD + review | Synthesis of [mattpocock/implement-spec](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement-spec), `implement`, [ce-work](https://github.com/EveryInc/compound-engineering-plugin/tree/main/skills/ce-work), `tdd` |
 | **`/interrogate`** ([SKILL.md](./skills/engineering/interrogate/SKILL.md)) | `engineering` | Parallel red-team stress-test for code changes, plans, and large designs (proof-only findings, adaptive cross-model panel) | Synthesis of [pstack/interrogate](https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate), `arena`, `in-your-own-words` |
 | **`/setup-repo`** ([SKILL.md](./skills/engineering/setup-repo/SKILL.md)) | `engineering` | Set up new/existing repos with agent instructions, quality gates, workflow routing, trackers, and optional domain docs | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills) |
+| **`/rebuild-repo`** ([SKILL.md](./skills/engineering/rebuild-repo/SKILL.md)) | `engineering` | Audit an existing repo for gate rot, paper gates in `AGENTS.md`, stale ADRs, and debt baselines, then run a staged rebuild | Original (orchestrates `setup-repo`, `correct`, `no-prose`, `domain-modeling`, `test-audit`, `comment-audit`) |
 | **`/prototype`** ([SKILL.md](./skills/frontend/prototype/SKILL.md)) | `frontend` | Build 3-5 working UI variants on an isolated dev-guarded route behind a live glass picker | Synthesis of [emilkowalski/prototype](https://github.com/emilkowalski/skills/tree/main/skills/prototype) + [mattpocock/prototype](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype) |
 | **`/pick-ui-library`** ([SKILL.md](./skills/frontend/pick-ui-library/SKILL.md)) | `frontend` | Pick battle-tested frontend libraries (Base UI, Sonner, cmdk, Motion, Virtuoso) | Fork of [emilkowalski/pick-ui-library](https://github.com/emilkowalski/skills/tree/main/skills/pick-ui-library) |
 | **`/break-ui`** ([SKILL.md](./skills/frontend/break-ui/SKILL.md)) | `frontend` | Feed UI components realistic worst-case data behind a dev toggle and report layout breaks | Fork of [emilkowalski/break-ui](https://github.com/emilkowalski/skills/tree/main/skills/break-ui) |

@@ -122,4 +122,4 @@ For an existing ADR root, preserve its custom rules and template. Report duplica
 - Confirm a second setup pass would update the same owned blocks without duplication.
 - Review `git status` and the final diff for unrelated changes and generated artifacts.
 
-Report the new/existing path taken, files changed, exact checks and results, unconfigured capabilities, any remaining CLI install/login prerequisites awaiting user action, and any existing-repo findings left for a separate migration. Mention `/puquan-plan`, `/to-tickets`, `/puquan-work`, and `/pr` only when installed and relevant to the next task.
+Report the new/existing path taken, files changed, exact checks and results, unconfigured capabilities, any remaining CLI install/login prerequisites awaiting user action, and any existing-repo findings left for a separate migration (recommend `/rebuild-repo` whenever remediation requires changing policies or CI gates, rewriting debt baselines, or retiring obsolete docs, ADRs, or scaffolding). Mention `/puquan-plan`, `/to-tickets`, `/puquan-work`, and `/pr` only when installed and relevant to the next task.

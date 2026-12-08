@@ -13,6 +13,7 @@ Use the lightest route that completes the request. Small, clear tasks can go str
 | Review | A diff or PR needs an independent standards/spec review | `/code-review` |
 | Harden | A mistake class has recurred with concrete evidence | `/correct` |
 | Prune docs | Agent instructions, rules, skills, or ADRs feel bloated or stale | `/no-prose` |
+| Rebuild repo | Existing repo gates, CI, agent docs, ADRs, or debt baselines have rotted | `/rebuild-repo` |
 | Deliver | A PR body is needed | `/pr` |
 
 Keep only rows whose skills are installed. Add repo-specific routes below this table rather than changing the meaning of the shared entry points.
