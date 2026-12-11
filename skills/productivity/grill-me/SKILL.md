@@ -33,7 +33,7 @@ A question whose answer depends on another question still open in this round bel
 
 ## Completion & Handoff
 
-The session is done when the frontier is empty: every branch visited, nothing silently assumed. Restate the settled WHAT briefly and do not edit code yet. Offer the natural next step:
+The session is done when the frontier is empty: every branch visited, every fact looked up, nothing silently assumed. Restate the settled WHAT briefly and do not edit code yet. Offer the natural next step:
 - `/puquan-plan` to shape HOW (or write a durable plan under `docs/plans/`),
 - `/to-tickets` to split directly into vertical-slice issues, or
 - `/puquan-work` to implement immediately if the change is small.

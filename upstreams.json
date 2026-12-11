@@ -10,7 +10,7 @@
         "skills/engineering",
         "skills/productivity"
       ],
-      "last_scanned_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762"
+      "last_scanned_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e"
     },
     "emilkowalski": {
       "repo": "https://github.com/emilkowalski/skills.git",
@@ -21,7 +21,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
+      "last_scanned_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa"
     },
     "cursor-pstack": {
       "repo": "https://github.com/cursor/plugins.git",
@@ -32,7 +32,7 @@
       "skills_roots": [
         "pstack/skills"
       ],
-      "last_scanned_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543"
+      "last_scanned_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a"
     },
     "tw93-waza": {
       "repo": "https://github.com/tw93/Waza.git",
@@ -54,7 +54,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6"
+      "last_scanned_sha": "583b65a74d801452949eee62242c1e432b804b1e"
     },
     "everyinc-ce": {
       "repo": "https://github.com/EveryInc/compound-engineering-plugin.git",
@@ -65,7 +65,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13"
+      "last_scanned_sha": "6e78c80ad2dfeb225c4a22ddaa1eb77ee14840d2"
     }
   },
   "skills": {
@@ -80,8 +80,17 @@
           "paths": [
             "skills/break-ui"
           ],
-          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "last_synced_at": "2026-12-11"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "emilkowalski",
+          "from_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "to_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "date": "2026-12-11",
+          "reason": "Upstream #63/#64 only changed Initial Response boilerplate (removed locally) and ONE->one casing."
         }
       ]
     },
@@ -96,8 +105,8 @@
           "paths": [
             "skills/engineering/code-review"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -112,8 +121,8 @@
           "paths": [
             "skills/engineering/codebase-design"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -128,8 +137,8 @@
           "paths": [
             "pstack/skills/correct"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -145,8 +154,8 @@
             "pstack/skills/no-comments",
             "pstack/agents/comment-sicko.md"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -161,8 +170,8 @@
           "paths": [
             "skills/engineering/diagnosing-bugs"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -177,8 +186,17 @@
           "paths": [
             "skills/engineering/domain-modeling"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "mattpocock",
+          "from_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "to_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "date": "2026-12-11",
+          "reason": "Net empty diff (#1577 reverted by #1578)."
         }
       ]
     },
@@ -194,8 +212,8 @@
             "skills/emil-design-eng",
             "skills/choreograph"
           ],
-          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -210,8 +228,17 @@
           "paths": [
             "skills/fix-layout-shift"
           ],
-          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "last_synced_at": "2026-12-11"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "emilkowalski",
+          "from_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "to_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "date": "2026-12-11",
+          "reason": "Upstream dropped scripts/shifts.cjs and replaced it with prose harness instructions; local fork preserves the deterministic bundled script."
         }
       ]
     },
@@ -227,16 +254,16 @@
             "skills/productivity/grill-me",
             "skills/productivity/grilling"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         },
         {
           "upstream": "everyinc-ce",
           "paths": [
             "skills/ce-brainstorm"
           ],
-          "last_synced_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "6e78c80ad2dfeb225c4a22ddaa1eb77ee14840d2",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -253,8 +280,8 @@
             "pstack/skills/arena",
             "pstack/skills/in-your-own-words"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -269,8 +296,17 @@
           "paths": [
             "skills/mobile-native"
           ],
-          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "last_synced_at": "2026-12-11"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "emilkowalski",
+          "from_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "to_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "date": "2026-12-11",
+          "reason": "Upstream #63/#64 only changed Initial Response boilerplate (removed locally) and ONE->one casing."
         }
       ]
     },
@@ -285,8 +321,8 @@
           "paths": [
             "skills/modern-web-guidance"
           ],
-          "last_synced_sha": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
-          "last_synced_at": "2026-12-02"
+          "last_synced_sha": "583b65a74d801452949eee62242c1e432b804b1e",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -302,8 +338,8 @@
             "pstack/skills/no-prose",
             "pstack/skills/poteto-mode/playbooks/eval.md"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -318,8 +354,17 @@
           "paths": [
             "skills/pick-ui-library"
           ],
-          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "last_synced_at": "2026-12-11"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "emilkowalski",
+          "from_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "to_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "date": "2026-12-11",
+          "reason": "Upstream #65 only changed Initial Response boilerplate (removed locally)."
         }
       ]
     },
@@ -341,8 +386,8 @@
           "paths": [
             "skills/engineering/pr"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -357,16 +402,16 @@
           "paths": [
             "skills/prototype"
           ],
-          "last_synced_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "last_synced_at": "2026-12-11"
         },
         {
           "upstream": "mattpocock",
           "paths": [
             "skills/engineering/prototype"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         }
       ],
       "skipped": [
@@ -383,6 +428,20 @@
           "to_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
           "date": "2026-12-07",
           "reason": "Upstream #1545 only shortens mattpocock LOGIC/UI router summaries; local skill uses emilkowalski UI-only workflow."
+        },
+        {
+          "upstream": "emilkowalski",
+          "from_sha": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+          "to_sha": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+          "date": "2026-12-11",
+          "reason": "Upstream emilkowalski #63/#65 only changed Initial Response boilerplate (removed locally) and ONE->one casing; mattpocock watched paths untouched."
+        },
+        {
+          "upstream": "mattpocock",
+          "from_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "to_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "date": "2026-12-11",
+          "reason": "Upstream emilkowalski #63/#65 only changed Initial Response boilerplate (removed locally) and ONE->one casing; mattpocock watched paths untouched."
         }
       ]
     },
@@ -397,24 +456,24 @@
           "paths": [
             "skills/ce-plan"
           ],
-          "last_synced_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "6e78c80ad2dfeb225c4a22ddaa1eb77ee14840d2",
+          "last_synced_at": "2026-12-11"
         },
         {
           "upstream": "cursor-pstack",
           "paths": [
             "pstack/skills/architect"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         },
         {
           "upstream": "mattpocock",
           "paths": [
             "skills/engineering/to-spec"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         }
       ],
       "skipped": [
@@ -454,24 +513,24 @@
             "skills/engineering/implement",
             "skills/engineering/tdd"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         },
         {
           "upstream": "everyinc-ce",
           "paths": [
             "skills/ce-work"
           ],
-          "last_synced_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "6e78c80ad2dfeb225c4a22ddaa1eb77ee14840d2",
+          "last_synced_at": "2026-12-11"
         },
         {
           "upstream": "cursor-pstack",
           "paths": [
             "pstack/skills/tdd"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -493,8 +552,8 @@
           "paths": [
             "pstack/skills/reframe"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -509,8 +568,17 @@
           "paths": [
             "skills/engineering/setup-matt-pocock-skills"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
+        }
+      ],
+      "skipped": [
+        {
+          "upstream": "mattpocock",
+          "from_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+          "to_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "date": "2026-12-11",
+          "reason": "Upstream #1566 only edited a setup-matt-pocock-skills request-surface sentence absent from local setup-repo."
         }
       ]
     },
@@ -525,8 +593,8 @@
           "paths": [
             "pstack/skills/sharpen"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -542,8 +610,8 @@
             "pstack/skills/principle-test-behavior-not-implementation",
             "pstack/skills/tdd"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -558,8 +626,8 @@
           "paths": [
             "skills/engineering/to-tickets"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         }
       ]
     },
@@ -574,8 +642,8 @@
           "paths": [
             "pstack/skills/unslop"
           ],
-          "last_synced_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+          "last_synced_at": "2026-12-11"
         },
         {
           "upstream": "tw93-waza",
@@ -614,8 +682,8 @@
           "paths": [
             "skills/productivity/writing-for-agents"
           ],
-          "last_synced_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "last_synced_at": "2026-12-07"
+          "last_synced_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+          "last_synced_at": "2026-12-11"
         }
       ]
     }
