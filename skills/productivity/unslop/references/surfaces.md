@@ -2,6 +2,15 @@
 
 Read only the section matching the current task surface. Base language rules (`rules-zh.md` or `rules-en.md`) still apply unless a surface rule explicitly overrides them.
 
+## Internal Technical & Architecture Docs
+
+Apply to internal architecture docs, RFCs/design docs, technical proposals, and meeting/review notes. Optimize for fast review and accurate decisions, not editorial flair:
+
+- **Factual, scannable headings (overrides editorial/assertion headline defaults)**: use plain, concrete scope headings (`总体架构与系统边界`, `四档交付版本与节点拆分`, `Data ownership`, `Migration sequence`) so reviewers locate decisions quickly. Keep headings free of persuasion framing, contrast templates (`为什么 X，而不是 Y`), hype (`告别`, `止血`, `颠覆`), or slogan tails (`不搞一刀切`, `绝不双写`).
+- **Constraints and trade-offs up front**: lead each section with the concrete boundary, ownership rule, failure mode, or trade-off. Cut rallying cries, vows, and dramatic urgency.
+- **Diagrams and tables carry inventory; prose carries rationale**: when a Mermaid diagram or table lists components, dependencies, or tiers, do not restate the same component list in adjacent prose; write only the constraints, invariants, and trade-offs the visual cannot show.
+- **Cross-file consistency**: across a multi-file doc set, verify system names, tier counts, ownership boundaries, and rollout phases match across files, and cut sections that only summarize another file in the set.
+
 ## Slides & PPTX
 
 Deck copy fails when slides read like pasted essays or corporate slogans. Optimize for rapid visual scanning while the speaker talks:
@@ -31,7 +40,7 @@ Apply to changelogs, release notes, launch announcements, and X/Twitter or commu
 
 ## Long-form Structure
 
-Apply when editing or reviewing multi-section essays, white papers, or design docs:
+Apply when editing or reviewing multi-section essays, white papers, or multi-file doc sets needing structural deduplication:
 
 - **Map before line-editing**: scan all headings, tables, and callouts first to catch cross-section repetition (the same checklist or takeaway stated in three sections) and table re-reading (prose repeating the table above it). Keep the single strongest occurrence and cut echoes.
 - **Protect tension and hands-on detail**: preserve real pitfalls, numbers, trade-offs, and unresolved tensions in the author's thinking; never flatten nuanced trade-offs into neat textbook taxonomies.

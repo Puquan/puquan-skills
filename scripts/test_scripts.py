@@ -248,6 +248,130 @@ class TestUnslopGate(unittest.TestCase):
         self.assertEqual(fixed.returncode, 0, fixed.stderr)
         self.assertEqual(fixed.stdout, "这里有 Python 代码，需要空格。\n")
 
+    def test_zh_heading_and_body_smells_warn_without_gate_ok(self) -> None:
+        doc = (
+            "# 为什么拆成三个独立系统，而不是一个大平台\n"
+            "## 四档可裁剪交付版本，告别伪单机全栈\n"
+            "## 先拆轨止血，再补后台与扩展\n"
+            "## 新旧系统怎么平滑切换，不搞一刀切\n"
+            "## 每份核心数据只归一个主人，绝不双写\n"
+            "## 不是功能叠加，而是架构重塑\n\n"
+            "随着业务的发展，值得注意的是我们需要赋能研发团队，形成业务闭环并打造护城河。\n"
+            "由此可见，也就是说这套方案能驱动增长飞轮。\n"
+        )
+        warn_run = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), "--lang", "zh"],
+            input=doc,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(warn_run.returncode, 0, warn_run.stdout + warn_run.stderr)
+        self.assertNotIn("gate: ok", warn_run.stdout)
+        self.assertIn("gate: warn (0 errors,", warn_run.stdout)
+        for token in (
+            "[warn:zh-heading-contrast]",
+            "[warn:zh-heading-hype]",
+            "[warn:zh-heading-slogan]",
+            "[warn:zh-body-cliche]",
+            "不是功能叠加，而是",
+            "告别",
+            "止血",
+            "不搞一刀切",
+            "绝不",
+            "随着业务的发展",
+            "值得注意的是",
+            "赋能",
+            "闭环",
+            "护城河",
+            "由此可见",
+            "也就是说",
+            "增长飞轮",
+        ):
+            self.assertIn(token, warn_run.stdout)
+
+        strict_run = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), "--lang", "zh", "--strict"],
+            input=doc,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(strict_run.returncode, 1, strict_run.stdout + strict_run.stderr)
+        self.assertIn("gate: warn (0 errors,", strict_run.stdout)
+
+    def test_zh_clean_engineering_doc_and_exemptions_have_zero_false_positives(self) -> None:
+        doc = (
+            "# 总体架构与系统边界\n\n"
+            "系统拆分为交易、结算与后台三个独立服务，各服务只写自有数据库。\n\n"
+            "## 四档交付版本与节点拆分\n\n"
+            "电机模块支持闭环控制与 PID 调节，延迟上限为 20 ms。\n"
+            "评审纪要原话为“赋能业务闭环并告别伪单机”，此处保留原句供核对。\n"
+            "外部资料参考《一文读懂架构拆分》与 `赋能` 字段定义。\n\n"
+            "> 引述旧方案：值得注意的是，随着业务的发展，我们需要形成闭环并打造护城河。\n\n"
+            "```mermaid\n"
+            "flowchart LR\n"
+            "  A[旧系统] --> B[告别单机]\n"
+            "```\n\n"
+            "```python\n"
+            "# 值得注意的是：这里是代码注释里的赋能与飞轮\n"
+            "note = '一文读懂'\n"
+            "```\n"
+        )
+        res = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), "--lang", "zh"],
+            input=doc,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertEqual(res.stdout.strip(), "gate: ok")
+
+    def test_en_smells_warn_while_quotes_and_contractions_behave_correctly(self) -> None:
+        sloppy = (
+            "# Why microservices, not a monolith\n"
+            "## Say goodbye to brittle deploys\n\n"
+            "It's worth noting that we delve into the flywheel here.\n"
+        )
+        res = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), "--lang", "en"],
+            input=sloppy,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertNotIn("gate: ok", res.stdout)
+        self.assertIn("[warn:en-heading-contrast]", res.stdout)
+        self.assertIn("[warn:en-heading-hype]", res.stdout)
+        self.assertIn("[warn:en-body-cliche]", res.stdout)
+        self.assertIn("It's worth noting", res.stdout)
+
+        clean = (
+            "# System boundaries\n\n"
+            "The worker's queue holds 100 jobs and retries after timeout.\n"
+            "The memo used the words \"flywheel\" and 'delve into' as examples.\n\n"
+            "> In today's fast-paced world, it is worth noting the paradigm shift.\n"
+        )
+        clean_res = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), "--lang", "en"],
+            input=clean,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(clean_res.returncode, 0, clean_res.stdout + clean_res.stderr)
+        self.assertEqual(clean_res.stdout.strip(), "gate: ok")
+
+    def test_hard_error_plus_warning_exits_one_with_fail_summary(self) -> None:
+        mixed = "## 告别伪单机\n\n这里有Python代码。\n"
+        res = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), "--lang", "zh"],
+            input=mixed,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
+        self.assertIn("[zh-missing-space]", res.stdout)
+        self.assertIn("[warn:zh-heading-hype]", res.stdout)
+        self.assertIn("gate: fail (2 error(s), 1 warning(s))", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

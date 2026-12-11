@@ -635,7 +635,7 @@
       "local_path": "skills/productivity/unslop",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Synthesized from cursor/plugins pstack/skills/unslop (stable rule IDs, surgical density) and tw93/Waza skills/write (Voice > Rules, Material Gate, zh/en prose craft, surface modes, deterministic gate.py). Set disable-model-invocation: true; added Slides & PPTX surface.",
+      "local_customizations": "Synthesized from cursor/plugins pstack/skills/unslop (stable rule IDs, surgical density) and tw93/Waza skills/write (Voice > Rules, Material Gate, zh/en prose craft, surface modes, deterministic gate.py). Set disable-model-invocation: true; added Slides & PPTX and Internal Technical & Architecture Docs surfaces; calibrated Z15/E17 headings by surface and extended Z08/E07 to headings; added high-risk slot sweep and independent review pass; upgraded gate.py with a two-tier typography-error + heading/body AI-smell warning layer.",
       "sources": [
         {
           "upstream": "cursor-pstack",
