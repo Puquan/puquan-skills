@@ -25,10 +25,10 @@ Issues, specs, and pull requests for this repo live on Gitea. Use the [`tea`](ht
   - Also include `Blocked by: #<n>` in the issue body when human readability or server permissions require a visible fallback.
 - **Comment on an issue or PR**: `tea comment <index> "..."` for short notes, or `tea api /repos/{owner}/{repo}/issues/<index>/comments -F body=@-` via stdin for multi-line markdown (for example `code-review` reports).
 - **Edit / apply or remove labels**: `tea issues edit <index> --add-labels "a,b"` / `--remove-labels "a"` (also supports `--add-assignees`, `--remove-assignees`, `--title`, and `--description-file -`).
-- **Close an issue**: post the closing explanation first (`tea comment <index> "..."`), then close with `tea issues close <index>`.
+- **Close an issue**: post the closing explanation first (`tea comment <index> "..."`), then close with `tea issues close <index>`. Gitea only auto-closes via `Closes #<index>` when a PR merges into the repository's default branch; after merging into a non-default branch (such as `dev` when `main` is default), explicitly comment and close each resolved issue.
 - **Pull requests**:
   - Push the head branch to `<gitea-remote>` first (`tea` requires the branch to exist on the remote).
-  - Create: `tea pulls create --title "..." --base <base> --head <branch> --description-file -` (add `--draft` for a draft PR—Gitea marks drafts with a `WIP: ` title prefix—and include `Closes #<index>` to link issues).
+  - Create: `tea pulls create --title "..." --base <base> --head <branch> --description-file -` (add `--draft` for a draft PR—Gitea marks drafts with a `WIP: ` title prefix—and include one explicit `Closes #<index>` line per verified-complete issue).
   - Update body / mark ready: `tea pulls edit <index> --description-file -` (and `--ready` to strip the `WIP: ` draft prefix once verified).
   - List / view / checkout for review: `tea pulls --state open --output json`, `tea pulls <index> --comments`, `tea pulls checkout <index>`.
   - Comment / review notes: same as **Comment on an issue or PR** above.

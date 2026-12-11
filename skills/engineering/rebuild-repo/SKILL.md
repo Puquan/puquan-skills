@@ -41,7 +41,7 @@ Synthesize the audit into one concise report with:
 3. **Execution mode choice**: ask the user to confirm approved items and choose one mode:
    - **Report only**: stop after delivering the scorecard and plan.
    - **Execute in phased waves**: run approved waves in order on a working branch.
-   - **Decompose into tickets**: output a clean wave/slice summary and ask the user to run `/to-tickets` (and then `/puquan-work` on the resulting tickets) when multi-module debt burn-down or check conversion exceeds one session.
+   - **Decompose into tickets**: when work spans multiple independent PRs or sessions, first persist the approved scorecard, exact file/evidence inventory, and wave plan to `docs/plans/YYYY-MM-DD-rebuild-repo.md` so downstream tickets link a durable source instead of chat history. Scope ticketing to the active approved wave(s) as coarse PR-sized slices (leave Wave 3 debt burn-down in the plan—or at most one bounded starter batch—and keep `Forge-side` admin items in a manual checklist rather than `ready-for-agent` tickets), then hand off to `/to-tickets` (or directly to `/puquan-work` if the approved scope fits one continuous PR).
 
 Do not write files or install tools until the user approves the plan and scope. Plan approval covers only the itemized entries; any new policy, deletion, or external action discovered during execution returns to the user for approval before edits.
 
@@ -88,4 +88,4 @@ Run the repository's full authoritative gates covering every modified surface an
 
 1. **Before / after scorecard**: live CI status (including any `unverified-on-forge` pipelines), agent-prose file count & byte delta, paper gates converted to checks (with red/green proof) vs. `pending conversion`, ADRs retired/normalized, scaffolding/plans/artifacts removed, and baseline debt delta.
 2. **Verification evidence**: exact commands run and observed outcomes (explicitly listing any blocked, unrun, or `unverified-on-forge` checks).
-3. **Remaining work**: pending ablation runs, slice summaries ready for `/to-tickets` (or follow-up ticket IDs) for Wave 3 burn-down, and forge-side actions awaiting admin execution.
+3. **Remaining work**: pending ablation runs, persisted plan pointers ready for `/to-tickets` (or follow-up ticket IDs) for Wave 3 burn-down, and `Forge-side` admin actions kept separate from agent tickets.
