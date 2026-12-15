@@ -661,6 +661,13 @@
         }
       ]
     },
+    "report-skill-issue": {
+      "local_path": "skills/engineering/report-skill-issue",
+      "invocation": "user",
+      "relationship": "local-original",
+      "local_customizations": "Original cross-repo skill feedback workflow that dynamically reads puquan-skills/AGENTS.md (via symlink resolution or read-only gh fallback), sanitizes host-repo context, aligns root-cause analysis with repo invariants, and submits to Puquan/puquan-skills only after explicit approval.",
+      "sources": []
+    },
     "review-animations": {
       "local_path": "skills/frontend/review-animations",
       "invocation": "user",

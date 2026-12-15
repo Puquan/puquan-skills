@@ -72,7 +72,7 @@ cd puquan-skills
 | **[plain-decision](./skills/productivity/plain-decision/SKILL.md)** | `productivity` | Ground jargon-heavy choices and abstract tradeoffs in plain language and concrete consequences | Original |
 | **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** | `productivity` | Principles for writing predictable `SKILL.md`, `AGENTS.md`, and `CLAUDE.md` files | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
 
-### User-invoked (23 skills: `disable-model-invocation: true`, zero idle context load)
+### User-invoked (24 skills: `disable-model-invocation: true`, zero idle context load)
 
 | Command | Bucket | Purpose | Upstream Lineage |
 | :--- | :--- | :--- | :--- |
@@ -86,6 +86,7 @@ cd puquan-skills
 | **`/interrogate`** ([SKILL.md](./skills/engineering/interrogate/SKILL.md)) | `engineering` | Parallel red-team stress-test for code changes, plans, and large designs (proof-only findings, adaptive cross-model panel) | Synthesis of [pstack/interrogate](https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate), `arena`, `in-your-own-words` |
 | **`/setup-repo`** ([SKILL.md](./skills/engineering/setup-repo/SKILL.md)) | `engineering` | Set up new/existing repos with agent instructions, quality gates, workflow routing, trackers, and optional domain docs | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills) |
 | **`/rebuild-repo`** ([SKILL.md](./skills/engineering/rebuild-repo/SKILL.md)) | `engineering` | Audit an existing repo for gate rot, paper gates in `AGENTS.md`, stale ADRs, and debt baselines, then run a staged rebuild | Original (orchestrates `setup-repo`, `correct`, `no-prose`, `domain-modeling`, `test-audit`, `comment-audit`) |
+| **`/report-skill-issue`** ([SKILL.md](./skills/engineering/report-skill-issue/SKILL.md)) | `engineering` | Report a real-world `puquan-skills` defect or friction from any project as a sanitized, principles-aligned issue to `Puquan/puquan-skills` | Original |
 | **`/ui-polish`** ([SKILL.md](./skills/frontend/ui-polish/SKILL.md)) | `frontend` | Unified frontend polish router (component vs page scope, read-only full audit, UI unslop, keyboard, skeletons, bundle/fonts, plus `compare.html` generator) | Original (routes to `break-ui`, `fix-layout-shift`, `mobile-native`, `review-animations`, `interrupt-ui`, `emil-design-eng`, and `learn-taste`) |
 | **`/prototype`** ([SKILL.md](./skills/frontend/prototype/SKILL.md)) | `frontend` | Build 3-5 working UI variants on an isolated dev-guarded route behind a live glass picker | Synthesis of [emilkowalski/prototype](https://github.com/emilkowalski/skills/tree/main/skills/prototype) + [mattpocock/prototype](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype) |
 | **`/pick-ui-library`** ([SKILL.md](./skills/frontend/pick-ui-library/SKILL.md)) | `frontend` | Pick battle-tested frontend libraries (Base UI, Sonner, cmdk, Motion, Virtuoso) | Fork of [emilkowalski/pick-ui-library](https://github.com/emilkowalski/skills/tree/main/skills/pick-ui-library) |

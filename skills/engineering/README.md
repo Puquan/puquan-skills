@@ -22,3 +22,4 @@ Daily software architecture, planning, red-teaming, issue-driven execution, code
 - **[no-prose](./no-prose/SKILL.md)**: Audit agent-facing prose and architecture/ADR docs, replace enforceable rules with executable checks, and prune surviving text by blinded ablation.
 - **[setup-repo](./setup-repo/SKILL.md)**: Set up a new or existing repo with agent instructions, README/quality gates, workflow routing, issue tracking, and optional domain docs.
 - **[rebuild-repo](./rebuild-repo/SKILL.md)**: Audit an existing repo against puquan-skills invariants—gates, CI/hooks, agent prose, ADRs, and debt baselines—and execute an approved staged rebuild.
+- **[report-skill-issue](./report-skill-issue/SKILL.md)**: Report a real-world `puquan-skills` defect or design friction from any project as a sanitized, principles-aligned GitHub issue to `Puquan/puquan-skills`.
