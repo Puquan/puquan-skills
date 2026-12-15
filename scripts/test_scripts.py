@@ -13,6 +13,7 @@ import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
+LINK_SCRIPT = SCRIPTS_DIR / "link-skills.sh"
 GATE_SCRIPT = REPO_ROOT / "skills" / "productivity" / "unslop" / "scripts" / "gate.py"
 COMPARE_SCRIPT = REPO_ROOT / "skills" / "frontend" / "ui-polish" / "scripts" / "build-compare.py"
 VALID_SHA = "a" * 40
@@ -465,6 +466,103 @@ class TestBuildCompare(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(res_missing.returncode, 1)
+
+
+class TestLinkSkills(unittest.TestCase):
+    def test_links_published_skills_and_prunes_ds_store_and_stale_repo_links(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            dest = Path(td) / "dest"
+            dest.mkdir()
+            build_minimal_repo(
+                root,
+                skill_md="---\nname: sample\ndescription: Clean skill.\n---\n",
+                extra_files={
+                    ".agents/skills/local-only/SKILL.md": (
+                        "---\nname: local-only\ndescription: Repo local.\n---\n"
+                    ),
+                    "skills/engineering/retired/README.md": "# Retired\n",
+                },
+            )
+            # Pre-populate .DS_Store, a broken repo symlink, a live-but-retired repo symlink,
+            # a broken external symlink, a valid external skill, and a directory shadowing 'sample'.
+            (dest / ".DS_Store").write_bytes(b"junk")
+            (dest / "deleted-skill").symlink_to(root / "skills" / "engineering" / "deleted-skill")
+            (dest / "retired").symlink_to(root / "skills" / "engineering" / "retired")
+            (dest / "broken-ext").symlink_to(Path(td) / "does-not-exist")
+            ext_skill = Path(td) / "third-party-skill"
+            ext_skill.mkdir()
+            (dest / "third-party").symlink_to(ext_skill)
+            (dest / "sample").mkdir()
+            (dest / "sample" / "stale.txt").write_text("old copy", encoding="utf-8")
+
+            res = subprocess.run(
+                ["bash", str(LINK_SCRIPT), "--repo", str(root), "--dest", str(dest), "--clean"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            self.assertFalse((dest / ".DS_Store").exists())
+            self.assertFalse((dest / "deleted-skill").is_symlink())
+            self.assertFalse((dest / "retired").is_symlink())
+            self.assertFalse((dest / "broken-ext").is_symlink())
+            self.assertFalse((dest / "local-only").exists())
+            self.assertTrue((dest / "sample").is_symlink())
+            self.assertEqual(
+                (dest / "sample").resolve(),
+                (root / "skills" / "engineering" / "sample").resolve(),
+            )
+            self.assertTrue((dest / "third-party").is_symlink())
+            self.assertIn("1 linked, 4 pruned, 0 broken, 1 external (third-party)", res.stdout)
+
+    def test_clean_dest_reports_clean_and_rejects_symlink_dest(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            dest = Path(td) / "dest"
+            build_minimal_repo(
+                root,
+                skill_md="---\nname: sample\ndescription: Clean skill.\n---\n",
+            )
+
+            res = subprocess.run(
+                ["bash", str(LINK_SCRIPT), "--repo", str(root), "--dest", str(dest)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            self.assertIn("1 linked, 0 pruned, 0 broken (clean)", res.stdout)
+
+            sym_dest = Path(td) / "sym-dest"
+            sym_dest.symlink_to(dest)
+            bad = subprocess.run(
+                ["bash", str(LINK_SCRIPT), "--repo", str(root), "--dest", str(sym_dest)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(bad.returncode, 1)
+            self.assertIn("is itself a symlink", bad.stderr)
+
+    def test_fails_fast_when_repo_check_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            dest = Path(td) / "dest"
+            build_minimal_repo(
+                root,
+                skill_md="---\nname: wrong-name\ndescription: Broken.\n---\n",
+            )
+            (root / "scripts").mkdir(parents=True)
+            (root / "scripts" / "check-skills.py").write_text(
+                (SCRIPTS_DIR / "check-skills.py").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+
+            res = subprocess.run(
+                ["bash", str(LINK_SCRIPT), "--repo", str(root), "--dest", str(dest)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 1)
+            self.assertFalse(dest.exists())
 
 
 if __name__ == "__main__":
