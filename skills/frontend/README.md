@@ -17,4 +17,4 @@ Design engineering, web platform APIs, prototyping, worst-case stress testing, a
 - **[mobile-native](./mobile-native/SKILL.md)**: Audit and fix mobile browser tells so web apps feel native on hardware.
 - **[review-animations](./review-animations/SKILL.md)**: Review animation and motion code against strict craft standards (easing, duration, origin, interruptibility, GPU, reduced motion).
 - **[interrupt-ui](./interrupt-ui/SKILL.md)**: Interrupt animations halfway and fix jumps, restarts, blocked overlays, or ignored clicks.
-- **[learn-taste](./learn-taste/SKILL.md)**: Turn a session's design corrections into rules (with why) in `DESIGN.md`, a project skill, or a lint check.
+- **[learn-taste](./learn-taste/SKILL.md)**: Route a session's design corrections to the narrowest durable layer (code primitives, lint checks, local `AGENTS.md`, or judgment-only `DESIGN.md` / project skills).

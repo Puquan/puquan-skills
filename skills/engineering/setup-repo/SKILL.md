@@ -29,6 +29,7 @@ Inspect the whole repository root before proposing changes:
 - Workflow: issue/PR tracker configuration, existing repo rules, installed skills, `docs/plans/`, and `docs/agents/`.
 - Tracker prerequisites: when a remote tracker is detected or configured, check whether its CLI (`tea`, `gh`, `glab`) is available on `PATH` and authenticated for the target host.
 - Domain docs: glossary locations, `docs/adr/` and context-scoped ADR directories, existing templates, indexes, and architecture docs.
+- Frontend surface (when present): UI framework, design tokens / global CSS entrypoints, shared UI primitive directories (e.g. `components/ui/`), frontend linters/validators (e.g. `designmd lint`), any existing `DESIGN.md` (anywhere in the repo), and project-local design skills.
 
 For an existing repo, distinguish observed facts from inferred intent. Use Git history or PR records when available; leave unknown historical rationale unknown.
 
@@ -115,7 +116,19 @@ If the user explicitly wants ADR scaffolding, seed each configured ADR root from
 
 For an existing ADR root, preserve its custom rules and template. Report duplicate numbers, broken supersession links, conflicting current decisions, and missing local guidance. Renumbering, merging, deleting, or rewriting historical ADRs requires separate explicit approval.
 
-## 7. Verify and hand off
+## 7. Configure frontend governance (when applicable)
+
+Apply this only when the repository has a substantial web/UI surface. Keep one authoritative owner per layer so design docs do not drift from code:
+
+- **Keep code as the source of truth.** Design tokens (CSS variables / theme config) and shared UI primitives (`components/ui/*`) own concrete values and reusable mechanics.
+- **Wire executable checks in one place.** Record frontend lint, typecheck, build, and style/accessibility commands (plus `designmd lint` when present) in `package.json` / `docs/agents/workflow.md` and CI—do not duplicate commands inside `AGENTS.md` or `DESIGN.md`.
+- **Route engineering wiring locally.** In the nearest scoped `AGENTS.md` (e.g. `frontend/AGENTS.md` or `components/ui/AGENTS.md`), record only concise pointers to authoritative token/primitive paths, internal style conventions, and where check commands live.
+- **Handle `DESIGN.md` as a low-frequency visual constitution.**
+  - *Existing repo with `DESIGN.md`:* preserve it and wire its validator (`designmd lint`) into quality gates. If it has drifted into implementation wiring, duplicated tokens, or conversation logs, report it and recommend `/rebuild-repo` instead of rewriting policies during setup.
+  - *New frontend repo:* offer a concise Google-structured `DESIGN.md` (cross-surface visual identity and baseline, updated only on major visual direction changes) as an explicit **opt-in** in the setup plan.
+- **Do not pre-scaffold `.agents/skills/product-design/`.** Leave project design skills uncreated until the first durable UI judgment rule needs a home (via `/learn-taste` or `/rebuild-repo`).
+
+## 8. Verify and hand off
 
 - Re-read every changed file and confirm the documented paths and commands resolve.
 - Run the quality gates that cover the files changed. For a new repo, run every command advertised in the README and workflow doc before calling it verified.

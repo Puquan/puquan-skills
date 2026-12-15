@@ -104,4 +104,4 @@ Always state what was **verified live in browser/build**, what was **inferred st
 ## Step 5 — Closing Loop (Optional Taste Capture)
 
 If the user made design or aesthetic corrections during this session (e.g. adjusting spacing, rejecting a visual style, overriding a default), close with one short line:
-> 本轮如果有需要长期记住的视觉/交互偏好，可运行 `/learn-taste`（[`../learn-taste/SKILL.md`](../learn-taste/SKILL.md)）沉淀到 `DESIGN.md` 或 lint 规则。
+> 本轮如果有需要长期记住的视觉/交互偏好，可运行 `/learn-taste`（[`../learn-taste/SKILL.md`](../learn-taste/SKILL.md)）按最小可强制层沉淀为原语、lint、就近 `AGENTS.md` 或设计判断规则。

@@ -328,7 +328,7 @@
       "local_path": "skills/frontend/learn-taste",
       "invocation": "user",
       "relationship": "customized-fork",
-      "local_customizations": "Kept disable-model-invocation: true; made session-transcript lookup harness-agnostic; removed marketing footer.",
+      "local_customizations": "Kept disable-model-invocation: true; made session-transcript lookup harness-agnostic; removed marketing footer and prune variant (delegated to rebuild-repo); replaced append-only DESIGN.md workflow with narrowest-layer routing (primitives -> checks -> scoped AGENTS.md pointers -> .agents/skills/product-design/SKILL.md via references/product-design-seed.md, leaving DESIGN.md untouched by default), removed dated quote HTML comments, added repo doc/validator scouting and global-rule sandbox fallback.",
       "sources": [
         {
           "upstream": "emilkowalski",

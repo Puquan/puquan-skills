@@ -39,7 +39,7 @@ Forensic probes for Step 1 of [`SKILL.md`](./SKILL.md). Run read-only checks aga
 Use the **active-check inventory** from Axis 1 when classifying whether a claim is already enforced.
 
 ### Inventory and sprawl
-- Inventory every agent-facing file with line count and UTF-8 byte size: root and nested `AGENTS.md` / `CLAUDE.md` (distinguishing symlinks from independent duplicates), agent skill/rule directories (`.agents/**`, `.claude/**`, `.cursor/rules/**`, etc.), `docs/agents/**`, and architecture/standards docs (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/**`).
+- Inventory every agent-facing file with line count and UTF-8 byte size: root and nested `AGENTS.md` / `CLAUDE.md` (distinguishing symlinks from independent duplicates), agent skill/rule directories (`.agents/**`, `.claude/**`, `.cursor/rules/**`, etc.), `docs/agents/**`, `DESIGN.md` (anywhere in the repo), and architecture/standards docs (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/**`).
 - Compute total always-on bytes, largest single instruction file, and deepest effective ancestor-chain bytes.
 - Flag meta-checkers or doc policies that institutionalize sprawl (e.g., enforcing a large mandatory list of nested instruction files or oversized prose budgets).
 
@@ -49,6 +49,14 @@ Use the **active-check inventory** from Axis 1 when classifying whether a claim 
   1. **Restates code, types, manifests, or active checks**: formatting settings already in tool configs, command cheat sheets duplicating manifests/task runners, directory trees, or product/UI behavior duplicated from code or specs.
   2. **Mechanically enforceable (paper gates)**: layer/import direction bans, prose-only allowlists of reverse edges, forbidden framework/API couplings, banned deprecated APIs, structural conventions, or checker bugs documented as prose warnings instead of fixed in code.
   3. **Irreducible judgment or runtime boundary**: genuinely uncheckable tradeoffs, external contracts, or operational guardrails—candidates to keep concisely, subject to blinded ablation when non-trivial.
+
+### Frontend design-doc drift (`DESIGN.md`)
+- Audit every `DESIGN.md` and frontend style guide against code-first governance:
+  - **Dual-source token copies**: concrete color, spacing, typography, or motion values hand-copied from CSS/Tailwind themes without an automated single-source export (e.g. `designmd export`).
+  - **Implementation wiring in `DESIGN.md`**: internal CSS class names, `@layer` rules, component file paths, regex bans, or `pnpm check:*` script names that belong in linters, `package.json` / `docs/agents/workflow.md`, or as concise pointers in the nearest scoped `AGENTS.md`.
+  - **Mechanically checkable visual bans in prose**: prose forbidding raw hex values, specific utility classes, or banned properties without an enforcing lint rule.
+  - **Conversation logs and patch sediment**: dated user-quote HTML comments (`<!-- YYYY-MM-DD: "..." -->`), append-only `Why:` lists, or session-specific tweaks—flag any unique rationale embedded in them so Wave 2 extracts it before deletion.
+  - **Monolithic always-on `DESIGN.md`**: oversized files mixing cross-surface visual identity with conditional, task-specific UI judgment that should move into `.agents/skills/product-design/SKILL.md` (with an explicit `AGENTS.md` trigger pointer).
 
 ### Host, harness, and workflow leakage
 - Flag host-specific or personal harness dumps committed into shared repo docs: local CLI configs, user-home or machine-specific paths, personal model-routing tables, or local-only agent catalogs.

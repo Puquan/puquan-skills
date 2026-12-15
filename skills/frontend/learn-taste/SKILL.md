@@ -1,22 +1,23 @@
 ---
 name: learn-taste
-description: Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.
+description: Route a session's design corrections to the narrowest durable layer—code primitives, lint checks, local AGENTS.md, or judgment-only DESIGN.md / project skills.
 disable-model-invocation: true
 ---
 
 # Learning Taste
 
-Every correction a user makes is taste the agent didn't have. If it isn't written down, the next session makes the same mistake and the user corrects it again. This skill finds those corrections, turns each one into a rule with its reason, and writes it where the next agent will read it.
+Every correction a user makes is taste the agent didn't have. If it isn't captured durably, the next session repeats the mistake. This skill extracts those corrections and routes each one to the **narrowest layer that can reliably enforce it**—avoiding append-only prose that drifts from code.
 
-It does one thing: write rules. It never changes component code, and it never adds a rule the user didn't express.
+It does one thing: capture durable rules and checks. It never edits component code without approval, and it never invents taste the user didn't express.
 
 ## Hard Rules
 
-1. **Only the user's taste.** Every rule traces back to something the user said, edited, or confirmed. Never add a rule because it seems like good practice. That's your taste, and your taste is what the user was correcting.
-2. **Never invent a why.** If the user gave no reason, propose one marked *inferred* and get it confirmed before writing. A wrong why is worse than none: the next agent extends the reasoning to cases it doesn't fit.
-3. **Propose, then stop.** Present every candidate and write only what the user approves. A wrong rule repeats in every future session, exactly like the mistake would have.
-4. **A check beats a sentence.** If a violation can be found by matching code (a banned value, a raw hex instead of a token, a forbidden property), propose a lint rule, a token restriction, or a test. A check runs every time. A sentence in a long file gets skipped when the agent's context is full.
-5. **Write for an agent that wasn't here.** No "like we discussed" or "the card from earlier". Name the class of component, the value, the token, the file.
+1. **Only the user's taste.** Every item traces back to something the user said, edited, or confirmed. Never add a rule because it seems like good practice.
+2. **Never invent a why.** If the user gave no reason, propose one marked *inferred* and get it confirmed before writing. A wrong why misleads future agents into over-extending the rule.
+3. **Propose, then stop.** Present every candidate with its target layer and write only what the user approves.
+4. **Land at the narrowest enforceable layer (one owner per rule).** Reusable visual/interaction mechanics belong in tokens, shared CSS, or UI primitives; mechanically checkable violations belong in lint rules or tests; exact check commands belong in `package.json` / `docs/agents/workflow.md`; local directory pointers belong in the nearest `AGENTS.md` / `CLAUDE.md`. Design prose is the **last resort**: conditional UI judgment and named anti-patterns go into `.agents/skills/product-design/SKILL.md`; `DESIGN.md` owns only cross-surface visual identity and is **left untouched by default** unless the user confirms a whole-product visual direction change. If a candidate conflicts with an existing owner, stop and ask the user to decide.
+5. **Match abstraction to the destination.** Write for an agent that wasn't here—no "like we discussed" or "the card from earlier". Keep `.agents/skills/product-design/` and `DESIGN.md` at the design-judgment level (component classes, scenarios, interaction semantics, why); keep authoritative file paths and internal CSS `@layer` / class pointers in the nearest `AGENTS.md`, and regexes/commands in checks or `docs/agents/workflow.md`.
+6. **Respect the target document's contract; no conversation logs.** Before editing any existing doc, inherit its location, language, section structure, prose style, and validator rules (e.g. `designmd lint`). Never insert dated quote comments (`<!-- YYYY-MM-DD: "..." -->`) or forced English `Why:` prefixes—Git history owns provenance.
 
 ## Workflow
 
@@ -40,26 +41,37 @@ Skip what isn't taste: functional bugs, content specific to one screen ("the hea
 
 **Completion criterion:** every turn has been read, and every correction is listed with its source quote or diff.
 
-### Phase 2: Filter
+### Phase 2: Scout & Filter
 
-Walk every correction through this tree:
+First, locate the repository's existing design and governance surfaces (do not assume repo root):
+- Existing `DESIGN.md` (anywhere in the repo, e.g. `frontend/DESIGN.md`) — note its language, section order/names, prose style, frontmatter, and any configured validator (e.g. `designmd lint`).
+- Scoped and root `AGENTS.md` / `CLAUDE.md` files, and any project design skills.
+- Design tokens / UI primitive directories and existing lint/check scripts.
+
+Then walk every Phase 1 correction through this tree:
 
 ```
-Would a fresh agent building a DIFFERENT component in this repo make the same mistake?
-├── No (a one-off: this campaign's color, this page's layout) → Skipped
+Would a fresh agent working on a DIFFERENT component in this repo make the same mistake?
+├── No (one-off: this campaign's color, this page's layout) → Skipped
 └── Yes
-    ├── Does an existing rule cover it? Check DESIGN.md, CLAUDE.md / AGENTS.md, project skills.
-    │   ├── Yes, and it says the same thing → The rule failed. Rewrite it stricter
-    │   │   (a number, a token, "never") instead of adding a duplicate.
+    ├── Is it a cross-project workflow or collaboration preference (not repo UI design)?
+    │   └── Yes → Global rule (needs path; never route to project DESIGN.md)
+    ├── Does an existing rule or check cover it?
+    │   ├── Yes, and it says the same thing → The rule failed. Promote it to a check/primitive,
+    │   │   or tighten the existing wording instead of adding a duplicate.
     │   ├── Yes, and it contradicts → Conflict. Show both; the user picks.
     │   └── No → continue
-    ├── Can a violation be found by matching code? → Check candidate.
-    │   Keep a one-line rule too, so the why is recorded somewhere.
-    └── Did the user say it applies everywhere, not just here? → Ask where their global rules live.
-        Otherwise it's a project rule.
+    ├── Is the root cause a missing shared token, stylesheet rule, or UI primitive?
+    │   └── Yes → Primitive/refactor candidate (flag it; don't paper over with prose)
+    ├── Can a violation be caught mechanically in code?
+    │   └── Yes → Check candidate
+    ├── Is it codebase wiring (authoritative style/primitive path or internal class/@layer pointer)?
+    │   └── Yes → Scoped AGENTS.md / CLAUDE.md (keep exact check commands in package.json / docs/agents/workflow.md)
+    └── Otherwise → Conditional design judgment → .agents/skills/product-design/SKILL.md
+        (Only route to DESIGN.md if the user confirms a cross-surface visual identity change)
 ```
 
-**Completion criterion:** every Phase 1 correction ends as Skipped, Rewrite, Conflict, Check candidate, or a rule to generalize.
+**Completion criterion:** existing docs/checks are scouted, and every Phase 1 correction ends as Skipped, Conflict, Global rule, Primitive candidate, Check candidate, Engineering wiring, or Design judgment.
 
 ### Phase 3: Generalize and find the why
 
@@ -68,47 +80,36 @@ Pick the narrowest level that would have prevented the mistake on the next, diff
 | Level | Example | Verdict |
 | --- | --- | --- |
 | Instance | "The pricing card gets a shadow, not a border" | Too narrow: it only protects this card |
-| Class | "Raised surfaces (cards, popovers, menus) separate from the background with `shadow-raised`, never a solid border" | Write this |
+| Class | "Raised surfaces (cards, popovers, menus) separate from the background with a subtle translucent shadow rather than a solid border" | Write this |
 | Universal | "Never use borders" | Too broad: breaks inputs, dividers, tables |
 
 If the same correction came up on two or more different components, that's evidence for the class level. If two levels both seem right, ask.
 
-Write the rule strictly: values and token names from this codebase, "always" or "never", no "prefer" or "try to". Use softer wording only when the user framed it as a preference.
+Write each rule decisively ("always", "never", concrete boundary), using softer wording only when the user framed it as a preference. Match details to the destination layer: design intent and semantic boundaries for `DESIGN.md`; exact class names, paths, and commands for `AGENTS.md` or checks.
 
-Then the why. Use the user's reason, in their words, when they gave one. Otherwise write your best candidate, mark it *inferred*, and put it in the questions for the user.
+Then the why. Use the user's reason when they gave one; otherwise draft the best candidate, mark it *inferred*, and put it in `Needs your answer`.
 
-**Self-test before proposing:** read only the rule and its why, then picture the original task. Would an agent that knows nothing else produce what the user wanted? If it could still produce the wrong version, the rule is too vague. Add the value, the token, or the exception.
+**Self-test before proposing:** read only the proposed rule/check and its why, then picture the original task. Would a fresh agent produce what the user wanted? If not, sharpen the boundary—or promote it to a check/primitive instead of adding more prose.
 
-**Completion criterion:** every kept rule has a level and a why marked as the user's or *inferred*.
+**Completion criterion:** every kept item has a generalization level, target layer, and a why marked as the user's or *inferred*.
 
 ### Phase 4: Decide where it goes
 
-```
-Check candidate?
-├── Yes → lint rule, token restriction, or test, plus a one-line rule in DESIGN.md
-└── No
-    ├── Is DESIGN.md's section for this aspect over ~40 lines, AND relevant to only some tasks
-    │   (motion rules don't matter when building a settings form)?
-    │   └── Yes → move the whole section into a project skill and leave a one-line pointer in DESIGN.md
-    └── Default → DESIGN.md at the repo root, under the matching section:
-        Surfaces · Color · Typography · Spacing & layout · Motion · Interaction · Copy
-```
+Route each item to the **highest-enforcement, lowest-drift** layer that fits:
 
-Create DESIGN.md or the section if it's missing.
+| Layer | Destination | What belongs here | What does NOT belong here |
+| --- | --- | --- | --- |
+| **1. Primitive** | Design tokens, shared CSS, or UI primitives (`components/ui/*`) | Reusable visual/interaction mechanics that should exist once in code | Prose asking agents to re-implement the mechanic manually |
+| **2. Check** | Lint rule, token restriction, or test | Mechanically detectable bans (raw hex, forbidden utility class/regex, disallowed property). Put the *why* and fix in the check's diagnostic message; keep the command in `package.json` / `docs/agents/workflow.md` | Duplicating the regex, class list, or script command into `DESIGN.md` or `AGENTS.md` |
+| **3. Engineering wiring** | Nearest scoped `AGENTS.md` / `CLAUDE.md` (fallback: repo-root `AGENTS.md`) | Concise pointers to authoritative style/primitive paths, internal CSS `@layer` / class conventions, and where check commands live | Copying full check commands or dumping implementation wiring into `DESIGN.md` |
+| **4. Design judgment** | `.agents/skills/product-design/SKILL.md` (default) · existing `DESIGN.md` (only for confirmed cross-surface visual identity changes) | Conditional UI/interaction judgment and named anti-patterns that code and checks cannot enforce (single-way reference to `DESIGN.md`; never restate it) | Token dumps already owned by CSS, internal class names, script commands, conversation logs |
+| **5. Global preference** | User's global rules file (path confirmed by user) | Cross-project workflow or collaboration habits (e.g. comparing visual options in an interactive HTML page) | Project `DESIGN.md` or project design skill (never fall back here) |
 
-**Make sure it gets read.** A DESIGN.md that no agent loads changes nothing. If neither CLAUDE.md nor AGENTS.md points to it, propose adding this line to whichever one the project uses: `Before building or changing UI, read DESIGN.md.`
+Rules when writing design judgment:
 
-Entry format:
-
-```md
-## Surfaces
-
-- **Raised surfaces (cards, popovers, menus) use `shadow-raised`, never a solid border.**
-  Why: a solid border makes a raised surface look flat and heavy; a semi-transparent shadow separates it from the background and adapts to both themes.
-  <!-- 2026-11-12: "no, semi-transparent shadow, not a border" -->
-```
-
-The comment holds the date and the user's words. When a later correction conflicts, it shows which rule is newer and what the user actually said.
+- **Default to `.agents/skills/product-design/SKILL.md`, not `DESIGN.md`.** If the repo has no project design skill yet, create a single-file `.agents/skills/product-design/SKILL.md` using [`references/product-design-seed.md`](./references/product-design-seed.md) (do not pre-create `references/` until a topic exceeds ~40 lines and applies only to a subset of UI tasks), and propose adding one explicit trigger pointer in the repo-root or frontend `AGENTS.md` so all harnesses load it reliably.
+- **Leave `DESIGN.md` untouched by default.** Propose editing `DESIGN.md` only when the correction changes cross-surface visual identity or global style direction. When editing an existing `DESIGN.md`, prefer revising/merging an existing section over appending bullets, and inherit its language, section order, frontmatter, and validator contract (e.g. Google `DESIGN.md` / `designmd lint`).
+- **No conversation logs.** Weave the *why* naturally into the statement—never insert `<!-- YYYY-MM-DD: "..." -->` quote comments or forced English `Why:` prefixes.
 
 ### Phase 5: Report and stop
 
@@ -116,7 +117,12 @@ Present the report below, then stop.
 
 ### Phase 6: Write on approval
 
-Write only the approved items. Show the resulting diff of DESIGN.md (and any skill or config file). For a check, implement it and run it across the codebase. If it flags existing code, report the count and ask whether to make it a warning or fix the violations. Never fix them without asking, because that changes component code.
+Write only the approved items and show the resulting diff.
+
+- **Checks:** implement the check and run it across the codebase. If it flags existing code, report the count and ask whether to make it a warning/baseline or fix the violations—never edit component code without asking.
+- **Primitive / refactor candidates:** do not edit component code inside `/learn-taste`; confirm whether the user wants a separate implementation step.
+- **Validated `DESIGN.md`:** if the repo configures a validator (e.g. `designmd lint` or a `design:lint` script), run it after editing and report the result.
+- **Global preferences fallback:** if the user approves (`write all`) without providing a global path, or the environment sandbox blocks writes outside the workspace, **never write the rule into the project's `DESIGN.md`**. State clearly that it was skipped due to missing path / sandbox restrictions, and output the concise rule text ready to copy-paste.
 
 ## Required Output Format
 
@@ -124,12 +130,13 @@ Write only the approved items. Show the resulting diff of DESIGN.md (and any ski
 
 | # | You said | Rule | Why | Where |
 | --- | --- | --- | --- | --- |
-| 1 | "no, semi-transparent shadow, not a border" | Raised surfaces use `shadow-raised`, never a solid border | Solid borders look flat and heavy; shadows adapt to both themes | DESIGN.md › Surfaces |
-| 2 | Changed `duration: 400` → `200` in `Dropdown.tsx` | Dropdowns open in 200ms | *inferred:* 400ms felt sluggish on a surface opened many times a day | DESIGN.md › Motion |
+| 1 | "no, semi-transparent shadow, not a border" | Raised surfaces separate from the background with a subtle translucent shadow rather than a solid border | Solid borders look flat and heavy; translucent shadows adapt cleanly across themes | `.agents/skills/product-design/SKILL.md › Visual & Layout Judgment` |
+| 2 | "don't hand-write ring-2, use our focus class" | Focus styling uses the shared focus primitive in `styles/focus.css` | Keeps keyboard focus consistent without per-component drift | `frontend/components/ui/AGENTS.md` (pointer; check command in `docs/agents/workflow.md`) |
+| 3 | "show visual options as an interactive HTML page" | Present multi-option visual choices as a single-file interactive HTML comparison using real project tokens | Avoids blind text-only design picks | `Global (needs path)` |
 
 ### Needs your answer
 
-Each *inferred* why, each ambiguous generalization level, and each global-or-project question. One line each, with your recommendation.
+Each *inferred* why, ambiguous generalization level, and global rules path needed. One line each, with your recommendation.
 
 ### Conflicts
 
@@ -137,7 +144,11 @@ The existing rule, the new correction, and which one you'd keep.
 
 ### Make it a check
 
-Each check candidate with its exact implementation (the rule config or test), and what it would flag in the current codebase.
+Each check candidate with its exact implementation (lint rule, script, or test), its diagnostic message, and what it would flag in the current codebase.
+
+### Refactor into primitives (if any)
+
+Repeated mechanics better solved by a shared token, stylesheet rule, or UI primitive than by documentation.
 
 ### Skipped
 
@@ -154,4 +165,5 @@ If the session had no taste corrections, say so in one line. That's a good resul
 | `/learn-taste` | Current session, full workflow, stop at the report |
 | `/learn-taste <sessions>` | Also read the named or most recent N session transcripts |
 | `write all` / `write 1, 3` | Write the approved items from the last report |
-| `/learn-taste prune` | Read DESIGN.md and propose merges for duplicates, fixes for contradictions, and stricter wording for vague rules. Same propose-then-stop rule |
+
+For auditing or pruning existing drifted `DESIGN.md` or agent prose across a repository, use `/rebuild-repo` instead of this skill.
