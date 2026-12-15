@@ -300,6 +300,48 @@ class TestUnslopGate(unittest.TestCase):
         self.assertEqual(strict_run.returncode, 1, strict_run.stdout + strict_run.stderr)
         self.assertIn("gate: warn (0 errors,", strict_run.stdout)
 
+    def test_zh_verbal_tics_and_dictionary_calques_warn_without_false_positives(self) -> None:
+        sloppy = (
+            "# 改造计划\n\n"
+            "我先准备几个夹具，先干跑一遍再做烟测，不靠猜。\n"
+            "第一阶段先砍一刀，有问题再补一刀，我会稳稳地接住你的反馈，不躲、不藏。\n"
+        )
+        res = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), "--lang", "zh"],
+            input=sloppy,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("gate: warn (0 errors,", res.stdout)
+        for token in (
+            "[warn:zh-body-calque]",
+            "[warn:zh-body-tic]",
+            "夹具",
+            "干跑",
+            "烟测",
+            "不靠猜",
+            "砍一刀",
+            "补一刀",
+            "稳稳地接住",
+            "不躲、不藏",
+        ):
+            self.assertIn(token, res.stdout)
+
+        clean = (
+            "# 改造计划\n\n"
+            "我先准备 pytest fixture 与测试数据，先试运行一遍再跑冒烟测试。\n"
+            "第一阶段先删掉旧接口，有问题再补边界校验；日志里的“夹具”与 `干跑` 仅作原样引用。\n"
+        )
+        clean_res = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), "--lang", "zh"],
+            input=clean,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(clean_res.returncode, 0, clean_res.stdout + clean_res.stderr)
+        self.assertEqual(clean_res.stdout.strip(), "gate: ok")
+
     def test_zh_clean_engineering_doc_and_exemptions_have_zero_false_positives(self) -> None:
         doc = (
             "# 总体架构与系统边界\n\n"

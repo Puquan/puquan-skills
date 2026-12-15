@@ -106,6 +106,16 @@ ZH_BODY_SMELLS: list[tuple[re.Pattern[str], str, str]] = [
         "zh-body-cliche",
         "Z11: replace empty borrowed metaphor with the concrete mechanism",
     ),
+    (
+        re.compile(r"砍一刀|补一刀|切一刀|修了一刀|稳稳地?接住|我都接住|不躲[，、]?不藏|不靠猜|不瞎猜"),
+        "zh-body-tic",
+        "Z02: cut AI verbal tic or replace with the concrete action",
+    ),
+    (
+        re.compile(r"干跑|(?<!冒)烟测(?!试)|夹具"),
+        "zh-body-calque",
+        "Z06: replace literal dictionary calque with natural Chinese (试运行/冒烟测试/测试数据) or keep English term (fixture)",
+    ),
 ]
 
 EN_HEADING_SMELLS: list[tuple[re.Pattern[str], str, str]] = [
