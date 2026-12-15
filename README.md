@@ -1,6 +1,6 @@
 # puquan-skills
 
-Personal curated collection of AI agent skills for software engineering, UI craft, and clear prose. Built to prevent code and doc rot while pushing AI coding toward reliable automation—with strict **context-budget discipline** (9 high-leverage skills model-invoked in always-on context; 19 specialized workflows user-invoked via `disable-model-invocation: true` at zero idle token cost).
+Personal curated collection of AI agent skills for software engineering, UI craft, and clear prose. Built to prevent code and doc rot while pushing AI coding toward reliable automation—with strict **context-budget discipline** (9 high-leverage skills model-invoked in always-on context; 23 specialized workflows user-invoked via `disable-model-invocation: true` at zero idle token cost).
 
 ## Philosophy
 
@@ -14,7 +14,7 @@ Personal curated collection of AI agent skills for software engineering, UI craf
 puquan-skills/
 ├── skills/
 │   ├── engineering/     # Architecture, planning, red-team, issue execution, reviews, hygiene (15)
-│   ├── frontend/        # UI craft, motion, prototyping, stress-testing, CLS, mobile web (7)
+│   ├── frontend/        # UI craft, polish router, motion, prototyping, stress-testing, CLS, mobile web (11)
 │   └── productivity/    # Prose unslopping, prompt sharpening/reframing, decision framing, agent-doc craft (6)
 ├── .agents/skills/
 │   ├── eval-skill/      # Repo-local skill for change-scaled blinded skill evals & ablations
@@ -56,7 +56,7 @@ cd puquan-skills
 
 ---
 
-## Skills Catalog (28 Total)
+## Skills Catalog (32 Total)
 
 ### Model-invoked (9 skills: active automatically when relevant)
 
@@ -72,7 +72,7 @@ cd puquan-skills
 | **[plain-decision](./skills/productivity/plain-decision/SKILL.md)** | `productivity` | Ground jargon-heavy choices and abstract tradeoffs in plain language and concrete consequences | Original |
 | **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** | `productivity` | Principles for writing predictable `SKILL.md`, `AGENTS.md`, and `CLAUDE.md` files | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) |
 
-### User-invoked (19 skills: `disable-model-invocation: true`, zero idle context load)
+### User-invoked (23 skills: `disable-model-invocation: true`, zero idle context load)
 
 | Command | Bucket | Purpose | Upstream Lineage |
 | :--- | :--- | :--- | :--- |
@@ -86,11 +86,15 @@ cd puquan-skills
 | **`/interrogate`** ([SKILL.md](./skills/engineering/interrogate/SKILL.md)) | `engineering` | Parallel red-team stress-test for code changes, plans, and large designs (proof-only findings, adaptive cross-model panel) | Synthesis of [pstack/interrogate](https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate), `arena`, `in-your-own-words` |
 | **`/setup-repo`** ([SKILL.md](./skills/engineering/setup-repo/SKILL.md)) | `engineering` | Set up new/existing repos with agent instructions, quality gates, workflow routing, trackers, and optional domain docs | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills) |
 | **`/rebuild-repo`** ([SKILL.md](./skills/engineering/rebuild-repo/SKILL.md)) | `engineering` | Audit an existing repo for gate rot, paper gates in `AGENTS.md`, stale ADRs, and debt baselines, then run a staged rebuild | Original (orchestrates `setup-repo`, `correct`, `no-prose`, `domain-modeling`, `test-audit`, `comment-audit`) |
+| **`/ui-polish`** ([SKILL.md](./skills/frontend/ui-polish/SKILL.md)) | `frontend` | Unified frontend polish router (component vs page scope, read-only full audit, UI unslop, keyboard, skeletons, bundle/fonts, plus `compare.html` generator) | Original (routes to `break-ui`, `fix-layout-shift`, `mobile-native`, `review-animations`, `interrupt-ui`, `emil-design-eng`, and `learn-taste`) |
 | **`/prototype`** ([SKILL.md](./skills/frontend/prototype/SKILL.md)) | `frontend` | Build 3-5 working UI variants on an isolated dev-guarded route behind a live glass picker | Synthesis of [emilkowalski/prototype](https://github.com/emilkowalski/skills/tree/main/skills/prototype) + [mattpocock/prototype](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype) |
 | **`/pick-ui-library`** ([SKILL.md](./skills/frontend/pick-ui-library/SKILL.md)) | `frontend` | Pick battle-tested frontend libraries (Base UI, Sonner, cmdk, Motion, Virtuoso) | Fork of [emilkowalski/pick-ui-library](https://github.com/emilkowalski/skills/tree/main/skills/pick-ui-library) |
 | **`/break-ui`** ([SKILL.md](./skills/frontend/break-ui/SKILL.md)) | `frontend` | Feed UI components realistic worst-case data behind a dev toggle and report layout breaks | Fork of [emilkowalski/break-ui](https://github.com/emilkowalski/skills/tree/main/skills/break-ui) |
 | **`/fix-layout-shift`** ([SKILL.md](./skills/frontend/fix-layout-shift/SKILL.md)) | `frontend` | Find and fix load-time and post-interaction layout shifts (CLS) on Slow 4G with before/after video proof | Fork of [emilkowalski/fix-layout-shift](https://github.com/emilkowalski/skills/tree/main/skills/fix-layout-shift) |
 | **`/mobile-native`** ([SKILL.md](./skills/frontend/mobile-native/SKILL.md)) | `frontend` | Fix mobile web tells (sticky hover, tap highlight, `100dvh`, input zoom, safe areas) | Fork of [emilkowalski/mobile-native](https://github.com/emilkowalski/skills/tree/main/skills/mobile-native) |
+| **`/review-animations`** ([SKILL.md](./skills/frontend/review-animations/SKILL.md)) | `frontend` | Review animation and motion code against strict craft standards (easing, duration, origin, interruptibility, GPU, reduced motion) | Fork of [emilkowalski/review-animations](https://github.com/emilkowalski/skills/tree/main/skills/review-animations) |
+| **`/interrupt-ui`** ([SKILL.md](./skills/frontend/interrupt-ui/SKILL.md)) | `frontend` | Interrupt animations halfway (30%/70%, rapid toggles, mid-close clicks) and fix jumps, restarts, or blocked clicks | Fork of [emilkowalski/interrupt-ui](https://github.com/emilkowalski/skills/tree/main/skills/interrupt-ui) |
+| **`/learn-taste`** ([SKILL.md](./skills/frontend/learn-taste/SKILL.md)) | `frontend` | Turn a session's design corrections into durable rules (with why) in `DESIGN.md`, a project skill, or a lint check | Fork of [emilkowalski/learn-taste](https://github.com/emilkowalski/skills/tree/main/skills/learn-taste) |
 | **`/unslop`** ([SKILL.md](./skills/productivity/unslop/SKILL.md)) | `productivity` | Strip AI tells from Chinese/English prose, docs, release/social copy & PPTX + `gate.py` | Synthesis of [pstack/unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) + [tw93/Waza `write`](https://github.com/tw93/Waza/tree/main/skills/write) |
 | **`/grill-me`** ([SKILL.md](./skills/productivity/grill-me/SKILL.md)) | `productivity` | High-pressure interview to resolve every open branch of a plan or idea | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) |
 | **`/reframe`** ([SKILL.md](./skills/productivity/reframe/SKILL.md)) | `productivity` | Teach expert vocabulary and neighboring-field analogies for a problem, then rewrite the brief | [pstack/reframe](https://github.com/cursor/plugins/tree/main/pstack/skills/reframe) |

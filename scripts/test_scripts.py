@@ -14,6 +14,7 @@ import unittest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 GATE_SCRIPT = REPO_ROOT / "skills" / "productivity" / "unslop" / "scripts" / "gate.py"
+COMPARE_SCRIPT = REPO_ROOT / "skills" / "frontend" / "ui-polish" / "scripts" / "build-compare.py"
 VALID_SHA = "a" * 40
 
 
@@ -371,6 +372,99 @@ class TestUnslopGate(unittest.TestCase):
         self.assertIn("[zh-missing-space]", res.stdout)
         self.assertIn("[warn:zh-heading-hype]", res.stdout)
         self.assertIn("gate: fail (2 error(s), 1 warning(s))", res.stdout)
+
+
+class TestBuildCompare(unittest.TestCase):
+    PNG_1X1 = (
+        b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+        b"\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\nIDATx\x9cc\x00\x01"
+        b"\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
+    )
+
+    def test_pairs_subdirs_flat_files_viewports_and_escapes_notes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            run_dir = Path(td) / "run-1"
+            (run_dir / "before").mkdir(parents=True)
+            (run_dir / "after").mkdir(parents=True)
+            (run_dir / "before" / "dashboard-1440.png").write_bytes(self.PNG_1X1)
+            (run_dir / "after" / "dashboard-1440.png").write_bytes(self.PNG_1X1)
+            (run_dir / "dashboard-390-before.png").write_bytes(self.PNG_1X1)
+            (run_dir / "dashboard-390-after.png").write_bytes(self.PNG_1X1)
+            (run_dir / "before" / "only-before-390.png").write_bytes(self.PNG_1X1)
+            (run_dir / "notes.json").write_text(
+                json.dumps(
+                    {
+                        "dashboard-1440": {
+                            "title": "Dashboard <script>alert(1)</script>",
+                            "note": "Removed <b>redundant</b> helper text",
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            res = subprocess.run(
+                [sys.executable, str(COMPARE_SCRIPT), str(run_dir), "--title", "UI <Audit>"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            self.assertIn("2 paired, 1 single-sided", res.stdout)
+
+            out_html = (run_dir / "compare.html").read_text(encoding="utf-8")
+            self.assertIn("UI &lt;Audit&gt;", out_html)
+            self.assertIn("Dashboard &lt;script&gt;alert(1)&lt;/script&gt;", out_html)
+            self.assertNotIn("<script>alert(1)</script>", out_html)
+            self.assertIn("before/dashboard-1440.png", out_html)
+            self.assertIn("after/dashboard-1440.png", out_html)
+            self.assertIn("dashboard-390-before.png", out_html)
+            self.assertIn("Before (only)", out_html)
+            self.assertIn('data-vp="1440"', out_html)
+            self.assertIn('data-vp="390"', out_html)
+
+    def test_embed_and_external_output_path(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            run_dir = root / "shots"
+            run_dir.mkdir()
+            (run_dir / "card.before.png").write_bytes(self.PNG_1X1)
+            (run_dir / "card.after.png").write_bytes(self.PNG_1X1)
+
+            rel_out = root / "reports" / "out.html"
+            res_rel = subprocess.run(
+                [sys.executable, str(COMPARE_SCRIPT), str(run_dir), "--out", str(rel_out)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res_rel.returncode, 0, res_rel.stdout + res_rel.stderr)
+            self.assertIn("../shots/card.before.png", rel_out.read_text(encoding="utf-8"))
+
+            embed_out = root / "embedded.html"
+            res_embed = subprocess.run(
+                [sys.executable, str(COMPARE_SCRIPT), str(run_dir), "--out", str(embed_out), "--embed"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res_embed.returncode, 0, res_embed.stdout + res_embed.stderr)
+            self.assertIn("data:image/png;base64,", embed_out.read_text(encoding="utf-8"))
+
+    def test_fails_closed_on_missing_or_empty_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            empty_dir = Path(td) / "empty"
+            empty_dir.mkdir()
+            res_empty = subprocess.run(
+                [sys.executable, str(COMPARE_SCRIPT), str(empty_dir)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res_empty.returncode, 1)
+
+            res_missing = subprocess.run(
+                [sys.executable, str(COMPARE_SCRIPT), str(Path(td) / "nope")],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res_missing.returncode, 1)
 
 
 if __name__ == "__main__":

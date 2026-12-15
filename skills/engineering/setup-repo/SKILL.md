@@ -56,7 +56,7 @@ Include missing prerequisites (missing tracker CLI, unauthenticated host login, 
 
 ### Instruction files
 
-- If one canonical instruction file exists, update it in place. Preserve an existing `CLAUDE.md -> AGENTS.md` or equivalent symlink.
+- If one canonical instruction file exists, update it in place. Preserve an existing `CLAUDE.md -> AGENTS.md` or equivalent symlink—when the chosen file is a symlink, edit the target file it points to rather than replacing the symlink.
 - If both exist independently, keep their established ownership and surface the duplication rather than merging them silently.
 - If neither exists, create `AGENTS.md`. Add a `CLAUDE.md` symlink only when requested or required by the repo's existing harness setup.
 
