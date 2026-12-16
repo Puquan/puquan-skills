@@ -1,19 +1,21 @@
 ---
 name: rebuild-repo
-description: Audit an existing repository against puquan-skills invariants—gates, CI/hooks, agent prose, ADRs, and debt baselines—and execute an approved staged rebuild.
+description: Audit an existing repository's foundations—test harness, environment parity, CI control plane, bloated custom gates, agent prose, and ADRs—and execute an approved subtraction-first staged rebuild.
 disable-model-invocation: true
 ---
 
 # Rebuild Repo
 
-Audit and rebuild an existing repository whose quality gates, agent instructions, ADRs, or debt baselines have drifted into prose theater or sediment.
+Audit and rebuild an existing repository whose test harness, environment parity, CI control plane, quality gates, agent instructions, or ADRs have drifted into patch-on-patch sediment.
 
-Use [`../setup-repo/SKILL.md`](../setup-repo/SKILL.md) when aligning existing repo config without changing policies, rewriting baselines, or deleting records; use this skill when remediation requires replacing or tightening gates/CI, converting paper gates into checks, rewriting debt baselines, or retiring obsolete docs, ADRs, or scaffolding. Full remediation delegates to sibling skills in this collection (`setup-repo`, `correct`, `no-prose`, `domain-modeling`, `test-audit`, `comment-audit`).
+Use [`../setup-repo/SKILL.md`](../setup-repo/SKILL.md) when aligning existing repo config without changing policies, repairing broken harnesses, or deleting records; use this skill when remediation requires fixing foundation/control-plane flaws, retiring bloated custom gates or baselines, replacing or tightening CI, converting paper gates cleanly, or retiring obsolete docs, ADRs, or scaffolding. Full remediation delegates to sibling skills in this collection (`setup-repo`, `correct`, `no-prose`, `domain-modeling`, `codebase-design`, `test-audit`, `comment-audit`).
 
 ## Operating rules
 
-- **Audit read-only first**: inspect the whole repo and present one evidenced rebuild plan before editing any file, baseline, ADR, or CI workflow.
-- **Approval classes**: tag every planned item as `Mechanical` (broken links, dead CI configs, stale path ignores, secret-exposure reports), `Policy` (new or stricter checks, baseline ratchets), `Deletion` (retiring ADRs, plans, scaffolding, or prose), or `Forge-side` (branch protection, required checks, merge rules).
+- **Audit read-only first**: inspect the whole repo and present one evidenced rebuild plan before editing any file, harness, ADR, or CI workflow.
+- **Question foundations, prefer subtraction**: treat existing test harnesses, parallel environment scripts, custom police scripts, and legacy baselines as suspects—never as fixed premises to patch on top of. Delete dead mechanisms and bloated checkers before adding new checks.
+- **Respect the business-code boundary**: fix infrastructure and verification foundations (test harness isolation/auth, environment parity, CI control plane, gate subtraction) inside Wave 1 when approved; when root causes sit inside business production architecture (e.g., global singletons forcing heavy mocks), surface them as top-level **Architectural Prerequisites** for separate tasks rather than mutating business architecture inline or papering over them with static checks.
+- **Approval classes**: tag every planned item as `Mechanical` (broken links, dead CI configs, stale path ignores, secret-exposure reports), `Foundation` (test harness auth/isolation fixes, Prod/Local/CI parity, control-plane closure), `Policy` (new or stricter standard checks, native transitions, gate removals), `Deletion` (retiring custom police scripts, baselines, ADRs, plans, scaffolding, or prose), or `Forge-side` (branch protection, required checks, protected control-plane paths, merge rules).
 - **Single source of truth**: delegate each remediation domain to its owning sibling skill instead of inventing parallel rules.
 - **Guardrail continuity**: keep operational, runtime, privacy, and security guardrails intact until enforcing code or checks exist and pass verification.
 - **Language preservation**: keep each edited document in the repository's established documentation language rather than translating docs as a rebuild side effect.
@@ -25,68 +27,71 @@ Resolve scope from the user's request (default: full repository root) and run a 
 
 Inspect Git state first (`git status --short`, current branch, remotes, active hooks, CI directories) and preserve unrelated dirty work. Run the audit in two dependency-ordered stages (using read-only subagents when available, passing each only its section of `AUDIT-CATALOG.md`):
 
-1. **Stage 1a — Gates, CI & Tooling (run first)**: forge vs. CI alignment (or local-only hook authority when no remote exists), server-side coverage gaps, false-green diff-only or fail-open checks, permissive lint/type configs, dependency/environment drift, un-wired tools, broken hooks, dead entrypoints, committed secrets, stale path ignores, and zombie transition scaffolding. Output an **active-check inventory** listing what actually runs and fails closed.
-2. **Stage 1b — Run in parallel after Stage 1a**, injecting the **active-check inventory** into both prompts:
-   - **Agent Prose & Paper Gates**: byte/file inventory of every `AGENTS.md`, `CLAUDE.md`, rule/skill directory, `docs/agents/**`, `DESIGN.md` (anywhere in the repo), and architecture/standards docs; nested sprawl; claims restating code or active checks; prohibitive prose lacking executable enforcement (**paper gates**); frontend design-doc drift (dual-source tokens, implementation wiring, or conversation logs inside `DESIGN.md`); and local harness/host leakage.
-   - **ADRs, Process Sediment & Hygiene Debt**: ADR count/bytes, status/format drift, superseded/check-absorbed/feature-spec ADRs, missing `Enforcement` links, stale process plans/notes, committed build/scratch artifacts, and baseline debt totals (inventory only—defer item-level classification to Wave 3).
+1. **Stage 1a — Foundations, Control Plane & Gates (run first)**: test harness auth/tenant/isolation reality and test pyramid balance, Prod/Local/CI runtime & initialization parity plus drifted manual lists, CI control-plane closure (configs, baselines, shared harnesses, closed directory discovery) and workflow least privilege, forge vs. CI alignment, false-green or fail-open checks, **custom-checker & legacy-baseline bloat**, dependency/environment drift, broken hooks, dead entrypoints, committed secrets, stale path ignores, and zombie transition scaffolding. Output an **active-check & foundation inventory** listing what actually runs and fails closed, what foundation flaws undermine verification, what custom gates/baselines are liabilities, and any business **Architectural Prerequisites** blocking safe cleanup.
+2. **Stage 1b — Run in parallel after Stage 1a**, injecting the **active-check & foundation inventory** into both prompts:
+   - **Agent Prose & Paper Gates**: byte/file inventory of every `AGENTS.md`, `CLAUDE.md`, rule/skill directory, `docs/agents/**`, `DESIGN.md` (anywhere in the repo), and architecture/standards docs; nested sprawl; claims restating code or active checks; prohibitive prose lacking executable enforcement (**paper gates**, tagged by whether deletion/types/standard tools suffice or an architectural prerequisite blocks them); frontend design-doc drift (dual-source tokens, implementation wiring, or conversation logs inside `DESIGN.md`); and local harness/host leakage.
+   - **ADRs, Process Sediment & Localized Hygiene Debt**: ADR count/bytes, status/format drift, superseded/check-absorbed/feature-spec ADRs, missing `Enforcement` links, stale process plans/notes, committed build/scratch artifacts, and localized test/comment debt totals (inventory only—defer per-item diagnosis and cleanup to Wave 3).
 
-**Done when**: every axis returns exact file paths, byte sizes, debt counts, and concrete code/config evidence—zero vague summaries or unverified assumptions.
+**Done when**: every axis returns exact file paths, byte sizes, custom-checker/baseline footprints, and concrete code/config/command evidence—zero vague summaries or unverified assumptions.
 
 ## 2. Present scorecard and rebuild plan
 
 Synthesize the audit into one concise report with:
 
-1. **Current-state scorecard**: active forge vs. live CI, false-green or missing gates, dependency/secret/dead-entrypoint flags, total agent-prose files & bytes (plus largest file and deepest ancestor chain), paper-gate count, ADR count/bytes & retirement candidates, stale plans/artifacts, and debt baseline totals.
-2. **Findings by wave**: group concrete fixes into ordered waves, stating for every item across Waves 1–3: **Evidence**, **Target state**, **Fix mechanism** (and owning skill), and **Approval class** (`Mechanical` / `Policy` / `Deletion` / `Forge-side`).
+1. **Current-state scorecard (foundations first)**:
+   - **Foundations & Architectural Prerequisites**: test harness auth/isolation flaws, test pyramid inversion, Prod/Local/CI parity & manual-list drift, CI control-plane gaps & workflow privilege issues, and business **Architectural Prerequisites** that must be solved before adding checks or rewriting tests.
+   - **Gate health & subtraction targets**: active forge vs. live CI, false-green/fail-open gates, dependency/secret/dead-entrypoint flags, plus custom police-script LOC (including checker tests) and stagnant baseline totals flagged for retirement.
+   - **Prose, ADRs & sediment**: total agent-prose files & bytes (largest file and deepest ancestor chain), paper-gate count, ADR count/bytes & retirement candidates, stale plans/artifacts, and localized test/comment debt totals.
+2. **Findings by wave**: group concrete fixes into ordered waves, stating for every item across Waves 1–3: **Evidence**, **Target state**, **Fix mechanism** (and owning skill), and **Approval class** (`Mechanical` / `Foundation` / `Policy` / `Deletion` / `Forge-side`). Keep business **Architectural Prerequisites** in a dedicated top callout before Wave 1 so they are never hidden inside patch work.
 3. **Execution mode choice**: ask the user to confirm approved items and choose one mode:
    - **Report only**: stop after delivering the scorecard and plan.
    - **Execute in phased waves**: run approved waves in order on a working branch.
-   - **Decompose into tickets**: when work spans multiple independent PRs or sessions, first persist the approved scorecard, exact file/evidence inventory, and wave plan to `docs/plans/YYYY-MM-DD-rebuild-repo.md` so downstream tickets link a durable source instead of chat history. Scope ticketing to the active approved wave(s) as coarse PR-sized slices (leave Wave 3 debt burn-down in the plan—or at most one bounded starter batch—and keep `Forge-side` admin items in a manual checklist rather than `ready-for-agent` tickets), then hand off to `/to-tickets` (or directly to `/puquan-work` if the approved scope fits one continuous PR).
+   - **Decompose into tickets**: when work spans multiple independent PRs or sessions, first persist the approved scorecard, exact file/evidence inventory, architectural prerequisites, and wave plan to `docs/plans/YYYY-MM-DD-rebuild-repo.md` so downstream tickets link a durable source instead of chat history. Scope ticketing to prerequisites and the active approved wave(s) as coarse PR-sized slices (leave Wave 3 bounded cleanup in the plan—or at most one bounded starter batch—and keep `Forge-side` admin items in a manual checklist rather than `ready-for-agent` tickets), then hand off to `/to-tickets` (or directly to `/puquan-work` if the approved scope fits one continuous PR).
 
 Do not write files or install tools until the user approves the plan and scope. Plan approval covers only the itemized entries; any new policy, deletion, or external action discovered during execution returns to the user for approval before edits.
 
-## 3. Wave 1 — Restore gate authority and workflow baseline
+## 3. Wave 1 — Repair foundations, close control plane, and subtract bloated gates
 
-Repair the enforcement floor before pruning prose:
+Make verification trustworthy and lean before touching prose:
 
-1. **Align CI with the active forge**: create or repair pipelines for the actual remote platform and retire dead pipelines from prior forges. Verify runner images, runtime versions, lockfiles, and offline/mirror constraints on self-hosted CI.
-2. **Eliminate false-green and fail-open checks**: switch CI and full-verification commands off working-tree diff flags that scan zero files on a clean checkout, make check scripts fail closed on parse/subprocess/config errors, fix shallow scans (non-recursive discovery or text heuristics where structural checks are needed), and wire declared but un-wired gates (dead-code, boundary, contract checks).
-3. **Retire zombie scaffolding and stale config**: remove stale path-scoped ignores, outdated template/fork metadata, dead entrypoints, and zero-debt transition manifests (simplify hand-enumerated coverage lists per [`../correct/SKILL.md`](../correct/SKILL.md)).
+1. **Repair test harness & environment foundations**: fix auth/tenant bypasses and state/dev-environment leaks in shared test harnesses; converge parallel Prod/Local/CI startup, migration, seed, and reset paths onto one source of truth; replace drifted hand-maintained cleanup/policy lists with schema or system metadata where feasible. When an Axis 1 finding requires refactoring business production architecture (e.g., breaking global singletons), keep it split out as a separate prerequisite task (using [`../codebase-design/SKILL.md`](../codebase-design/SKILL.md)) and **do not paper over it with static police checks or baselines**.
+2. **Align CI, close the control plane & enforce least privilege**: create or repair pipelines for the actual remote platform and retire dead pipelines from prior forges; verify runner images, runtime versions, lockfiles, and offline/mirror constraints on self-hosted CI; ensure directory/package discovery is closed by default so new modules cannot bypass gates; restrict workflow token `permissions` and fork PR secret exposure.
+3. **Eliminate false-green checks & subtract bloated gates**: switch CI and full-verification commands off working-tree diff flags that scan zero files on a clean checkout, make check scripts fail closed on parse/subprocess/config errors, fix shallow scans, wire declared but un-wired standard gates, and **delete approved low-ROI custom police scripts, their self-tests, stagnant baselines, dead entrypoints, stale ignores, and zombie scaffolding** per [`../correct/SKILL.md`](../correct/SKILL.md).
 4. **Harden hooks and baseline routing**: fix broken hook paths, keep `pre-commit` fast and `pre-push` non-redundant, and align `AGENTS.md` + `docs/agents/` (`workflow.md`, `issue-tracker.md`, `domain.md`) via [`../setup-repo/SKILL.md`](../setup-repo/SKILL.md) while purging host-specific harness dumps.
-5. **Surface forge-side controls separately**: list exact branch-protection rules, required status checks, protected-path / codeowner rules (covering CI workflows and gate scripts), and merge-strategy settings for the user to apply on the forge.
+5. **Surface forge-side controls separately**: list exact branch-protection rules, required status checks, merge-strategy settings, and protected-path / codeowner rules covering the **entire control plane** (CI workflows, gate scripts, linter/type configs, transition/allowlist files, and shared test harnesses) for the user to apply on the forge.
 
-Follow [`../correct/SKILL.md`](../correct/SKILL.md) for any approved new rule, tool tightening, or debt-ratchet rollout.
+Follow [`../correct/SKILL.md`](../correct/SKILL.md) for any approved new standard check, native transition, or gate removal. Never introduce custom count ratchets.
 
-**Done when**: every repaired or newly wired gate has run locally with verified output, every new check was proven **red-then-green**, and CI definitions match the authoritative local commands (mark live remote CI execution `unverified-on-forge (awaiting push/PR)` until verified on the forge).
+**Done when**: every repaired foundation and gate has run locally with verified output, **empirical red-then-green proof** confirms critical controls actually catch breakage (e.g., breaking a permission/isolation check fails the test, adding an unregistered file or weakening a control-plane check fails the gate, and fault injection on critical modules goes red), and CI definitions match the authoritative local commands (mark live remote CI execution `unverified-on-forge (awaiting push/PR)` until verified on the forge).
 
-## 4. Wave 2 — Convert paper gates, prune prose, and clean ADRs
+## 4. Wave 2 — Convert paper gates (subtraction-first), prune prose, and clean ADRs
 
-If any Wave 1 gate was deferred or unapproved, leave its corresponding prose intact and mark it `pending conversion` rather than deleting unguarded rules.
+If any Wave 1 foundation or gate was deferred or unapproved—or if a rule is blocked by an unresolved business **Architectural Prerequisite**—leave its minimal prose guardrail intact and mark it `pending conversion` or `blocked by architectural prerequisite` rather than deleting unguarded rules or manufacturing a custom police script.
 
-1. **Audit and convert agent prose**: follow [`../no-prose/SKILL.md`](../no-prose/SKILL.md) (Steps 1–2):
-   - Convert approved paper gates (import direction, forbidden APIs, boundary allowlists, missing standard lint rules) into the weakest sufficient check—preferring types and standard linter rules over custom scripts, following [`../correct/SKILL.md`](../correct/SKILL.md) for census, proof, and rollout—then delete the replaced prose completely.
+1. **Audit and convert agent prose**: follow [`../no-prose/SKILL.md`](../no-prose/SKILL.md) (Steps 1–2) and [`../correct/SKILL.md`](../correct/SKILL.md):
+   - Resolve approved paper gates through **subtraction first**: delete dead patterns, tighten types/seams, or enable standard linter rules—then delete the replaced prose completely. Never write heavy custom AST/regex police scripts or freeze multi-module debt just to shorten `AGENTS.md`.
    - Fix checker bugs directly in code rather than warning agents about them in `AGENTS.md`.
    - Collapse sprawling nested instruction trees into a thin root routing layer plus only genuinely irreducible local boundaries; relax or remove meta-checks that enforce unnecessary instruction files or oversized prose budgets.
    - **Prune and migrate drifted `DESIGN.md` / frontend design docs (lossless first)**: before deleting any dated conversation-log comment or bloated section, extract every unique valid judgment, *why*, and unresolved conflict. Route each extracted item to its single owner—mechanically checkable bans to linters (commands in `package.json` / `docs/agents/workflow.md`), implementation path/class pointers to the nearest scoped `AGENTS.md`, and conditional UI judgment or named anti-patterns to `.agents/skills/product-design/SKILL.md` using [`../../frontend/learn-taste/references/product-design-seed.md`](../../frontend/learn-taste/references/product-design-seed.md) (single file first, plus an explicit trigger pointer in `AGENTS.md`). Only after migrated items are placed and `Deletion` approval is granted, delete the conversation logs, hand-copied dual-source tokens, and displaced wiring so `DESIGN.md` stays a concise cross-surface visual constitution.
 2. **Clean ADRs and process sediment**: follow [`../domain-modeling/SKILL.md`](../domain-modeling/SKILL.md) (`Capture architecture decisions` — specifically `Structure first, ADR last`, `Replace or retire`, and `Keep enforcement visible`):
    - Retire approved superseded, check-absorbed, or routine feature-spec ADRs (Git retains history); split or fold inline dated amendments; normalize status headers and add `Enforcement` links to surviving ADRs; seed or align `docs/adr/README.md` and `template.md`.
    - Fold any surviving stable facts from completed plans and process docs, then delete stale process docs and unwanted committed artifacts.
-3. **Prove surviving prose empirically**: whenever non-trivial agent instructions, nested instruction files, or project-local skills remain after pruning, run (or record as the explicit next gate if deferred by user) **blinded ablation** per [`../no-prose/SKILL.md`](../no-prose/SKILL.md) (Steps 3–4). Run ablation conditions in isolated throwaway directories or temporary worktrees so the delivery branch stays untouched; ask before creating any persistent commit or branch. Convert recurring failure modes into tests, types, or lints—never back into prose.
+3. **Prove surviving prose empirically**: whenever non-trivial agent instructions, nested instruction files, or project-local skills remain after pruning, run (or record as the explicit next gate if deferred by user) **blinded ablation** per [`../no-prose/SKILL.md`](../no-prose/SKILL.md) (Steps 3–4). Run ablation conditions in isolated throwaway directories or temporary worktrees so the delivery branch stays untouched; ask before creating any persistent commit or branch. Convert recurring failure modes into deletion, tests, types, or standard lints—never back into prose or bloated police scripts.
 
-**Done when**: before/after byte totals are recorded, zero duplicate prose sits beside a newly installed check, deferred gates remain guarded (`pending conversion`), every surviving ADR names its tradeoff and enforcement, and surviving prose has either passed ablation or is explicitly flagged as pending ablation.
+**Done when**: before/after byte totals are recorded, zero duplicate prose sits beside a newly installed check, deferred or prerequisite-blocked gates remain guarded, every surviving ADR names its tradeoff and enforcement, and surviving prose has either passed ablation or is explicitly flagged as pending ablation.
 
-## 5. Wave 3 — Burn down hygiene baselines (optional / ticketable)
+## 5. Wave 3 — Bounded test & comment cleanup (optional / ticketable)
 
-Address large legacy baselines without blocking Waves 1–2:
+Run only after relevant Wave 1 foundations (and any blocking business Architectural Prerequisites) are resolved:
 
-- **Test debt & non-hermetic tests**: triage oversized test-debt baselines (mock echoes, private-detail coupling, source-text introspection) and burn them down in bounded module batches via [`../test-audit/SKILL.md`](../test-audit/SKILL.md). Separate fast hermetic tests from external-dependency/integration suites—or stabilize CI service fixtures—so authoritative test suites run in CI.
-- **Comment debt & blunt budgets**: replace raw comment-count budgets or bloated comment baselines with semantic cleanup (keeping exempt public API contracts and external constraints; deleting tautologies, stale comments, excuses, and guilty suppressions) via [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md).
-- **Graduate cleared rules**: promote zero-debt baselines to strict and delete temporary scaffolding per [`../correct/SKILL.md`](../correct/SKILL.md).
+- **Low-signal tests & inverted suites**: diagnose and clean bounded module batches via [`../test-audit/SKILL.md`](../test-audit/SKILL.md) (delete tautologies and dead skeletons; rewrite sole change detectors through public seams; shift critical coverage toward real-dependency behavior tests).
+- **Comment rot & guilty suppressions**: diagnose and clean bounded batches via [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md) (keeping exempt public API contracts and external constraints; deleting tautologies, stale comments, excuses, and guilty suppressions).
+- **Retire cleared transition scaffolding**: remove zero-debt native transition entries and temporary scaffolding per [`../correct/SKILL.md`](../correct/SKILL.md).
 
 ## 6. Verify and report
 
 Run the repository's full authoritative gates covering every modified surface and review `git status` and `git diff --stat`. Report:
 
-1. **Before / after scorecard**: live CI status (including any `unverified-on-forge` pipelines), agent-prose file count & byte delta, paper gates converted to checks (with red/green proof) vs. `pending conversion`, ADRs retired/normalized, scaffolding/plans/artifacts removed, and baseline debt delta.
-2. **Verification evidence**: exact commands run and observed outcomes (explicitly listing any blocked, unrun, or `unverified-on-forge` checks).
-3. **Remaining work**: pending ablation runs, persisted plan pointers ready for `/to-tickets` (or follow-up ticket IDs) for Wave 3 burn-down, and `Forge-side` admin actions kept separate from agent tickets.
+1. **Before / after scorecard**: foundation/harness/parity fixes, control-plane & least-privilege closures, live CI status (including any `unverified-on-forge` pipelines), custom police scripts & legacy baselines retired (net lines/files removed), agent-prose file count & byte delta, paper gates resolved vs. `pending conversion` / `blocked by architectural prerequisite`, ADRs retired/normalized, and scaffolding/plans/artifacts removed.
+2. **Empirical verification evidence**: exact commands run, observed red-then-green fault-injection / isolation / control-plane probes, and any blocked, unrun, or `unverified-on-forge` checks.
+3. **Remaining work**: unresolved business **Architectural Prerequisites** (with pointers to `codebase-design` or persisted plan/tickets), pending ablation runs, Wave 3 bounded cleanup batches, and `Forge-side` admin actions kept separate from agent tickets.

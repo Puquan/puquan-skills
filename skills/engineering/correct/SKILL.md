@@ -5,7 +5,7 @@ description: Diagnose recurring mistake classes across independent work units, o
 
 # Correct
 
-Coordinate maintainable safeguards for repeated mistakes. A lint or ratchet is an implementation choice, not evidence that a rule is a best practice.
+Coordinate maintainable safeguards for repeated mistakes—and retire bloated checks that have become debt themselves. A lint or custom script is an implementation cost, not proof that a rule is good engineering.
 
 ## 1. Trigger and authority
 
@@ -24,30 +24,38 @@ Find an authoritative source: accepted ADR, engineering/testing standard, approv
 
 Ground proposals in product/regulatory/domain requirements, project evidence, current official tool documentation, then other authoritative engineering evidence. Model knowledge is a hypothesis. Seek legitimate counterexamples before recommending a ban.
 
-Use a **light proposal** of at most five lines for an existing standard-tool rule: evidence, rule, current debt, counterexample check, rollout. Use a **full proposal** for custom checks, new dependencies, architectural bans, or baselines: evidence and local constraint, alternatives, scope and counterexamples, costs, rollout and exceptions, and removal condition. Verification is an acceptance gate, not proposal bureaucracy.
+Use a **light proposal** of at most five lines for an existing standard-tool rule: evidence, rule, current debt, counterexample check, rollout. Use a **full proposal** for custom checks, new dependencies, architectural bans, or transition allowlists: evidence and local constraint, why deletion/architecture/types/standard tools cannot solve it, scope and counterexamples, ongoing maintenance cost, rollout and exceptions, and removal condition. Verification is an acceptance gate, not proposal bureaucracy.
 
 In an interactive explicit run, wait for policy approval before implementing a new rule. In an autonomous parent task, attach the proposal as a non-blocking output and continue the parent task.
 
 ## 3. Census and rollout
 
-Name the enforcement scope independently of cleanup. Before any gate, run a read-only census of that full scope even if only a diff was cleaned. Support freezing current debt with `Report + Ratchet` and no cleanup.
+Name the enforcement scope independently of any cleanup. Before installing a gate, run a read-only census of that full scope even if the trigger came from a single diff.
 
-- **Zero findings:** install `Strict` with no baseline.
-- **Accepted remaining debt:** use the least invasive native transition, or a custom ratchet only when native mechanisms cannot provide the required semantics.
-- **Intentionally allowed findings:** use a reasoned allowlist, whether permanent or retained until a named migration. Do not put them in a shrink-only debt baseline.
+- **Zero findings:** install `Strict` with no transition scaffolding.
+- **Localized legacy debt covered by a standard tool:** use the least invasive native transition mechanism (with an explicit exit condition) only while burning down a bounded backlog.
+- **Widespread or cross-module debt:** **stop and escalate instead of freezing debt.** When a census hits dozens of files or spans multiple modules, the codebase has a structural root cause (missing seam, flawed harness, dead legacy mechanism) or the proposed rule is mis-scoped. Present a subtraction or architecture/harness convergence proposal rather than adding a custom checker or count baseline.
+- **Intentionally allowed findings:** use a reasoned allowlist, whether permanent or retained until a named migration. Never mix legitimate exceptions with debt.
 
 Prefer current native mechanisms after checking official docs:
 
-- **ESLint:** bulk suppressions can preserve exact existing findings; prune unused suppressions as debt is fixed.
-- **Ruff:** fix first. Inline `noqa` is precise but not a ratchet; per-file ignores can allow new same-rule debt in that file. `RUF100` cleans unused `noqa`, not stale per-file ignores.
-- **Biome:** overrides provide coverage rollout, not debt ratcheting. Inline suppressions are for narrow exceptions, not bulk debt by default.
-- **Pyright:** prefer native `include` / `exclude` / `strict` paths and execution environments. Add a coverage manifest only when native config cannot enforce a required default such as new-file inclusion. Switch to a root include plus documented exclusions when that is simpler and verified, without a fixed coverage-percentage threshold.
+- **ESLint:** bulk suppressions can isolate exact localized legacy findings while they are cleaned up; prune unused suppressions as debt is fixed.
+- **Ruff:** fix first. Inline `noqa` is precise for narrow sites; per-file ignores can allow new same-rule debt in that file. `RUF100` cleans unused `noqa`, not stale per-file ignores.
+- **Biome:** overrides provide scoped rollout for directories, not debt freezing. Inline suppressions are for narrow exceptions, not bulk debt.
+- **Pyright:** prefer native `include` / `exclude` / `strict` paths and execution environments. Switch to a root include plus documented exclusions when simpler and verified, without inventing coverage manifests or fixed coverage-percentage thresholds.
 
-A custom count ratchet is a last resort for deterministic custom rules with accepted remaining debt. Debt caps shrink to zero; allowlisted guards are not debt. Each rule graduates independently: once its full scan is zero, make that rule strict and reject new baseline entries for it without waiting for other rules.
+Each rule graduates independently: once its full scan is zero, make it strict immediately without waiting for other rules.
 
 ## 4. Implement and verify
 
-Choose the weakest sufficient mechanism: delete dead code and legacy patterns so agents cannot imitate them (using AST-based codemods rather than find-and-replace for repo-wide migrations), remove unsupported paths through architecture, represent illegal states through types, use standard linters plus module-boundary or dead-code checks for deterministic patterns, custom static checks only for gaps, behavior tests for observable behavior, and concise docs for judgment.
+Choose the weakest sufficient mechanism, **favoring subtraction over new checks**:
+
+1. Delete dead code, obsolete patterns, and parallel legacy paths so agents cannot imitate them (using AST-based codemods rather than find-and-replace for repo-wide migrations).
+2. Remove unsupported paths through architecture or seams so callers cannot express the mistake.
+3. Represent illegal states through types and schemas.
+4. Enable native standard-linter, typechecker, module-boundary, or dead-code rules.
+5. Add a custom static check **only as a last resort** when steps 1–4 genuinely cannot close the gap and the checker stays small, deterministic, and low-maintenance. Treat custom checker code and its test suite as ongoing liability: never build heavy custom AST/regex police scripts to eliminate a few lines of prose or mask an unfixed architectural seam.
+6. Use behavior tests for observable contracts, and concise docs only for irreducible judgment.
 
 Before broad rollout, prove:
 
@@ -59,16 +67,20 @@ Before broad rollout, prove:
 
 Do not manufacture green through broad suppressions, mechanical renaming such as removing `_` prefixes, weaker assertions, deleted guards, or relaxed configuration. Narrow a rule when legitimate-code false positives reveal a bad boundary.
 
-Reuse `comment-audit` and `test-audit` for their classification and cleanup. This skill coordinates legitimacy, rollout, and verification without duplicating scanners.
+Consume findings from `comment-audit` and `test-audit` when users escalate recurring mistake classes for enforcement; this skill owns rule legitimacy, subtraction-first mechanism choice, rollout, and gate retirement without duplicating scanners.
 
 ## 5. Keep it operable and removable
 
 Standard-tool rules need no rule card. For custom gates, keep at most one row in an existing engineering-guide table: rule, authoritative source, command, legitimate exceptions, and removal condition. Keep detailed scope and diagnostics in the checker and its failure output.
 
-Do not build cross-run trend state; Git diff shows baseline changes. For large baselines, offer current per-rule counts and affected-file totals through the existing checker or an optional summary, with a pointer to the table row. A green gate proves only its actual coverage.
+Do not build cross-run trend state; Git diff shows transition changes. A green gate proves only its actual coverage.
 
-When debt reaches zero, remove its entries and temporary scaffolding. When architecture or types make a check redundant, remove it. Reassess broad bans against false positives and legitimate patterns.
+Actively **subtract and retire** bloated enforcement:
+
+- When legacy transition entries reach zero, delete them and any temporary scaffolding immediately.
+- When architecture, types, or a standard tool makes a custom check redundant, delete the custom check and its tests.
+- When an existing custom checker or legacy baseline has accumulated high maintenance cost, noisy false positives, or stagnant multi-module debt, propose retiring it in favor of deleting the dead mechanism or fixing the underlying seam rather than patching the checker.
 
 ## Completion
 
-Report independent evidence, policy status, enforcement and cleanup scopes, chosen mechanism and alternatives, negative/positive/counterexample proof, CI wiring, current debt or allowlist semantics, and remaining limitations. A proposal changes no project policy. An audit with no justified intervention ends without manufacturing a rule.
+Report independent evidence, policy status, enforcement scope, chosen mechanism and subtraction alternatives considered, negative/positive/counterexample proof, CI wiring, any native transition or allowlist exit condition, gates retired, and remaining limitations. A proposal changes no project policy. An audit with no justified intervention ends without manufacturing a rule.

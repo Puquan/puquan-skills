@@ -137,7 +137,7 @@
       "local_path": "skills/engineering/correct",
       "invocation": "model",
       "relationship": "customized-fork",
-      "local_customizations": "Expanded pstack/correct with independent-work-unit recurrence evidence, read-only nonblocking automatic diagnosis, explicit implementation authority, tiered proposals, native rollout semantics, per-rule strict graduation, fail-closed and anti-gaming verification, and lightweight documentation without trend state.",
+      "local_customizations": "Expanded pstack/correct with independent-work-unit recurrence evidence, read-only nonblocking automatic diagnosis, explicit implementation authority, tiered proposals, subtraction-first mechanism hierarchy, widespread-debt circuit-breaker (removed custom count ratchets and zero-cleanup debt freezing), native rollout semantics, per-rule strict graduation, fail-closed and anti-gaming verification, and active retirement of bloated custom checkers.",
       "sources": [
         {
           "upstream": "cursor-pstack",
@@ -153,7 +153,7 @@
       "local_path": "skills/engineering/comment-audit",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Synthesized from Matt Pocock's comment-ratchet workflow (tweet 2123798388227403983) and pstack's no-comments + comment-sicko agent. Set disable-model-invocation: true; separated scan, cleanup, enforcement scope, and policy status; added full-clean, strict, ratchet, and production-follow-up paths; centralized enforcement details in correct; removed lines-shed estimates.",
+      "local_customizations": "Synthesized from Matt Pocock's prompt (tweet 2123798388227403983) and pstack's no-comments + comment-sicko agent. Set disable-model-invocation: true; report-first diagnosis with Phase 0 systemic excuse/suppression cluster elevation on directory/repo scans; optional approved cleanup; stripped standing-gate and ratchet rollout (routed explicitly to correct).",
       "sources": [
         {
           "upstream": "cursor-pstack",
@@ -392,7 +392,7 @@
       "local_path": "skills/engineering/no-prose",
       "invocation": "user",
       "relationship": "customized-fork",
-      "local_customizations": "Standalone harness-agnostic adaptation of pstack/no-prose; removed dependencies on pstack internal skills (principle-encode-lessons-in-structure, poteto-mode/playbooks/eval.md), folded core blinding hygiene inline, expanded scope to ADR docs, and wired new project-wide lint/baseline policies through ../correct/SKILL.md.",
+      "local_customizations": "Standalone harness-agnostic adaptation of pstack/no-prose; removed dependencies on pstack internal skills (principle-encode-lessons-in-structure, poteto-mode/playbooks/eval.md), folded core blinding hygiene inline, expanded scope to ADR docs, and wired new project-wide enforcement through ../correct/SKILL.md with a subtraction-first guardrail against heavy custom police scripts.",
       "sources": [
         {
           "upstream": "cursor-pstack",
@@ -642,7 +642,7 @@
       "local_path": "skills/engineering/rebuild-repo",
       "invocation": "user",
       "relationship": "local-original",
-      "local_customizations": "Original stack-agnostic brownfield repository audit and staged rebuild skill covering forge/CI mismatch, false-green diff-only and fail-open checks, paper gates in sprawling instruction trees, stale/feature-spec ADRs, zombie transition scaffolding, and hygiene debt baselines; orchestrates setup-repo, correct, no-prose (including blinded ablation), domain-modeling, test-audit, and comment-audit without duplicating their policies.",
+      "local_customizations": "Original stack-agnostic brownfield repository audit and subtraction-first staged rebuild skill covering test harness auth/isolation reality and pyramid health, Prod/Local/CI parity and derived metadata, CI control-plane closure and least privilege, custom-checker/baseline bloat retirement, false-green checks, business Architectural Prerequisites, paper gates in sprawling instruction trees, and stale/feature-spec ADRs; orchestrates setup-repo, correct, no-prose (including blinded ablation), domain-modeling, codebase-design, test-audit, and comment-audit without duplicating their policies.",
       "sources": []
     },
     "reframe": {
@@ -729,7 +729,7 @@
       "local_path": "skills/engineering/test-audit",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Synthesized from Matt Pocock's audit-ratchet pattern and pstack's principle-test-behavior-not-implementation (two-edit test). Set disable-model-invocation: true; separated scan, cleanup, enforcement scope, and policy status; added full-clean, strict, ratchet, and production-follow-up paths; centralized enforcement details in correct; removed lines-shed estimates.",
+      "local_customizations": "Synthesized from pstack's principle-test-behavior-not-implementation (two-edit test) and tdd. Set disable-model-invocation: true; report-first diagnosis with Phase 0 harness/isolation/pyramid/seam pre-check on directory/suite scans and live mutation/isolation spot-checks; optional approved cleanup; stripped standing-gate and ratchet rollout (routed explicitly to correct).",
       "sources": [
         {
           "upstream": "cursor-pstack",
