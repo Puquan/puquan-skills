@@ -36,7 +36,11 @@ Classify each test:
 - **Skeleton**: `.skip` without a linked active issue, empty body, or zero real assertions. `MUST KILL` or implement/report missing coverage.
 - **Behavior Guard**: drives the public interface with concrete inputs, derives expected results from requirements, catches edit #1, and survives edit #2. Keep and name the exact contract guarded.
 
-For suites too large to review file-by-file, run a read-only triage pass first: rank and group candidates by low-signal / high-friction fingerprints (heavy mocking, surface UI copy/layout pinning, private-detail coupling, tests for retired one-off scripts), then adjudicate and clean in bounded module-level batches rather than freezing the whole suite indefinitely. On critical modules, prefer mechanical verification (mutation testing or fault injection) over purely imagined edits when available.
+For suites too large to review file-by-file, run a read-only triage pass first: rank and group candidates by low-signal / high-friction fingerprints (heavy mocking, surface UI copy/layout pinning, private-detail coupling, tests for retired one-off scripts), then adjudicate and clean in bounded module-level batches rather than freezing the whole suite indefinitely.
+
+### Live mutation spot-check (critical modules)
+
+On critical or high-risk modules (auth, billing, state machines, persistence, core parsers), upgrade imagined edit #1 to mechanical fault injection: run 3–8 small targeted mutations against the production code under test (flip a boundary operator, drop a guard clause, alter a return value or side effect), re-run the scoped tests, and record every surviving mutant as a `vacuously true` gap to tighten in Phase 3. Prefer a scratch copy or in-memory script when practical to stay fast and avoid dirtying the working tree; if editing in place, revert all temporary mutations and verify a clean diff before reporting or moving to Phase 3.
 
 ## Phase 2: Adjudicate
 
