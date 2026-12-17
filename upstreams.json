@@ -65,7 +65,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "c50f4183c70991ae5b3f975e190d956e26ee7805"
+      "last_scanned_sha": "6ac8fc35e542f97f803031191513d17d99ba4999"
     }
   },
   "skills": {
@@ -105,7 +105,7 @@
       "local_path": "skills/engineering/code-review",
       "invocation": "model",
       "relationship": "customized-fork",
-      "local_customizations": "Wired on-demand relative pointers to ../comment-audit/SKILL.md, ../test-audit/SKILL.md, and ../no-prose/SKILL.md (Steps 1-2 static criteria only) in Step 3 & 4 when diffs touch comments, suppressions, tests, or agent/architecture docs; read-only ADR conflict check without demanding new ADRs.",
+      "local_customizations": "Wired on-demand relative pointers to ../comment-audit/SKILL.md, ../test-audit/SKILL.md, and ../no-prose/SKILL.md (Steps 1-2 static criteria only) in Step 3 & 4 when diffs touch comments, suppressions, tests, or agent/architecture docs; read-only ADR conflict check without demanding new ADRs; added Step 1 Scope Hygiene circuit-breaker for mixed bulk churn or unclosed prerequisites, active PR-group/slice Spec scoping with settled-decision drift checks (inspired by everyinc/ce-code-review), and cross-file Seam & Lifecycle Mismatch check in Standards.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -265,36 +265,11 @@
         }
       ]
     },
-    "grill-me": {
-      "local_path": "skills/productivity/grill-me",
-      "invocation": "user",
-      "relationship": "multi-source-synthesis",
-      "local_customizations": "Inlined mattpocock/grilling design-tree rounds and fused ce-brainstorm's codebase-first grounding, lightweight short-circuit, and explicit handoff menu (/puquan-plan, /to-tickets, /puquan-work).",
-      "sources": [
-        {
-          "upstream": "mattpocock",
-          "paths": [
-            "skills/productivity/grill-me",
-            "skills/productivity/grilling"
-          ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
-        },
-        {
-          "upstream": "everyinc-ce",
-          "paths": [
-            "skills/ce-brainstorm"
-          ],
-          "last_synced_sha": "c50f4183c70991ae5b3f975e190d956e26ee7805",
-          "last_synced_at": "2026-12-15"
-        }
-      ]
-    },
     "interrogate": {
       "local_path": "skills/engineering/interrogate",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Standalone synthesis of pstack's interrogate, arena (parallel isolated subagents & lead verification), and in-your-own-words (intent restatement). Removed dependency on pstack-models.mdc and arena; added harness-adaptive ask_user panel/model selection, orthogonal-angle red-team seats, and a dedicated Plan & Architecture Design proof bar.",
+      "local_customizations": "Standalone synthesis of pstack's interrogate, arena (parallel isolated subagents & lead verification), and in-your-own-words (intent restatement). Removed dependency on pstack-models.mdc and arena; added harness-adaptive ask_user panel/model selection, orthogonal-angle red-team seats (including unmodeled external/manual gates and mega-branch scope mixing), and a dedicated Plan & Architecture Design proof bar where settled markers never silence feasibility proofs.",
       "sources": [
         {
           "upstream": "cursor-pstack",
@@ -532,15 +507,15 @@
       "local_path": "skills/engineering/puquan-plan",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Renamed to puquan-plan to avoid built-in /plan collisions. Synthesizes ce-plan's 3-tier sizing (Chat Brief / Architect Sketch / Durable docs/plans/*.md), pstack/architect's two-shape comparison, and mattpocock/to-spec's testing seams & non-goals.",
+      "local_customizations": "Renamed to puquan-plan to avoid built-in /plan collisions. Synthesizes ce-plan's 3-tier sizing, Goal Capsule, stable R/KTD/U IDs, single-PR default vs. PR Groups with merge-order/hard-gate Waits-on lines, Build-what-was-asked anti-expansion, and settled-decision inheritance; pstack/architect's two-shape comparison; and mattpocock/to-spec's testing seams & non-goals. Adds Fast-Path in-place enrichment from /shape, hard separation of orthogonal bulk debt from core PR groups, explicit Seam/Lifecycle Contracts, External/Manual Gates, and Pre-Write Fidelity Check.",
       "sources": [
         {
           "upstream": "everyinc-ce",
           "paths": [
             "skills/ce-plan"
           ],
-          "last_synced_sha": "c50f4183c70991ae5b3f975e190d956e26ee7805",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6ac8fc35e542f97f803031191513d17d99ba4999",
+          "last_synced_at": "2026-12-17"
         },
         {
           "upstream": "cursor-pstack",
@@ -608,7 +583,7 @@
       "local_path": "skills/engineering/puquan-work",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs; delegates tracker/PR operations to docs/agents/issue-tracker.md (supporting Gitea/tea, GitHub/gh, GitLab/glab, Linear, local files); switches automatically between inline Vertical-Slice TDD and parallel worktree subagents (delegating all hands-on work/debugging/review fixes to fresh subagents); wires ../test-audit/SKILL.md, ../comment-audit/SKILL.md, and ../no-prose/SKILL.md alongside code-review, and updates draft PRs on completion.",
+      "local_customizations": "Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs; delegates tracker/PR operations to docs/agents/issue-tracker.md; adds cold-start sufficiency guard, single kickoff mode/delivery lock (then fully autonomous), Hard Stop Gates blocking downstream unlock on partial completion or unmet external/manual gates, 2-strike root-cause rule, Inline continuous default for coupled work and review fixes, strict Parallel Safety Check for orthogonal same-PR units, Multi-PR/Herdr worktree owners mode (hc --skill + event-driven hc wait), mandatory Cross-Seam & Lifecycle Check, and Scope Hygiene handling with code-review.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -625,8 +600,8 @@
           "paths": [
             "skills/ce-work"
           ],
-          "last_synced_sha": "c50f4183c70991ae5b3f975e190d956e26ee7805",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6ac8fc35e542f97f803031191513d17d99ba4999",
+          "last_synced_at": "2026-12-17"
         },
         {
           "upstream": "cursor-pstack",
@@ -644,22 +619,6 @@
       "relationship": "local-original",
       "local_customizations": "Original stack-agnostic brownfield repository audit and subtraction-first staged rebuild skill covering test harness auth/isolation reality and pyramid health, Prod/Local/CI parity and derived metadata, CI control-plane closure and least privilege, custom-checker/baseline bloat retirement, false-green checks, business Architectural Prerequisites, paper gates in sprawling instruction trees, and stale/feature-spec ADRs; orchestrates setup-repo, correct, no-prose (including blinded ablation), domain-modeling, codebase-design, test-audit, and comment-audit without duplicating their policies.",
       "sources": []
-    },
-    "reframe": {
-      "local_path": "skills/productivity/reframe",
-      "invocation": "user",
-      "relationship": "upstream-mirror",
-      "local_customizations": "Direct copy from cursor/plugins pstack/skills/reframe.",
-      "sources": [
-        {
-          "upstream": "cursor-pstack",
-          "paths": [
-            "pstack/skills/reframe"
-          ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
-        }
-      ]
     },
     "report-skill-issue": {
       "local_path": "skills/engineering/report-skill-issue",
@@ -709,19 +668,29 @@
         }
       ]
     },
-    "sharpen": {
-      "local_path": "skills/productivity/sharpen",
+    "shape": {
+      "local_path": "skills/productivity/shape",
       "invocation": "user",
-      "relationship": "upstream-mirror",
-      "local_customizations": "Direct copy from cursor/plugins pstack/skills/sharpen.",
+      "relationship": "multi-source-synthesis",
+      "local_customizations": "Replaces retired grill-me, reframe, and sharpen with one plain-language WHAT shaping skill combining ce-brainstorm's codebase-first grounding, direction comparison, and settled-decision provenance; ninehills/skills requirement-polish-zh's restate-first alignment, 3-way question triage (repo-lookup / experiment-probe / single-question user decision), 4 anti-drift anchors (First-Hand Sources, Forbidden Zones, Must-Stop Operations, Objective Verification), and pre-handoff self-check; and plain-decision's concrete-consequence framing. Persists requirements-only docs/plans/ stubs when earned and hands off via single-letter A directly into puquan-plan Fast-Path.",
       "sources": [
+        {
+          "upstream": "everyinc-ce",
+          "paths": [
+            "skills/ce-brainstorm"
+          ],
+          "last_synced_sha": "6ac8fc35e542f97f803031191513d17d99ba4999",
+          "last_synced_at": "2026-12-17"
+        },
         {
           "upstream": "cursor-pstack",
           "paths": [
+            "pstack/skills/in-your-own-words",
+            "pstack/skills/reframe",
             "pstack/skills/sharpen"
           ],
           "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
+          "last_synced_at": "2026-12-17"
         }
       ]
     },
@@ -746,7 +715,7 @@
       "local_path": "skills/engineering/to-tickets",
       "invocation": "user",
       "relationship": "customized-fork",
-      "local_customizations": "Adapted from mattpocock/to-tickets to accept docs/plans/*.md, parent issues, or chat context, support docs/agents/issue-tracker.md plus Gitea/tea, GitHub/gh, GitLab/glab, Linear, and local files (native blockers + body fallback), link source plans in ticket bodies, and hand off directly to /puquan-work #id1 #id2.",
+      "local_customizations": "Adapted from mattpocock/to-tickets into cold-start self-sufficient PR-sized ticketing aligned with puquan-plan PR Groups for team or parallel worktree/Herdr execution; blocks splitting single-PR coupled work or requirements-only stubs, limits active wave to 3-6 tickets, and audits every ticket for exact plan anchors, settled decisions, Forbidden Zones, Patterns to Follow, Seam/Lifecycle contracts, empirical Proof Bar, and External/Manual Gates.",
       "sources": [
         {
           "upstream": "mattpocock",

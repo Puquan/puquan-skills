@@ -6,7 +6,7 @@ Use the lightest route that completes the request. Small, clear tasks can go str
 
 | Stage | Trigger | Entry point |
 | --- | --- | --- |
-| Clarify | Product behavior or important scope remains ambiguous | `/grill-me` |
+| Clarify | Idea is rough or product behavior / scope remains ambiguous | `/shape` |
 | Plan | Cross-module, risky, or multi-phase work needs an agreed shape | `/puquan-plan` |
 | Decompose | Independent or dependency-linked slices will be delegated | `/to-tickets` |
 | Execute | An issue, plan, or agreed brief is ready | `/puquan-work` |

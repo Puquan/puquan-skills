@@ -9,7 +9,5 @@ Prose editing, concrete decision framing, and agent documentation craft.
 
 ## User-invoked
 
+- **[shape](./shape/SKILL.md)**: Explore a rough idea or clarify an ambiguous requirement in plain language into a grounded Requirements Contract ready for `/puquan-plan` or `/puquan-work`.
 - **[unslop](./unslop/SKILL.md)**: Strip AI tells from Chinese/English prose, docs, release/social copy, and PPTX decks (`gate.py` included).
-- **[grill-me](./grill-me/SKILL.md)**: High-pressure interview to resolve every open branch of a plan or idea.
-- **[reframe](./reframe/SKILL.md)**: Teach the expert vocabulary and neighboring-field terms for what you are building, then rewrite your description with them.
-- **[sharpen](./sharpen/SKILL.md)**: Make a task deeper rather than bigger by naming expert methods, rawest inputs, and external proof before rewriting the prompt.

@@ -28,7 +28,7 @@ Ask the user once using the harness's interactive question tool (`ask_question` 
    - **Orthogonal angles (Recommended for plans/designs & single-model harnesses)**: assign distinct attack lenses so adversaries do not repeat each other:
      - *Seat 1 (Codebase Grounding)*: hunt false assumptions against the real repository (actual schemas, callers, types, config, dependency versions, existing invariants).
      - *Seat 2 (Failure, Concurrency & State)*: hunt race conditions, partial failures, retry/idempotency gaps, ordering bugs, migration/rollback hazards, and illegal state transitions.
-     - *Seat 3 (Contract, Security & Premise)*: hunt permission/tenant boundaries, edge inputs, external API drift, hidden coupling, and whether the plan solves the wrong root problem.
+     - *Seat 3 (Contract, Security & Premise)*: hunt permission/tenant boundaries, edge inputs, external API drift, hidden coupling, unmodeled external/manual gates or mega-branch scope mixing, and whether the plan solves the wrong root problem.
    - **Identical blind brief (Best with cross-vendor panels on code diffs)**: every seat receives the exact same adversarial brief so independent model priors surface blind spots without priming.
 
 *Done when*: seat count, model mapping, and attack strategy are confirmed.
@@ -42,7 +42,7 @@ Give each adversary the scope, the restated intent, its assigned angle (if ortho
 - **For code changes**:
   > Break this change. Prove every finding with a real run against the code: a failing test, a minimal repro script, or an exact command and output showing how the behavior violates the intent. Keep repro artifacts in your isolated workspace. Report each finding with: title, exact command, actual output, and expected output per intent. Drop anything you did not execute. Style, naming, and hypothetical future risks are forbidden. "No verified findings" is a valid result.
 - **For plans & large designs**:
-  > Break this plan/design. Every finding must be anchored in concrete proof: either (a) exact `file:line` codebase evidence showing a premise conflicts with existing code, schema, or callers; or (b) a step-by-step concrete counterexample (named actors, interleaved events, concrete payload/state) or a runnable scratch probe proving the failure mode. Generic advice ("add observability", "might not scale later", "consider refactoring") without a concrete breaking sequence is forbidden. "No verified findings" is a valid result.
+  > Break this plan/design. Every finding must be anchored in concrete proof: either (a) exact `file:line` codebase evidence showing a premise conflicts with existing code, schema, or callers; or (b) a step-by-step concrete counterexample (named actors, interleaved events, concrete payload/state) or a runnable scratch probe proving the failure mode. A `settled:` marker never silences factual infeasibility or defect proof. Generic advice ("add observability", "might not scale later", "consider refactoring") without a concrete breaking sequence is forbidden. "No verified findings" is a valid result.
 
 If a seat fails or returns empty, continue with N-1 and note the dropout.
 

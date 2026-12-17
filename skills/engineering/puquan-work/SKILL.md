@@ -1,50 +1,74 @@
 ---
 name: puquan-work
-description: Execute an issue (#123 / URL), multiple tickets (#133 #144), a docs/plans/ file, or a chat brief end-to-end with Vertical-Slice TDD and mandatory code-review.
+description: Execute an issue (#123 / URL), multiple tickets (#133 #144), a docs/plans/ file, or a chat brief end-to-end—locking execution and delivery mode once at kickoff, then running autonomously with Hard Stop Gates, Vertical-Slice TDD, and code-review.
 disable-model-invocation: true
 ---
 
 # Puquan Work
 
-Execute concrete engineering work from any structured entry point through local verification and review. Never negotiate away settled requirements; surface real blockers explicitly.
+Execute concrete engineering work from any structured entry point through local verification, review, and agreed delivery. Honor settled decisions and plan authority; stop on real blockers instead of silently drifting.
 
-## Step 1: Input Triage & Workspace Safety
+## Step 1: Input Triage, Sufficiency Check & Kickoff Mode Lock
 
-1. **Resolve the input**:
-   - **Single or multiple Issues (`#133`, `#144`, or tracker issue URLs)**: fetch each issue's full body and comments via `docs/agents/issue-tracker.md` (falling back to the detected tracker CLI such as `tea`, `gh`, `glab`, Linear, or local ticket files; if the required tracker CLI is missing from `PATH`, ask the user whether to help install it). When a ticket links or names an existing plan or spec (such as `docs/plans/*.md` or a parent issue), read that document and treat it as the authoritative input—the ticket summary does not replace it. Also inspect both native blocking dependencies and `Blocked by` edges.
-   - **Durable Plan (`docs/plans/*.md`)**: read the plan and extract its `invariants`, `statechart` (if any), `proof bar`, and Vertical-Slice Task Units with dependency edges.
+1. **Resolve the input & verify cold-start sufficiency**:
+   - **Single or multiple Issues (`#133`, `#144`, or tracker URLs)**: fetch each issue's full body and comments via `docs/agents/issue-tracker.md` (falling back to the detected tracker CLI such as `tea`, `gh`, `glab`, Linear, or local ticket files; if the required CLI is missing from `PATH`, ask whether to install it). When a ticket links a `docs/plans/*.md` anchor or parent issue, read those anchored sections and treat them as authoritative. Inspect both native blocking edges and `Blocked by` lines.
+   - **Durable Plan (`docs/plans/*.md`)**: read `Goal Capsule`, `Settled Decisions`, `Hard Invariants`, `Forbidden Zones`, `Must-Stop Operations`, `Delivery Shape` (PR groups + `Waits on`), `Testing Seams & Proof Bar`, and the active group's `U<N>` units.
    - **Chat brief / direct prompt**: use the agreed scope from conversation without re-planning.
-2. **Branch safety**: check `git status` and current branch. Never write directly on the default branch (`main`/`master`) unless the user explicitly directed that in this session; create or switch to a feature/integration branch. Do not absorb unrelated pre-existing dirty files into your commits.
+   - **Fail-fast sufficiency guard**: if the plan is still a requirements-only stub from `/shape` (`<!-- requirements-only ... -->`, lacking technical design and `U<N>` units), stop and tell the user to run `/puquan-plan` first. If a cold-start ticket lacks critical contract details (ambiguous acceptance/proof bar, missing upstream seam, or contradicts live code), stop and report the exact gap instead of guessing.
+2. **Branch safety**: check `git status` and current branch. Never write directly on the default branch (`main`/`master`) unless explicitly directed in this session; create or switch to a feature branch and never absorb unrelated pre-existing dirty files into commits.
+3. **Lock execution & delivery mode ONCE at kickoff (then run autonomously)**:
+   - Skip asking only when the user already specified both mode and delivery target in the invoking prompt, or when the task is a trivial 1–2 file edit.
+   - Otherwise ask **once** using the harness's blocking question tool (`ask_question` / `AskUserQuestion`, or concise numbered options in chat) to lock:
+     - **Execution mode**:
+       1. **Inline continuous (Recommended for 1 PR / coupled units / single-worktree sessions)**: execute every unit, cross-seam check, and review fix in one continuous context.
+       2. **Parallel worktree subagents (same PR group, orthogonal leaf units only)**: isolate orthogonal units passing the Parallel Safety Check in native worktrees; coordinator inspects real diffs and owns commits.
+       3. **Multi-PR / Herdr worktree owners** *(offer when `$HC_TERMINAL_ID` / `hc` is available or given multiple independent PR groups/tickets)*: spawn 1 isolated worktree + 1 owner per independent unblocked PR/ticket (each running inline on its own branch/PR—never combined onto one mega-branch).
+     - **Scope & delivery target** (confirm the single active PR group when running single-branch mode on a multi-PR plan):
+       1. **Local verified + `code-review`** (clean branch ready for review, no push/PR).
+       2. **Autonomous PR delivery** (verify + `code-review` + push + open/update PR, stopping only on a Hard Stop Gate or Must-Stop Operation).
+   - Once confirmed, execute **fully autonomously** until the target is met or a Hard Stop Gate triggers—no mid-flight check-ins.
 
-## Step 2: Pick Execution Mode (Adaptive)
+## Step 2: Hard Stop Gates & Execution Modes
 
-- **Inline Mode** (single issue, small task, or strictly sequential chain): execute directly on the feature branch slice by slice using the **Vertical-Slice TDD Loop** below.
-- **Parallel Worktree Mode** (multiple independent issues such as `/puquan-work #133 #144`, or a multi-unit plan with an open parallel frontier):
-  1. **Deliver in waves, not mega-branches**: when given a large batch spanning multiple waves or independent PRs (more than ~4 tickets), propose delivering, merging, and closing **one slice or one coherent wave at a time** rather than piling every ticket onto a single branch, unless the user explicitly asks to bundle them.
-  2. Create an **integration branch** for the current slice/wave (and optionally push it and open a draft PR via the tracker's PR commands once the first unit merges if the repo closes work via PRs).
-  3. Delegate all hands-on work—including debugging and post-review fixes—to fresh-context subagents so the coordinator stays sparse.
-  4. Maintain the dependency frontier: for each unblocked unit/ticket in the current wave, spawn a fresh-context **implementer subagent** in its own isolated `git worktree` / branch based on the integration branch. Pass sparse context pointers (issue/plan path, invariants & proof bar, `GLOSSARY.md`/ADRs, prior relevant commits) plus the **Vertical-Slice TDD Loop** below.
-  5. As each implementer finishes, merge its branch into the integration branch (resolving conflicts cleanly), track its exact status (**verified complete** vs. **incomplete/blocked**), and unblock downstream frontier tickets until the wave is complete.
-  6. Clean up all temporary implementer worktrees at the end.
+### Hard Stop Gate (Circuit-Breaker — Governs Every Mode and Frontier)
 
-## Vertical-Slice TDD Loop (Applies to Every Unit)
+1. **Strict completion bar**: a unit is `verified complete` ONLY when all of its code changes, local tests, empirical Proof Bar checks, AND any `External / Manual Gates` (PR merge, platform/branch-protection switch, image/package publish, live runner probe) are observably satisfied or explicitly confirmed by the user. Never relax completion criteria to claim green.
+2. **Stop immediately on partial completion, unmet external gate, or Must-Stop Operation**: do **not** unlock downstream units or dependent PR groups. Commit only if the completed slice stands cleanly and green on its own; report exact completed vs. blocked items and the exact human/external action required, then hand off.
+3. **One PR group per branch (single-branch modes)**: never pull an independent PR group or orthogonal bulk cleanup (e.g., repo-wide comment/baseline burn-down) onto the active branch.
+4. **Plan & settled-decision fidelity (`Build what was asked`)**: never silently alter `settled:` decisions, touch Forbidden Zones, widen scope into Non-Goals/Deferred, or invent unrequested hooks/options/abstractions (every new hook or seam must be wired to real callers in the same unit). If live code invalidates a settled decision or hard invariant, stop and surface the conflict.
+5. **2-Strike Root-Cause Rule**: if two fix attempts for the same failing check fail, stop patching symptoms—state and test the shared assumption (invoke `diagnosing-bugs` if non-trivial) before editing again.
 
-- **Surface plan or ADR conflicts**: when implementation reveals a constraint that contradicts the agreed plan or an existing accepted ADR, stop and surface the conflict rather than silently drifting.
-- **Escalate repeated mistakes**: when the same mistake class appears in at least two independent work units, commits, PRs, or sessions, call the Skill tool with `correct` for read-only, non-blocking diagnosis. Retries within this task do not qualify. Continue the business delivery without changing lint, baselines, CI, or policy; implement accepted hardening only through an explicit `/correct` request or confirmed separate unit, and keep new rules as proposals.
+### Execution Modes
+
+- **Inline Mode (Default for 1 PR / coupled work)**: execute every unit in the active PR group sequentially in this context via the **Vertical-Slice TDD & Cross-Seam Loop** below. Keep coupled seams, debugging, and review fixes in this continuous context so assumptions across units never fracture. Give a sequential unit a fresh subagent only if this context is genuinely crowded AND the unit has a clean, self-contained interface boundary.
+- **Parallel Worktree Subagents Mode (Strict opt-in within one PR group)**: dispatch fresh-context implementer subagents in isolated `git worktree`/branches (capped at 3–4 concurrent workers) **only** for unblocked units in the **same active PR group** that pass the **Parallel Safety Check**:
+  1. Every prerequisite is already `verified complete` and committed on the integration branch.
+  2. Disjoint files **and** disjoint semantic/runtime surfaces (no shared types/APIs, lifecycle/lock/DB/env singletons, shared fixtures, migrations, or lockfiles).
+  3. Expected merge + verification cost is clearly lower than serial authoring, and unit size justifies cold-start ramp-up.
+  - Pass each worker a **bounded unit packet** (Goal Capsule, relevant Invariants / `settled:` decisions / Forbidden Zones, its `U<N>` spec, relevant Proof Bar, `GLOSSARY.md`/ADRs)—never "read the whole plan".
+  - **Orchestrator owns integration**: inspect every worker's real `git diff` (never trust handoff summaries alone), run authoritative verification, make canonical scoped commits, and clean up worktrees. Abort parallel waves and finish serially if unplanned edits or semantic collisions occur.
+- **Multi-PR / Herdr Worktree Owners Mode (Across independent PRs/tickets)**: launch only truly unblocked independent PR groups/tickets (`Waits on: None`; never launch downstream `hard gate` PRs early). Give each owner its own isolated Git worktree + branch (`git worktree add`), full cold-start ticket/PR packet, and locked delivery rules (execute its own PR inline without nested subagents; report once on completion or blocker only). When running in Herdr (`$HC_TERMINAL_ID` set), consult `hc --skill` for exact CLI syntax, launch persistent interactive owners via `hc run --bg --cwd <worktree>`, and wait by event (`hc wait --children`, never `sleep` polling). Inspect every owner's actual `git diff` and verification output independently before accepting delivery, and clean up only temporary worktrees/terminals you spawned.
+
+## Vertical-Slice TDD & Cross-Seam Loop (Applies to Every Unit)
+
+- **Escalate repeated mistakes**: when the same mistake class appears in at least two independent work units, commits, PRs, or sessions, call `correct` for read-only, non-blocking diagnosis (retries within one task do not qualify). Continue delivery without changing lint, baselines, CI, or policy unless explicitly authorized.
 - **Test at public seams**: identify the public interface / seam first (consult `codebase-design` if module boundaries are unclear) and follow `GLOSSARY.md` / ADRs. Every test must pass the two-edit bar in [`../test-audit/SKILL.md`](../test-audit/SKILL.md): fail when observable behavior breaks, survive when internals change.
-- **One vertical slice at a time (Red -> Green)**: write one focused failing test with expected values derived from the spec/issue (not recomputed by code under test), confirm it fails for the right reason, then write the minimal implementation to turn it green. When a slice or bug fix guards a general invariant (state transitions, parsing/serialization round-trips, pricing/rounding), prefer a property/invariant test over locking a single fixed example. Avoid **mock drift**: any boundary mock's return values, errors, and side effects must also come from an independent source of truth (recorded response, dependency docs/types, or a contract test) rather than invented behavior. Run the repo's fast inner-loop / targeted test command while iterating on a slice; never batch horizontal tests up front.
-- **Satisfy the proof bar (empirical verification)**: for persistence, external side effects, structured outputs/formatting, performance, or behavior that cannot be unit-tested without brittle mocks, verify the real outcome per the plan's **proof bar** (or define one on the spot for issues/briefs): read back persisted files/DB state or real entry-point output, diff against golden fixtures, or compare before/after baseline metrics instead of treating exit 0 or HTTP 200 as done. Skip adding a bad unit test when an empirical check is the honest guard.
+- **One vertical slice at a time (Red -> Green)**: write one focused failing test with expected values derived from the spec/issue (not recomputed by code under test), confirm it fails for the right reason, then write the minimal implementation to turn it green. Prefer property/invariant tests for state transitions, parsing/serialization round-trips, or pricing/rounding. Avoid **mock drift**: boundary mocks must derive from an independent source of truth (recorded response, dependency types/docs, or contract test). Run the fast targeted loop while iterating; never batch horizontal tests up front.
+- **Satisfy the empirical Proof Bar**: for persistence, external side effects, structured outputs, performance, or behavior that cannot be unit-tested without brittle mocks, verify the real outcome per the plan's Proof Bar (persisted file/DB/API readback, rendered entry-point state, golden diff, before/after metrics) instead of treating exit 0 or HTTP 200 as done.
+- **Cross-Seam & Lifecycle Check** *(mandatory before committing any unit touching shared seams, locks, fixtures, config, or multi-entry paths)*: trace and verify (a) init/bind vs. dispose/cleanup order (never clear a reference before releasing/closing it), (b) lock lifetime covers every protected state write, (c) config precedence and isolation guards match across all entry points and cover sibling external dependencies, and (d) every new hook/flag is wired at its real callers (zero dead switches).
 - **Zero comment rot**: follow [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md) exemptions; never leave tautologies, workaround excuses, or unverified lint/type suppressions.
-- **Scoped commits**: commit only files owned by the completed unit (`git add <owned-files>`), never blind `git add -A` when unrelated changes exist.
+- **Scoped commits**: stage and commit only files owned by the completed unit (`git add <owned-files>`), never blind `git add -A`.
 
 ## Step 3: Quality Gate, Delivery & Issue Closure
 
-1. Run the repo's full verification gates (configured in `docs/agents/workflow.md`: test suite, typecheck, linter, and build if applicable) on the full branch changes, and confirm every planned **proof bar** and invariant check has empirical evidence.
-2. Run `code-review` against the base branch (its Standards axis automatically loads [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md), [`../test-audit/SKILL.md`](../test-audit/SKILL.md), and [`../no-prose/SKILL.md`](../no-prose/SKILL.md) static rules when those surfaces changed). Fix all verified issues (in Parallel Worktree Mode, delegate fixes to a single fresh implementer subagent) and re-run checks.
-3. Clean up any temporary worktrees.
-4. **Deliver and close resolved issues** (close only after merge to the shared target branch, never on an unmerged local commit):
-   - **Follow repo delivery routing**: check `docs/agents/workflow.md` for any repository-defined delivery skill or flow alongside `docs/agents/issue-tracker.md` PR commands.
-   - **Explicit `Closes` in PRs**: when updating a draft PR or opening a new PR (writing the body via `pr`), include one explicit `Closes #<id>` line per **verified-complete** issue only—never use range shorthand (such as `#36-#57`), and never list incomplete, skipped, or blocked issues in the PR title or `Closes` lines. Comment `code-review` findings on a draft PR and mark it ready for review.
-   - **Post-merge closure reconciliation**: after merging a PR into the target branch (or after verified delivery without a PR), verify that every completed issue actually closed. Because Gitea, GitHub, and GitLab do **not** auto-close issues via `Closes #<id>` when merging into a non-default branch (such as `dev` when `main` is default), comment the merge/PR/commit evidence and close each verified-complete issue via `docs/agents/issue-tracker.md` (if the repo requires explicit authorization for remote issue writes, present the exact verified-complete closure list for one batch confirmation rather than leaving them open silently).
-   - **Incomplete or blocked issues**: keep them `open` with a concise status comment stating what remains; never close them with the batch.
-   - **No PR/merge requested yet**: report verified-complete vs. remaining issues, branch name, verification commands and results, and review outcome, noting that completed issues stay open pending merge and offering the PR/merge + closure step.
+1. Run the repo's full verification gates (`docs/agents/workflow.md`: test suite, typecheck, linter, build) on the branch changes and confirm every planned Proof Bar and invariant has empirical evidence.
+2. Run `code-review` against the base branch, passing the active plan path and active PR group / unit slice when executing part of a multi-PR plan.
+   - If `code-review` triggers a **Scope Contamination / Unclosed Prerequisite** circuit-breaker, stop and split or close the prerequisite first instead of looping review-fix rounds.
+   - Fix all verified findings **inline in this context** when files or seams are already loaded or coupled (delegate to file-grouped subagents only for many disjoint unread files), then re-run checks.
+3. Clean up any temporary worktrees or spawned terminals.
+4. **Deliver and close resolved issues** per the locked delivery target (close issues only after merge to the shared target branch, never on an unmerged local commit):
+   - **Follow repo delivery routing**: check `docs/agents/workflow.md` alongside `docs/agents/issue-tracker.md` PR commands.
+   - **Explicit `Closes` in PRs**: write the PR body via `pr` with one explicit `Closes #<id>` line per **verified-complete** issue only—never range shorthand, and never list incomplete, skipped, or blocked issues. Comment `code-review` findings on a draft PR and mark it ready.
+   - **Post-merge closure reconciliation**: after merging into the target branch, verify every completed issue actually closed (Gitea/GitHub/GitLab do not auto-close on non-default target branches like `dev`); comment merge/PR/commit evidence and close each verified-complete issue via `docs/agents/issue-tracker.md` (asking once for batch authorization if required).
+   - **Incomplete or blocked issues**: keep them `open` with a concise status comment naming what remains; never close them with the batch.
+   - **Local-only delivery or remaining PR groups**: report verified-complete vs. remaining PR groups/issues (naming exact external gates or next `/puquan-work` command), branch name, verification commands/results, and review outcome.
