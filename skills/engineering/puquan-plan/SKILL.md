@@ -29,7 +29,7 @@ At every tier, encode invariants in types, module boundaries, or tests rather th
 2. **Sketch two shapes (`KTD1`, `KTD2`, ...)**: for any non-trivial boundary or state model, compare two competing designs (types, ownership, data flow) and explain why the chosen shape wins. For any coupled runtime seam, lock, fixture, or multi-entry config, write the exact **Seam / Lifecycle Contract** (init/bind vs. dispose order, lock lifetime vs. state-write ordering, multi-entry precedence, sibling external dependencies) so a cold-start executor never has to guess.
 3. **Size Delivery Shape (Single PR default vs. PR Groups)**:
    - Default to **Single PR** (keep coupled sequential units in one PR so one continuous context owns the seams).
-   - Split into explicit **PR Groups (`PR1`, `PR2`, ...)** whenever:
+   - **Minimize PR count & external stop windows**: merge consecutive same-theme slices with no hard gate between them into one PR, and consolidate preparatory work that can share a single external/manual stop window into the same wave. Split into explicit **PR Groups (`PR1`, `PR2`, ...)** only when a real boundary demands it:
      - A later step requires an earlier PR to **merge, deploy, publish an artifact/image, or switch external platform config** before it can start or verify;
      - Repo rules require a separate PR or separate approver; or
      - An **orthogonal bulk mechanical cleanup** (e.g., repo-wide comment/lint/baseline burn-down) would flood review SNR on core architecture or behavior changes.
@@ -87,12 +87,12 @@ At every tier, encode invariants in types, module boundaries, or tests rather th
 - **Proof Check**: Concrete test command + empirical side-effect verification for this unit.
 ```
 
-7. **Pre-Write Fidelity Check**: before reporting the plan ready, verify (a) every `settled:` decision, Forbidden Zone, and Must-Stop Operation from `/shape`/chat is preserved verbatim, (b) every out-of-repo merge/config/deploy/probe step is isolated behind a `hard gate` PR boundary rather than buried mid-unit, (c) zero orthogonal bulk cleanup is mixed into a core PR group, and (d) coupled units state their Seam / Lifecycle Contract explicitly so a fresh-context executor does not have to guess.
+7. **Pre-Write Fidelity Check**: before reporting the plan ready, verify (a) every `settled:` decision, Forbidden Zone, and Must-Stop Operation from `/shape`/chat is preserved verbatim, (b) every out-of-repo merge/config/deploy/probe step is isolated behind a `hard gate` PR boundary rather than buried mid-unit, (c) zero orthogonal bulk cleanup is mixed into a core PR group, (d) coupled units state their Seam / Lifecycle Contract explicitly so a fresh-context executor does not have to guess, and (e) PR groups are compressed to the fewest PRs and external stop windows (no consecutive same-theme slices split without a hard gate).
 
 ## Step 3: Handoff (Stop and Wait)
 
 - **Tier 1 / Tier 2**: present the brief/sketch and ask whether to proceed with `/puquan-work` (or save as a durable plan).
-- **Tier 3**: report the saved path (`docs/plans/YYYY-MM-DD-<slug>.md`), summarize **Delivery Shape** and **Hard Stop Conditions** in 1-2 lines, and present three next-step options, then stop:
+- **Tier 3**: report the saved path (`docs/plans/YYYY-MM-DD-<slug>.md`), show a compact **Wave × PR overview** for Multi-PR plans (total waves, total PRs, external stop windows, and one line per PR with its gate—or a 1-2 line summary for Single PR), and present three next-step options, then stop:
   1. **`/interrogate`**: red-team this plan against the live codebase before writing code (recommended for large or risky designs).
   2. **`/to-tickets`**: split ready, independently mergeable PR groups into cold-start self-sufficient issues for team delegation or parallel worktree/Herdr execution.
   3. **`/puquan-work`**: implement directly from this plan file (one PR group per branch, or ask execution mode at kickoff).
