@@ -10,7 +10,7 @@
         "skills/engineering",
         "skills/productivity"
       ],
-      "last_scanned_sha": "665a2d04a818b88e57e5f535f958794134857c25"
+      "last_scanned_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
     },
     "emilkowalski": {
       "repo": "https://github.com/emilkowalski/skills.git",
@@ -21,7 +21,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+      "last_scanned_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
     },
     "cursor-pstack": {
       "repo": "https://github.com/cursor/plugins.git",
@@ -32,7 +32,7 @@
       "skills_roots": [
         "pstack/skills"
       ],
-      "last_scanned_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f"
+      "last_scanned_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3"
     },
     "tw93-waza": {
       "repo": "https://github.com/tw93/Waza.git",
@@ -43,7 +43,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "2f8342772cb4bd42625604e75f04d26f94c973d1"
+      "last_scanned_sha": "5fcfccf136b785556253bf104afabbed235ef099"
     },
     "chrome-web-guidance": {
       "repo": "https://github.com/googlechrome/modern-web-guidance.git",
@@ -65,7 +65,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "6ac8fc35e542f97f803031191513d17d99ba4999"
+      "last_scanned_sha": "2797c4f322fdd0a11a7f3b1087599fa84442f084"
     }
   },
   "skills": {
@@ -80,8 +80,8 @@
           "paths": [
             "skills/break-ui"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         }
       ],
       "skipped": [
@@ -112,8 +112,8 @@
           "paths": [
             "skills/engineering/code-review"
           ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -128,8 +128,8 @@
           "paths": [
             "skills/engineering/codebase-design"
           ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -144,8 +144,8 @@
           "paths": [
             "pstack/skills/correct"
           ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -161,8 +161,8 @@
             "pstack/skills/no-comments",
             "pstack/agents/comment-sicko.md"
           ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -177,8 +177,8 @@
           "paths": [
             "skills/engineering/diagnosing-bugs"
           ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -194,8 +194,8 @@
             "skills/emil-design-eng",
             "skills/choreograph"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         }
       ],
       "skipped": [
@@ -219,8 +219,8 @@
           "paths": [
             "skills/fix-layout-shift"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         }
       ],
       "skipped": [
@@ -253,8 +253,8 @@
             "pstack/skills/arena",
             "pstack/skills/in-your-own-words"
           ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -269,8 +269,8 @@
           "paths": [
             "skills/interrupt-ui"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -285,8 +285,8 @@
           "paths": [
             "skills/learn-taste"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -301,8 +301,8 @@
           "paths": [
             "skills/mobile-native"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         }
       ],
       "skipped": [
@@ -350,8 +350,8 @@
             "pstack/skills/no-prose",
             "pstack/skills/poteto-mode/playbooks/eval.md"
           ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -366,8 +366,8 @@
           "paths": [
             "skills/pick-ui-library"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         }
       ],
       "skipped": [
@@ -405,8 +405,8 @@
           "paths": [
             "skills/engineering/pr"
           ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -421,16 +421,16 @@
           "paths": [
             "skills/prototype"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         },
         {
           "upstream": "mattpocock",
           "paths": [
             "skills/engineering/prototype"
           ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+          "last_synced_at": "2026-12-21"
         }
       ],
       "skipped": [
@@ -481,112 +481,16 @@
     "puquan-plan": {
       "local_path": "skills/engineering/puquan-plan",
       "invocation": "user",
-      "relationship": "multi-source-synthesis",
-      "local_customizations": "Renamed to puquan-plan to avoid built-in /plan collisions. Synthesizes ce-plan's 3-tier sizing, Goal Capsule, stable R/KTD/U IDs, single-PR default vs. PR Groups with merge-order/hard-gate Waits-on lines, Build-what-was-asked anti-expansion, and settled-decision inheritance; pstack/architect's two-shape comparison; and mattpocock/to-spec's testing seams & non-goals. Adds Fast-Path in-place enrichment from /shape, hard separation of orthogonal bulk debt from core PR groups, explicit Seam/Lifecycle Contracts, External/Manual Gates, Pre-Write Fidelity Check, ephemeral plan-scaffolding retirement lifecycle, and human-triggered /write-adr suggestion for irreducible tradeoffs.",
-      "sources": [
-        {
-          "upstream": "everyinc-ce",
-          "paths": [
-            "skills/ce-plan"
-          ],
-          "last_synced_sha": "6ac8fc35e542f97f803031191513d17d99ba4999",
-          "last_synced_at": "2026-12-17"
-        },
-        {
-          "upstream": "cursor-pstack",
-          "paths": [
-            "pstack/skills/architect"
-          ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
-        },
-        {
-          "upstream": "mattpocock",
-          "paths": [
-            "skills/engineering/to-spec"
-          ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
-        }
-      ],
-      "skipped": [
-        {
-          "upstream": "everyinc-ce",
-          "from_sha": "2346bcd68bb2958fc6404e894ecf1f98ceb44e45",
-          "to_sha": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
-          "date": "2026-12-07",
-          "reason": "Upstream ce-plan changes are CE-specific compound.yaml packs and ce-doc-review handoff menu state."
-        },
-        {
-          "upstream": "cursor-pstack",
-          "from_sha": "398a4386fc824cb5e5aa538b156fccc93c73857a",
-          "to_sha": "dc596cc050ee187d0a3d67360e764e4c8238f543",
-          "date": "2026-12-07",
-          "reason": "Upstream ce-plan changes are CE-specific compound.yaml packs and ce-doc-review handoff menu state."
-        },
-        {
-          "upstream": "mattpocock",
-          "from_sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-          "to_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "date": "2026-12-07",
-          "reason": "Upstream ce-plan changes are CE-specific compound.yaml packs and ce-doc-review handoff menu state."
-        },
-        {
-          "upstream": "everyinc-ce",
-          "from_sha": "6e78c80ad2dfeb225c4a22ddaa1eb77ee14840d2",
-          "to_sha": "c50f4183c70991ae5b3f975e190d956e26ee7805",
-          "date": "2026-12-15",
-          "reason": "Upstream ce-plan #2159 only updates CE-specific AGENTS.md project_tracker handoff outside managed blocks; local puquan-plan delegates tracker setup to /setup-repo."
-        },
-        {
-          "upstream": "cursor-pstack",
-          "from_sha": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
-          "to_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "date": "2026-12-15",
-          "reason": "Upstream ce-plan #2159 only updates CE-specific AGENTS.md project_tracker handoff outside managed blocks; local puquan-plan delegates tracker setup to /setup-repo."
-        },
-        {
-          "upstream": "mattpocock",
-          "from_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
-          "to_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "date": "2026-12-15",
-          "reason": "Upstream ce-plan #2159 only updates CE-specific AGENTS.md project_tracker handoff outside managed blocks; local puquan-plan delegates tracker setup to /setup-repo."
-        }
-      ]
+      "relationship": "diverged-local",
+      "local_customizations": "Decoupled from upstream sync (diverged into self-contained local planning contract). Renamed to puquan-plan to avoid built-in /plan collisions. Synthesizes ce-plan's 3-tier sizing, Goal Capsule, stable R/KTD/U IDs, single-PR default vs. PR Groups with merge-order/hard-gate Waits-on lines, Build-what-was-asked anti-expansion, and settled-decision inheritance; pstack/architect's two-shape comparison; and mattpocock/to-spec's testing seams & non-goals. Adds Fast-Path in-place enrichment from /shape, hard separation of orthogonal bulk debt from core PR groups, explicit Seam/Lifecycle Contracts, External/Manual Gates, Pre-Write Fidelity Check, ephemeral plan-scaffolding retirement lifecycle, and human-triggered /write-adr suggestion for irreducible tradeoffs.",
+      "sources": []
     },
     "puquan-work": {
       "local_path": "skills/engineering/puquan-work",
       "invocation": "user",
-      "relationship": "multi-source-synthesis",
-      "local_customizations": "Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs; resolves verification gates and tracker CLIs from authoritative task runners/AGENTS.md (with legacy docs/agents/issue-tracker.md fallback); adds cold-start sufficiency guard, single kickoff mode/delivery lock (then fully autonomous), Hard Stop Gates blocking downstream unlock on partial completion or unmet external/manual gates, 2-strike root-cause rule, Inline continuous default for coupled work and review fixes, strict Parallel Safety Check for orthogonal same-PR units, Multi-PR/Herdr worktree owners mode (hc --skill + event-driven hc wait), mandatory Cross-Seam & Lifecycle Check, Scope Hygiene handling with code-review, and retirement of finished committed docs/plans/*.md scaffolding on final PR delivery.",
-      "sources": [
-        {
-          "upstream": "mattpocock",
-          "paths": [
-            "skills/engineering/implement-spec",
-            "skills/engineering/implement",
-            "skills/engineering/tdd"
-          ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
-        },
-        {
-          "upstream": "everyinc-ce",
-          "paths": [
-            "skills/ce-work"
-          ],
-          "last_synced_sha": "6ac8fc35e542f97f803031191513d17d99ba4999",
-          "last_synced_at": "2026-12-17"
-        },
-        {
-          "upstream": "cursor-pstack",
-          "paths": [
-            "pstack/skills/tdd"
-          ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
-        }
-      ]
+      "relationship": "diverged-local",
+      "local_customizations": "Decoupled from upstream sync (diverged into self-contained local execution contract). Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs (originally inspired by mattpocock/implement-spec, implement, tdd, everyinc/ce-work, and pstack/tdd); resolves verification gates and tracker CLIs from authoritative task runners/AGENTS.md (with legacy docs/agents/issue-tracker.md fallback); adds cold-start sufficiency guard, single kickoff mode/delivery lock (then fully autonomous), Hard Stop Gates blocking downstream unlock on partial completion or unmet external/manual gates, 2-strike root-cause rule, Inline continuous default for coupled work and review fixes, strict Parallel Safety Check for orthogonal same-PR units, Multi-PR/Herdr worktree owners mode (hc --skill + event-driven hc wait), mandatory Cross-Seam & Lifecycle Check, Scope Hygiene handling with code-review, and retirement of finished committed docs/plans/*.md scaffolding on final PR delivery.",
+      "sources": []
     },
     "rebuild-repo": {
       "local_path": "skills/engineering/rebuild-repo",
@@ -613,61 +517,24 @@
           "paths": [
             "skills/review-animations"
           ],
-          "last_synced_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
     "setup-repo": {
       "local_path": "skills/engineering/setup-repo",
       "invocation": "user",
-      "relationship": "customized-fork",
-      "local_customizations": "Renamed from setup-matt-pocock-skills and converged with rebuild-repo on a minimal capability baseline: stack-derived executable quality gates and CI parity (including self-hosted Gitea Actions), tracker CLI prerequisite verification (1-2 line root AGENTS.md note only for non-standard/self-hosted/local trackers), and minimal root AGENTS.md (~500B-1.5KB) with zero default docs/agents/*, docs/adr/, or nested AGENTS.md prose scaffolding so setup -> rebuild -> setup converges idempotently.",
-      "sources": [
-        {
-          "upstream": "mattpocock",
-          "paths": [
-            "skills/engineering/setup-matt-pocock-skills"
-          ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
-        }
-      ],
-      "skipped": [
-        {
-          "upstream": "mattpocock",
-          "from_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "to_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
-          "date": "2026-12-11",
-          "reason": "Upstream #1566 only edited a setup-matt-pocock-skills request-surface sentence absent from local setup-repo."
-        }
-      ]
+      "relationship": "diverged-local",
+      "local_customizations": "Decoupled from upstream sync (inverted upstream prose-scaffolding model into minimal capability baseline). Originally forked from mattpocock/setup-matt-pocock-skills and converged with rebuild-repo on a minimal capability baseline: stack-derived executable quality gates and CI parity (including self-hosted Gitea Actions), tracker CLI prerequisite verification (1-2 line root AGENTS.md note only for non-standard/self-hosted/local trackers), and minimal root AGENTS.md (~500B-1.5KB) with zero default docs/agents/*, docs/adr/, or nested AGENTS.md prose scaffolding so setup -> rebuild -> setup converges idempotently.",
+      "sources": []
     },
     "shape": {
       "local_path": "skills/productivity/shape",
       "invocation": "user",
-      "relationship": "multi-source-synthesis",
-      "local_customizations": "Replaces retired grill-me, reframe, and sharpen with one plain-language WHAT shaping skill combining ce-brainstorm's codebase-first grounding, direction comparison, and settled-decision provenance; ninehills/skills requirement-polish-zh's restate-first alignment, 3-way question triage (repo-lookup / experiment-probe / single-question user decision), 4 anti-drift anchors (First-Hand Sources, Forbidden Zones, Must-Stop Operations, Objective Verification), and pre-handoff self-check; and plain-decision's concrete-consequence framing. Persists requirements-only docs/plans/ stubs when earned and hands off via single-letter A directly into puquan-plan Fast-Path.",
-      "sources": [
-        {
-          "upstream": "everyinc-ce",
-          "paths": [
-            "skills/ce-brainstorm"
-          ],
-          "last_synced_sha": "6ac8fc35e542f97f803031191513d17d99ba4999",
-          "last_synced_at": "2026-12-17"
-        },
-        {
-          "upstream": "cursor-pstack",
-          "paths": [
-            "pstack/skills/in-your-own-words",
-            "pstack/skills/reframe",
-            "pstack/skills/sharpen"
-          ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-17"
-        }
-      ]
+      "relationship": "diverged-local",
+      "local_customizations": "Decoupled from upstream sync (diverged into self-contained local WHAT shaping contract). Replaces retired grill-me, reframe, and sharpen with one plain-language WHAT shaping skill combining ce-brainstorm's codebase-first grounding, direction comparison, and settled-decision provenance; ninehills/skills requirement-polish-zh's restate-first alignment, 3-way question triage (repo-lookup / experiment-probe / single-question user decision), 4 anti-drift anchors (First-Hand Sources, Forbidden Zones, Must-Stop Operations, Objective Verification), and pre-handoff self-check; and plain-decision's concrete-consequence framing. Persists requirements-only docs/plans/ stubs when earned and hands off via single-letter A directly into puquan-plan Fast-Path.",
+      "sources": []
     },
     "test-audit": {
       "local_path": "skills/engineering/test-audit",
@@ -681,8 +548,8 @@
             "pstack/skills/principle-test-behavior-not-implementation",
             "pstack/skills/tdd"
           ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -697,8 +564,8 @@
           "paths": [
             "skills/engineering/to-tickets"
           ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+          "last_synced_at": "2026-12-21"
         }
       ]
     },
@@ -720,16 +587,16 @@
           "paths": [
             "pstack/skills/unslop"
           ],
-          "last_synced_sha": "c0458dfddcfdf623f4dbba4d9a9421946462367f",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+          "last_synced_at": "2026-12-21"
         },
         {
           "upstream": "tw93-waza",
           "paths": [
             "skills/write"
           ],
-          "last_synced_sha": "2f8342772cb4bd42625604e75f04d26f94c973d1",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "5fcfccf136b785556253bf104afabbed235ef099",
+          "last_synced_at": "2026-12-21"
         }
       ],
       "skipped": [
@@ -767,8 +634,8 @@
           "paths": [
             "skills/productivity/writing-for-agents"
           ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
+          "last_synced_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+          "last_synced_at": "2026-12-21"
         }
       ]
     }
