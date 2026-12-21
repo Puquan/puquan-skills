@@ -105,7 +105,7 @@
       "local_path": "skills/engineering/code-review",
       "invocation": "model",
       "relationship": "customized-fork",
-      "local_customizations": "Wired on-demand relative pointers to ../comment-audit/SKILL.md, ../test-audit/SKILL.md, and ../no-prose/SKILL.md (Steps 1-2 static criteria only) in Step 3 & 4 when diffs touch comments, suppressions, tests, or agent/architecture docs; read-only ADR conflict check without demanding new ADRs; added Step 1 Scope Hygiene circuit-breaker for mixed bulk churn or unclosed prerequisites, active PR-group/slice Spec scoping with settled-decision drift checks (inspired by everyinc/ce-code-review), and cross-file Seam & Lifecycle Mismatch check in Standards.",
+      "local_customizations": "Wired on-demand relative pointers to ../comment-audit/SKILL.md, ../test-audit/SKILL.md, and ../no-prose/SKILL.md (Steps 1-2 static criteria only) in Step 3 & 4 when diffs touch comments, suppressions, tests, or agent/architecture docs; read-only ADR conflict check without demanding new ADRs; added Step 1 Scope Hygiene circuit-breaker for mixed bulk churn or unclosed prerequisites, active PR-group/slice Spec scoping with settled-decision drift checks (inspired by everyinc/ce-code-review), cross-file Seam & Lifecycle Mismatch check in Standards, and tracker auto-detection from AGENTS.md/remotes/CLIs instead of requiring /setup-repo tracker docs.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -120,8 +120,8 @@
     "codebase-design": {
       "local_path": "skills/engineering/codebase-design",
       "invocation": "model",
-      "relationship": "upstream-mirror",
-      "local_customizations": "Direct copy from mattpocock/skills.",
+      "relationship": "customized-fork",
+      "local_customizations": "Direct copy from mattpocock/skills with GLOSSARY.md reference in DESIGN-IT-TWICE.md generalized to the repository's existing domain naming.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -169,8 +169,8 @@
     "diagnosing-bugs": {
       "local_path": "skills/engineering/diagnosing-bugs",
       "invocation": "model",
-      "relationship": "upstream-mirror",
-      "local_customizations": "Direct copy from mattpocock/skills.",
+      "relationship": "customized-fork",
+      "local_customizations": "Direct copy from mattpocock/skills with GLOSSARY.md lookup removed after retiring domain-modeling/glossary scaffolding.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -179,31 +179,6 @@
           ],
           "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
           "last_synced_at": "2026-12-15"
-        }
-      ]
-    },
-    "domain-modeling": {
-      "local_path": "skills/engineering/domain-modeling",
-      "invocation": "user",
-      "relationship": "customized-fork",
-      "local_customizations": "Set disable-model-invocation: true; structure-first ADR bar (record only irreducible tradeoffs that code/types/lints/tests cannot express); evidence-based acceptance, replacement/retirement when absorbed by checks, project-local templates, enforcement tracking, and bundled English/Chinese ADR guidance under references/adr/.",
-      "sources": [
-        {
-          "upstream": "mattpocock",
-          "paths": [
-            "skills/engineering/domain-modeling"
-          ],
-          "last_synced_sha": "665a2d04a818b88e57e5f535f958794134857c25",
-          "last_synced_at": "2026-12-15"
-        }
-      ],
-      "skipped": [
-        {
-          "upstream": "mattpocock",
-          "from_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-          "to_sha": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
-          "date": "2026-12-11",
-          "reason": "Net empty diff (#1577 reverted by #1578)."
         }
       ]
     },
@@ -367,7 +342,7 @@
       "local_path": "skills/engineering/no-prose",
       "invocation": "user",
       "relationship": "customized-fork",
-      "local_customizations": "Standalone harness-agnostic adaptation of pstack/no-prose; removed dependencies on pstack internal skills (principle-encode-lessons-in-structure, poteto-mode/playbooks/eval.md), folded core blinding hygiene inline, expanded scope to ADR docs, and wired new project-wide enforcement through ../correct/SKILL.md with a subtraction-first guardrail against heavy custom police scripts.",
+      "local_customizations": "Standalone harness-agnostic adaptation of pstack/no-prose; removed dependencies on pstack internal skills (principle-encode-lessons-in-structure, poteto-mode/playbooks/eval.md), folded core blinding hygiene inline, expanded scope to ADR docs, wired new project-wide enforcement through ../correct/SKILL.md with a subtraction-first guardrail against heavy custom police scripts, separated low-frequency operational runbooks and non-regenerable external source artifacts before routine ablation, and added post-deletion repo-wide reverse-reference and fail-closed doc-checker verification.",
       "sources": [
         {
           "upstream": "cursor-pstack",
@@ -423,7 +398,7 @@
       "local_path": "skills/engineering/pr",
       "invocation": "model",
       "relationship": "customized-fork",
-      "local_customizations": "Added one-line pointer to docs/agents/issue-tracker.md when creating or updating PRs so non-GitHub hosts (Gitea/tea, GitLab/glab) are used instead of assuming gh.",
+      "local_customizations": "Added one-line tracker CLI detection via AGENTS.md/git remotes (falling back to legacy docs/agents/issue-tracker.md if present) so non-GitHub hosts (Gitea/tea, GitLab/glab) are used instead of assuming gh, and replaced GLOSSARY.md reference with repository domain terminology.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -507,7 +482,7 @@
       "local_path": "skills/engineering/puquan-plan",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Renamed to puquan-plan to avoid built-in /plan collisions. Synthesizes ce-plan's 3-tier sizing, Goal Capsule, stable R/KTD/U IDs, single-PR default vs. PR Groups with merge-order/hard-gate Waits-on lines, Build-what-was-asked anti-expansion, and settled-decision inheritance; pstack/architect's two-shape comparison; and mattpocock/to-spec's testing seams & non-goals. Adds Fast-Path in-place enrichment from /shape, hard separation of orthogonal bulk debt from core PR groups, explicit Seam/Lifecycle Contracts, External/Manual Gates, and Pre-Write Fidelity Check.",
+      "local_customizations": "Renamed to puquan-plan to avoid built-in /plan collisions. Synthesizes ce-plan's 3-tier sizing, Goal Capsule, stable R/KTD/U IDs, single-PR default vs. PR Groups with merge-order/hard-gate Waits-on lines, Build-what-was-asked anti-expansion, and settled-decision inheritance; pstack/architect's two-shape comparison; and mattpocock/to-spec's testing seams & non-goals. Adds Fast-Path in-place enrichment from /shape, hard separation of orthogonal bulk debt from core PR groups, explicit Seam/Lifecycle Contracts, External/Manual Gates, Pre-Write Fidelity Check, ephemeral plan-scaffolding retirement lifecycle, and human-triggered /write-adr suggestion for irreducible tradeoffs.",
       "sources": [
         {
           "upstream": "everyinc-ce",
@@ -583,7 +558,7 @@
       "local_path": "skills/engineering/puquan-work",
       "invocation": "user",
       "relationship": "multi-source-synthesis",
-      "local_customizations": "Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs; delegates tracker/PR operations to docs/agents/issue-tracker.md; adds cold-start sufficiency guard, single kickoff mode/delivery lock (then fully autonomous), Hard Stop Gates blocking downstream unlock on partial completion or unmet external/manual gates, 2-strike root-cause rule, Inline continuous default for coupled work and review fixes, strict Parallel Safety Check for orthogonal same-PR units, Multi-PR/Herdr worktree owners mode (hc --skill + event-driven hc wait), mandatory Cross-Seam & Lifecycle Check, and Scope Hygiene handling with code-review.",
+      "local_customizations": "Unified execution skill accepting single/multiple issues (#133 #144), docs/plans/*.md, or chat briefs; resolves verification gates and tracker CLIs from authoritative task runners/AGENTS.md (with legacy docs/agents/issue-tracker.md fallback); adds cold-start sufficiency guard, single kickoff mode/delivery lock (then fully autonomous), Hard Stop Gates blocking downstream unlock on partial completion or unmet external/manual gates, 2-strike root-cause rule, Inline continuous default for coupled work and review fixes, strict Parallel Safety Check for orthogonal same-PR units, Multi-PR/Herdr worktree owners mode (hc --skill + event-driven hc wait), mandatory Cross-Seam & Lifecycle Check, Scope Hygiene handling with code-review, and retirement of finished committed docs/plans/*.md scaffolding on final PR delivery.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -617,7 +592,7 @@
       "local_path": "skills/engineering/rebuild-repo",
       "invocation": "user",
       "relationship": "local-original",
-      "local_customizations": "Original stack-agnostic brownfield repository audit and subtraction-first staged rebuild skill covering test harness auth/isolation reality and pyramid health, Prod/Local/CI parity and derived metadata, CI control-plane closure and least privilege, custom-checker/baseline bloat retirement, false-green checks, business Architectural Prerequisites, paper gates in sprawling instruction trees, and stale/feature-spec ADRs; orchestrates setup-repo, correct, no-prose (including blinded ablation), domain-modeling, codebase-design, test-audit, and comment-audit without duplicating their policies.",
+      "local_customizations": "Original stack-agnostic brownfield repository audit and subtraction-first staged rebuild skill sharing the minimal capability baseline with setup-repo (single executable gate entrypoint + CI parity + minimal root AGENTS.md, zero mandatory docs/agents/* scaffolds); covers test harness auth/isolation reality and pyramid health, Prod/Local/CI parity and derived metadata, CI control-plane closure and least privilege, custom-checker/baseline bloat retirement, false-green checks, business Architectural Prerequisites, paper gates in sprawling instruction trees, post-deletion reachability checks, optional cold-start spot-checks, and stale/feature-spec ADRs; orchestrates setup-repo, correct, no-prose, write-adr, codebase-design, test-audit, and comment-audit without duplicating their policies.",
       "sources": []
     },
     "report-skill-issue": {
@@ -647,7 +622,7 @@
       "local_path": "skills/engineering/setup-repo",
       "invocation": "user",
       "relationship": "customized-fork",
-      "local_customizations": "Renamed from setup-matt-pocock-skills and expanded into a comprehensive new/existing repo setup: AGENTS/README baselines, stack-derived quality gates and CI (including self-hosted Gitea Actions), workflow routing (including /no-prose maintenance), issue tracking (GitHub, GitLab MR -> pr, Gitea/tea, local Markdown), and opt-in English/Chinese domain/ADR seeding from domain-modeling/references/adr/.",
+      "local_customizations": "Renamed from setup-matt-pocock-skills and converged with rebuild-repo on a minimal capability baseline: stack-derived executable quality gates and CI parity (including self-hosted Gitea Actions), tracker CLI prerequisite verification (1-2 line root AGENTS.md note only for non-standard/self-hosted/local trackers), and minimal root AGENTS.md (~500B-1.5KB) with zero default docs/agents/*, docs/adr/, or nested AGENTS.md prose scaffolding so setup -> rebuild -> setup converges idempotently.",
       "sources": [
         {
           "upstream": "mattpocock",
@@ -773,6 +748,13 @@
           "reason": "Upstream tw93/Waza 5dd453c mostly deduplicates its longer write skill; local unslop synthesis is already compact."
         }
       ]
+    },
+    "write-adr": {
+      "local_path": "skills/engineering/write-adr",
+      "invocation": "user",
+      "relationship": "local-original",
+      "local_customizations": "Replaces domain-modeling with a focused, user-invoked high-bar ADR skill (no GLOSSARY.md or docs/adr/ pre-scaffolding): structure-first three-part ADR bar, evidence-based drafting, bundled English/Chinese templates under references/, enforcement tracking, and replacement/retirement when absorbed by code or checks.",
+      "sources": []
     },
     "writing-for-agents": {
       "local_path": "skills/productivity/writing-for-agents",

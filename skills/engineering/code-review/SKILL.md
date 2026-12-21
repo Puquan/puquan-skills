@@ -10,7 +10,7 @@ Two-axis review of the changes since a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-repo`.
+Detect the issue tracker from `AGENTS.md`, git remotes, or the configured CLI (`gh`, `glab`, `tea`, or legacy `docs/agents/issue-tracker.md` if present) when fetching referenced issues.
 
 ## Process
 
@@ -28,7 +28,7 @@ Before going further, confirm the fixed point resolves (`git rev-parse <fixed-po
 
 Look for the originating spec, in this order:
 
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
+1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the detected tracker CLI or repo tracker config.
 2. A path the user passed as an argument (plus any named **active slice / PR group**, e.g. `PR1` or `U1–U3`).
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".

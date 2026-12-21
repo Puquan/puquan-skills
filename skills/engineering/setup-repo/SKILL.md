@@ -1,138 +1,99 @@
 ---
 name: setup-repo
-description: "Set up a new or existing repository for the agent workflow: repo instructions, README, quality gates, issue tracking, and optional domain docs. Run once before first use, or rerun to audit setup drift."
+description: "Set up a new or existing repository on the minimal capability baseline: executable quality gates, CI parity, tracker prerequisites, and a minimal root AGENTS.md. Run once before first use, or rerun to check missing capabilities without recreating pruned prose scaffolds."
 disable-model-invocation: true
 ---
 
 # Setup Repo
 
-Configure the repository as a working environment for humans and agents. This is a prompt-driven setup, not a fixed scaffold: inspect first, present one coherent plan, then write only what the user approved.
+Configure a repository as a reliable working environment for humans and agents around one shared **capability baseline** (aligned with [`../rebuild-repo/SKILL.md`](../rebuild-repo/SKILL.md)): executable quality gates, CI parity, verified tracker prerequisites, and a minimal root `AGENTS.md`. Inspect first, present one coherent plan, and write only what the user approved.
 
 ## Operating rules
 
-- Preserve existing files, user edits, package managers, lockfiles, and toolchain choices. Treat an uncertain repository as existing.
-- Keep `AGENTS.md` as a small routing layer. Put detailed workflow and optional domain rules in the referenced docs.
-- Derive commands from manifests and scripts actually present. Never invent product facts, quality commands, or historical decision rationale.
-- Use the repo's existing tools. Add a tool or dependency only when it fills an approved gap; use its package manager CLI and keep manifests and lockfiles consistent.
-- Setup is idempotent. Rerunning updates owned blocks and reports drift without duplicating sections or resetting local choices.
-- Do not commit, publish, create tracker items, or enable CI schedules as a side effect.
+- **Preserve existing choices**: keep existing files, user edits, package managers, lockfiles, and toolchain decisions. Treat an uncertain repository as existing.
+- **Capability baseline, not text scaffolding**: wire executable commands in manifests/task runners (`Makefile`, `package.json`, `justfile`) and keep root `AGENTS.md` minimal (target ~500 B–1.5 KB). Never create `docs/agents/workflow.md`, `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/adr/`, nested `AGENTS.md`, or project-local skills by default—treat their absence as healthy, not drift.
+- **Single source of truth**: derive commands from manifests and scripts actually present; never duplicate command lists, skill menus, or ADR policies into Markdown, and never invent product facts or historical rationale.
+- **Idempotent convergence (`setup → rebuild → setup`)**: rerunning updates only confirmed baseline facts and reports missing capabilities or broken prerequisites without duplicating sections or re-introducing prose previously pruned by `/rebuild-repo` or `/no-prose`.
+- **No unapproved side effects**: never install unapproved tools, commit, push, create tracker items, or enable CI schedules as a side effect.
 
 ## 1. Explore and classify
 
-Inspect the whole repository root before proposing changes:
+Inspect the repository root before proposing changes:
 
-- Git state: root, current branch, default branch, remotes, and `git status --short`. Preserve unrelated dirty work.
-- Repo stage: **new** means empty or nearly empty apart from Git metadata. Any source tree, established manifests, docs, CI, or conventions means **existing**. When the distinction is unclear, use the existing-repo path.
-- Instruction files: `AGENTS.md`, `CLAUDE.md`, symlinks, local overrides, and nested instruction files.
-- Project surface: README, `.gitignore`, source directories, manifests, lockfiles, package-manager fields, and runtime version files.
-- Quality gates: formatter, lint, typecheck, test, build, hooks, and CI configuration. Record exact commands and any gaps.
-- Workflow: issue/PR tracker configuration, existing repo rules, installed skills, `docs/plans/`, and `docs/agents/`.
-- Tracker prerequisites: when a remote tracker is detected or configured, check whether its CLI (`tea`, `gh`, `glab`) is available on `PATH` and authenticated for the target host.
-- Domain docs: glossary locations, `docs/adr/` and context-scoped ADR directories, existing templates, indexes, and architecture docs.
-- Frontend surface (when present): UI framework, design tokens / global CSS entrypoints, shared UI primitive directories (e.g. `components/ui/`), frontend linters/validators (e.g. `designmd lint`), any existing `DESIGN.md` (anywhere in the repo), and project-local design skills.
-
-For an existing repo, distinguish observed facts from inferred intent. Use Git history or PR records when available; leave unknown historical rationale unknown.
-
-Determine the documentation language before writing. Updating an existing file preserves that file's language. New files follow the dominant language of the canonical instruction file, README, and existing docs; an explicit user choice wins. A new repo with no language evidence includes this choice in the setup plan. Do not infer repo language from the current chat alone, and do not translate existing docs as a setup side effect. Use `-zh` seeds for Chinese and unsuffixed seeds for English where available. For another language or a seed without a matching variant, adapt the seed's prose while preserving commands, identifiers, and status values.
+- **Git state**: root, current branch, default branch, remotes, and `git status --short`. Preserve unrelated dirty work.
+- **Repo stage**: **new** means empty or nearly empty apart from Git metadata. Any source tree, established manifests, docs, CI, or conventions means **existing** (default to existing when unclear).
+- **Instruction files**: root `AGENTS.md` / `CLAUDE.md` (distinguishing symlinks from independent files) and any pre-existing nested instruction files or `docs/agents/` files.
+- **Project surface**: README, `.gitignore`, source layout, manifests, lockfiles, package-manager fields, runtime version files, and task runners (`Makefile`, `package.json`, `justfile`, etc.).
+- **Quality gates**: formatter, lint, typecheck, boundary/dead-code checks, test suites (fast inner loop vs full), build/production verification, hooks, and CI configs. Record exact live commands and gaps.
+- **Tracker prerequisites**: detect platform clues (`.github/`, `.gitea/`, `.gitlab-ci.yml`, remotes) and check whether the matching CLI (`gh`, `glab`, `tea`) is on `PATH` and authenticated for the target host.
+- **Frontend surface (when present)**: UI framework, design tokens / global CSS entrypoints, shared UI primitive directories (`components/ui/`), frontend validators (`designmd lint`), and any existing `DESIGN.md`.
+- **Documentation language**: updating an existing file preserves that file's language; new files follow the dominant language of existing canonical docs or explicit user choice (do not infer solely from chat or translate existing docs as a side effect).
 
 ## 2. Present the setup plan
 
-Report:
+Report concisely:
 
-1. New or existing classification and the evidence for it.
-2. Existing files and conventions that will remain authoritative.
-3. Each file or setting to create, update, or leave untouched.
+1. New or existing classification and evidence.
+2. Existing authoritative files and toolchains that stay untouched.
+3. Exact files or settings to create, update, or leave untouched.
 4. Missing quality gates and the least disruptive tool for each, if any.
-5. External actions such as label creation, listed separately.
+5. Missing CLI/auth prerequisites or external actions, listed separately as opt-in items.
 
-Ask only for choices exploration cannot settle:
-
-- **New repo**: ask for the intended stack, documentation language (if unknown), and which platform/tracker manages issues and PRs (Gitea, GitHub, GitLab, local Markdown, or another external tracker).
-- **Existing repo with established rules** (existing `AGENTS.md` / `docs/agents/issue-tracker.md` or unambiguous tracker config): preserve established choices and report any drift or missing prerequisites.
-- **Existing repo without tracker rules (or ambiguous self-hosted / multi-remote host)**: present observed clues (`.gitea/`, `.gitlab-ci.yml`, `.github/`, remotes) and explicitly ask which platform/tracker manages the repo.
-
-Include missing prerequisites (missing tracker CLI, unauthenticated host login, or missing quality-gate tools) as explicit opt-in items: offer to help install missing tools using the current OS's package manager or official installer, or guide interactive login. Do not proceed with writes or installations until the user approves the plan.
+Ask only for choices exploration cannot settle (e.g., stack/language/tracker on a new repo, or ambiguous self-hosted/multi-remote tracker on an existing repo). Stop and wait for approval before writing or installing anything.
 
 ## 3. Establish the repo baseline
 
-### Instruction files
+### Minimal root instruction file (`AGENTS.md`)
 
-- If one canonical instruction file exists, update it in place. Preserve an existing `CLAUDE.md -> AGENTS.md` or equivalent symlink—when the chosen file is a symlink, edit the target file it points to rather than replacing the symlink.
-- If both exist independently, keep their established ownership and surface the duplication rather than merging them silently.
-- If neither exists, create `AGENTS.md`. Add a `CLAUDE.md` symlink only when requested or required by the repo's existing harness setup.
-
-Add or update one `## Agent workflow` block. Replace that block in place on reruns; preserve all surrounding content. Keep it to pointers like:
-
-```markdown
-## Agent workflow
-
-- Work routing and installed skills: see `docs/agents/workflow.md`.
-- Issues & PRs (<platform>, `<remote>`, `<owner>/<repo>` via `<cli>`): read `docs/agents/issue-tracker.md` before creating, reading, commenting on, or reviewing any issue or PR.
-- Domain docs: see `docs/agents/domain.md`.  # only when glossary/ADR docs exist or the user requested them
-```
-
-For a local Markdown tracker, replace the `Issues & PRs` line with `- Issues: local Markdown in \`.scratch/\`. See \`docs/agents/issue-tracker.md\`.` On GitLab, replace `PRs` / `PR` with `MRs` / `MR` and end the line with `Write merge request (MR) descriptions with the \`pr\` skill.` Keep the instruction file to triggers and pointers, never full policy prose.
+- If one canonical file exists, update it in place (when `CLAUDE.md -> AGENTS.md` is a symlink, edit the target file). If both exist independently, keep established ownership and surface the duplication rather than merging silently. If neither exists, create `AGENTS.md` (add a `CLAUDE.md` symlink only if requested or required by the repo's harness).
+- Keep root `AGENTS.md` concise—only facts tooling and code cannot express or auto-discover:
+  - One-line project purpose (when known).
+  - Non-obvious toolchain/runtime rules (pinned runtime versions, wrapper commands like `uv run --frozen` / `corepack pnpm --frozen-lockfile`).
+  - Pointer to the single executable gate entrypoint (`Makefile`, `package.json`, etc.) plus the root-cause / no-bypass rule.
+  - Established local runtime/debugging conventions (e.g., log location, doctor command, do not hijack dev server) when real and observed.
+  - **Non-standard tracker note (only when applicable)**: 1–2 lines only for self-hosted/non-standard trackers (Gitea remote/owner/CLI `tea`, self-hosted GitLab MR workflow, non-default target branch, or local `.scratch/` tracker). Omit entirely for standard GitHub repos where `gh` and `git remote` already self-describe.
+- Preserve existing `docs/agents/` or ADR files only if the repo already relies on them; never scaffold new `docs/agents/*`, skill routing tables, or `docs/adr/` directories (use `/write-adr` on demand only when an irreducible architectural tradeoff actually arises). Recommend `/rebuild-repo` if existing docs or nested `AGENTS.md` trees are bloated or drifted.
 
 ### README and ignore rules
 
-- **New repo:** create a concise README containing the known purpose, prerequisites, setup, and verified quality commands. Leave out sections whose content is not known.
-- **Existing repo:** preserve its structure and voice. Fix only confirmed stale setup instructions, broken links, or missing commands introduced by this setup.
-- Add stack-appropriate `.gitignore` entries for dependencies, build output, local environment files, and agent scratch state. Preserve project-specific exceptions and any committed local-tracker files; do not paste a generic mega-template.
+- **New repo**: create a concise README with known purpose, prerequisites, setup, and the verified gate entrypoint. Omit unknown sections.
+- **Existing repo**: preserve structure and voice; fix only confirmed stale setup instructions, broken links, or newly added commands.
+- Add stack-appropriate `.gitignore` entries for dependencies, build output, local env files, and agent scratch state (`.scratch/` unless committed as a local tracker). Preserve project-specific exceptions; never paste a generic mega-template.
 
-## 4. Establish quality gates
+## 4. Establish quality gates and CI parity
 
-Use the detected package manager and existing scripts as the interface. Cover only capabilities relevant to the stack:
+Use the detected package manager or task runner as the single interface. Cover only capabilities relevant to the stack:
 
 - formatting;
 - lint;
-- typecheck where the language supports it;
-- dead-code / unused-export and module-boundary checks where relevant;
-- tests at the project's existing seams (separating a fast diff-scoped / targeted inner loop from full verification when the suite is slow);
-- build or production verification when the project has a deployable artifact.
+- typecheck (where the language supports it);
+- dead-code / module-boundary checks (where relevant);
+- tests at existing seams (separating a fast targeted/diff-scoped inner loop from full verification when the suite is slow);
+- build or production verification (when deployable).
 
-For a new repo, configure the approved stack's conventional strict defaults. For an existing repo, prefer composing current commands over replacing tools. Do not reformat the tree, relax rules, or create a broad lint baseline to make setup green. Prefer hermetic local gates that isolate external third-party walls (external auth providers, hardware, remote APIs) at the system boundary via test-only adapters or HTTP stubs rather than live external services.
+For a new repo, configure the stack's conventional strict defaults. For an existing repo, prefer composing existing commands over replacing tools; never reformat the tree, relax rules, or freeze broad lint baselines to make setup green. Prefer hermetic local gates isolating external third-party walls at the system boundary via test-only adapters or HTTP stubs.
 
-Document one exact command per available gate (plus any fast inner-loop command) in `docs/agents/workflow.md`. Add or update hooks only when a hook manager already exists or the user approved one. Mirror the same commands in CI when CI exists (`.github/workflows/`, `.gitea/workflows/`, `.gitlab-ci.yml`, etc.) or the user approved a new pipeline; otherwise leave CI absent and report it. On self-hosted CI such as Gitea Actions, verify runner images and offline/network constraints rather than assuming GitHub-hosted actions work unchanged (note that Gitea Actions falls back to `.github/workflows/` when `.gitea/workflows/` is absent). Setup establishes execution paths, not new project policy: repeated-mistake hardening and new lint rules go through `correct` with their own evidence and approval gates.
+Expose these gates through one authoritative entrypoint (`Makefile`, `package.json` scripts, `justfile`, etc.) and mirror the exact same commands in CI when CI exists (`.github/workflows/`, `.gitea/workflows/`, `.gitlab-ci.yml`, etc.) or is approved. On self-hosted CI (e.g., Gitea Actions), verify runner images and offline/mirror constraints (note Gitea Actions falls back to `.github/workflows/` when `.gitea/workflows/` is absent). Add or update Git hooks only when a hook manager exists or is approved. Setup wires execution paths, not new policy—recurring-mistake hardening goes through `correct`.
 
-## 5. Configure work tracking and routing
+## 5. Verify tracker prerequisites
 
-Choose or confirm the tracker using the new vs. existing-rules classification from Steps 1–2:
+- Confirm the active tracker (GitHub, GitLab, Gitea, local Markdown, or explicit external tracker). Self-hosted hosts often cannot be inferred from domain names alone: check `.gitea/`, `.gitlab-ci.yml`, CLI auth (`tea logins status`, `glab auth status`), or ask when ambiguous.
+- If the required CLI (`gh`, `glab`, `tea`) is missing or unauthenticated, offer to help install it via the OS package manager/official installer and guide interactive login (never store tokens in repo files); otherwise note the agreed fallback in root `AGENTS.md`.
 
-- GitHub, GitLab, Gitea, local Markdown, or an explicitly described external tracker.
-- Self-hosted hosts (Gitea, self-hosted GitLab) cannot always be inferred from the remote domain alone: check `.gitea/`, `.gitlab-ci.yml`, configured CLI logins (`tea logins status`, `glab auth status`), or ask the user when the host or primary remote is ambiguous.
-- If the chosen tracker's CLI (`tea`, `gh`, `glab`) is missing from `PATH` or not authenticated for the target host, ask the user whether to help install it (using the current OS's package manager or official installer) and guide login (never install unapproved tools or store tokens in repo files); otherwise document the agreed fallback (REST API or local Markdown).
-- Write `docs/agents/issue-tracker.md` from the matching seed template in this skill folder ([issue-tracker-github.md](./issue-tracker-github.md), [issue-tracker-gitlab.md](./issue-tracker-gitlab.md), [issue-tracker-gitea.md](./issue-tracker-gitea.md), or [issue-tracker-local.md](./issue-tracker-local.md)), replacing repository placeholders (`<gitea-remote>`, `<owner>`, `<repo>`) with the repo's verified values.
-- Write `docs/agents/workflow.md` using [workflow.md](./workflow.md) as the seed. Include only installed skills and replace every placeholder with a verified repo command or an explicit `not configured`.
+## 6. Configure frontend governance (when applicable)
 
-The default route is clarification when needed, right-sized planning, optional ticket decomposition, execution with verification and review, then PR or delivery. Do not force every task through every stage.
+Apply only when the repository has a substantial web/UI surface:
 
-## 6. Configure domain docs (optional)
+- **Code as source of truth**: design tokens (CSS variables / theme config) and shared UI primitives (`components/ui/*`) own concrete values and reusable mechanics.
+- **Single check entrypoint**: wire frontend lint, typecheck, build, and style/accessibility commands (plus `designmd lint` when present) in `package.json` / task runner and CI—never duplicate commands in `AGENTS.md` or `DESIGN.md`.
+- **No speculative local prose**: leave nested `frontend/AGENTS.md` and `.agents/skills/product-design/` uncreated by default until a real local boundary gap or durable UI judgment rule needs a home (via `/learn-taste` or `/rebuild-repo`).
+- **Handle `DESIGN.md` conservatively**: preserve an existing `DESIGN.md` and wire its validator (recommend `/rebuild-repo` if it has drifted into dual-source tokens, wiring, or chat logs). On a new frontend repo, offer a concise `DESIGN.md` only as an explicit **opt-in**.
 
-Do not scaffold `docs/adr/` or `docs/agents/domain.md` on every repository by default. Configure them only when the repo already has glossary/ADR docs or the user explicitly asks for them.
+## 7. Verify and hand off
 
-When configuring domain docs, default to a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html) (one glossary and `docs/adr/`). Offer a multi-context layout only when the repository has real bounded contexts, not merely multiple packages. Record the chosen layout and consumption rules in `docs/agents/domain.md` using [domain.md](./domain.md).
+- Re-read every changed file and verify all documented paths and commands resolve.
+- Run the quality gates covering modified files (and every advertised command on a new repo).
+- Confirm a second setup pass would be idempotent—updating only owned baseline facts without duplicating sections or recreating absent prose scaffolds.
+- Review `git status` and the final diff for unrelated changes or stray artifacts.
 
-If the user explicitly wants ADR scaffolding, seed each configured ADR root from `../domain-modeling/references/adr/`: use [README.md](../domain-modeling/references/adr/README.md) and [template.md](../domain-modeling/references/adr/template.md) for English, or [README-zh.md](../domain-modeling/references/adr/README-zh.md) and [template-zh.md](../domain-modeling/references/adr/template-zh.md) for Chinese, copying to `docs/adr/README.md` and `docs/adr/template.md` only when absent. Never create a placeholder `0001` or backfill historical rationale from code shape alone.
-
-For an existing ADR root, preserve its custom rules and template. Report duplicate numbers, broken supersession links, conflicting current decisions, and missing local guidance. Renumbering, merging, deleting, or rewriting historical ADRs requires separate explicit approval.
-
-## 7. Configure frontend governance (when applicable)
-
-Apply this only when the repository has a substantial web/UI surface. Keep one authoritative owner per layer so design docs do not drift from code:
-
-- **Keep code as the source of truth.** Design tokens (CSS variables / theme config) and shared UI primitives (`components/ui/*`) own concrete values and reusable mechanics.
-- **Wire executable checks in one place.** Record frontend lint, typecheck, build, and style/accessibility commands (plus `designmd lint` when present) in `package.json` / `docs/agents/workflow.md` and CI—do not duplicate commands inside `AGENTS.md` or `DESIGN.md`.
-- **Route engineering wiring locally.** In the nearest scoped `AGENTS.md` (e.g. `frontend/AGENTS.md` or `components/ui/AGENTS.md`), record only concise pointers to authoritative token/primitive paths, internal style conventions, and where check commands live.
-- **Handle `DESIGN.md` as a low-frequency visual constitution.**
-  - *Existing repo with `DESIGN.md`:* preserve it and wire its validator (`designmd lint`) into quality gates. If it has drifted into implementation wiring, duplicated tokens, or conversation logs, report it and recommend `/rebuild-repo` instead of rewriting policies during setup.
-  - *New frontend repo:* offer a concise Google-structured `DESIGN.md` (cross-surface visual identity and baseline, updated only on major visual direction changes) as an explicit **opt-in** in the setup plan.
-- **Do not pre-scaffold `.agents/skills/product-design/`.** Leave project design skills uncreated until the first durable UI judgment rule needs a home (via `/learn-taste` or `/rebuild-repo`).
-
-## 8. Verify and hand off
-
-- Re-read every changed file and confirm the documented paths and commands resolve.
-- Run the quality gates that cover the files changed. For a new repo, run every command advertised in the README and workflow doc before calling it verified.
-- Confirm a second setup pass would update the same owned blocks without duplication.
-- Review `git status` and the final diff for unrelated changes and generated artifacts.
-
-Report the new/existing path taken, files changed, exact checks and results, unconfigured capabilities, any remaining CLI install/login prerequisites awaiting user action, and any existing-repo findings left for a separate migration (recommend `/rebuild-repo` whenever remediation requires changing policies or CI gates, rewriting debt baselines, or retiring obsolete docs, ADRs, or scaffolding). Mention `/puquan-plan`, `/to-tickets`, `/puquan-work`, and `/pr` only when installed and relevant to the next task.
+Report the new/existing path taken, files changed, exact checks and observed results, unconfigured capabilities, any remaining CLI install/login prerequisites awaiting user action, and any existing-repo findings better handled via `/rebuild-repo` (foundation/harness flaws, bloated custom gates/baselines, or retiring stale docs/ADRs).

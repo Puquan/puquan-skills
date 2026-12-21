@@ -9,7 +9,7 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-Use this template for writing the PR body. If the user also asks to create or update the PR, use the repository's `docs/agents/issue-tracker.md` commands (for example `tea`, `gh`, or `glab`) rather than assuming `gh`. When the PR resolves tracked issues, include one explicit `Closes #<id>` line per **verified-complete** issue (never use range shorthand like `#36-#57`, and omit incomplete or deferred issues):
+Use this template for writing the PR body. If the user also asks to create or update the PR, use the repository's configured tracker CLI from `AGENTS.md` or git remotes (for example `tea`, `gh`, or `glab`; check legacy `docs/agents/issue-tracker.md` if present) rather than assuming `gh`. When the PR resolves tracked issues, include one explicit `Closes #<id>` line per **verified-complete** issue (never use range shorthand like `#36-#57`, and omit incomplete or deferred issues):
 
 ```markdown
 ## Summary
@@ -36,7 +36,7 @@ Use this template for writing the PR body. If the user also asks to create or up
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+Skip all preambles and keep prose brief. Use the repository's domain terminology.
 
 ### Summary
 

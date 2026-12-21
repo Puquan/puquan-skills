@@ -69,21 +69,21 @@ Use the **active-check & foundation inventory** from Axis 1 when classifying whe
 ### Frontend design-doc drift (`DESIGN.md`)
 - Audit every `DESIGN.md` and frontend style guide against code-first governance:
   - **Dual-source token copies**: concrete color, spacing, typography, or motion values hand-copied from CSS/Tailwind themes without an automated single-source export (e.g. `designmd export`).
-  - **Implementation wiring in `DESIGN.md`**: internal CSS class names, `@layer` rules, component file paths, regex bans, or `pnpm check:*` script names that belong in linters, `package.json` / `docs/agents/workflow.md`, or as concise pointers in the nearest scoped `AGENTS.md`.
+  - **Implementation wiring in `DESIGN.md`**: internal CSS class names, `@layer` rules, component file paths, regex bans, or `pnpm check:*` script names that belong in linters, `package.json` / task runner (`Makefile`, etc.), or concise pointers in a scoped `AGENTS.md` when needed.
   - **Mechanically checkable visual bans in prose**: prose forbidding raw hex values, specific utility classes, or banned properties without an enforcing lint rule.
   - **Conversation logs and patch sediment**: dated user-quote HTML comments (`<!-- YYYY-MM-DD: "..." -->`), append-only `Why:` lists, or session-specific tweaks—flag any unique rationale embedded in them so Wave 2 extracts it before deletion.
   - **Monolithic always-on `DESIGN.md`**: oversized files mixing cross-surface visual identity with conditional, task-specific UI judgment that should move into `.agents/skills/product-design/SKILL.md` (with an explicit `AGENTS.md` trigger pointer).
 
 ### Host, harness, and workflow leakage
 - Flag host-specific or personal harness dumps committed into shared repo docs: local CLI configs, user-home or machine-specific paths, personal model-routing tables, or local-only agent catalogs.
-- Flag stale `docs/agents/` and instruction pointers: tracker docs pointing to a retired forge/CLI, missing workflow routing, outdated external skill-pack references, parent-directory cross-repo paths, broken local links, or duplicated skill/rule directories.
+- Flag redundant or stale `docs/agents/` scaffolds and instruction pointers: `workflow.md` / `domain.md` duplicating task runners or global skills, tracker docs pointing to a retired forge/CLI or restating standard `gh`/`glab` usage, outdated external skill-pack references, parent-directory cross-repo paths, broken local links, or duplicated skill/rule directories.
 
 ## Axis 3: ADRs, Process Sediment & Localized Hygiene Debt
 
 Use the **active-check & foundation inventory** from Axis 1 to identify ADRs already absorbed by automated checks and to avoid treating systemic foundation flaws as localized hygiene debt.
 
 ### ADR health
-- Inventory `docs/adr/` (and any context-scoped ADR roots): total files, total bytes, largest files, missing `README.md` / `template.md`, duplicate numbers, broken links, and status-format fragmentation.
+- Inventory `docs/adr/` (and any context-scoped ADR roots): total files, total bytes, largest files, duplicate numbers, broken links, and status-format fragmentation. (Do not treat absent `docs/adr/` or absent `README.md`/`template.md` as a defect.)
 - Flag ADR rot patterns:
   - **Superseded ADRs** still kept on disk (or local README rules preserving dead superseded files without a real compliance need);
   - **Absorbed ADRs** whose constraints are now fully enforced by code, types, schema, or checks;
@@ -93,7 +93,7 @@ Use the **active-check & foundation inventory** from Axis 1 to identify ADRs alr
   - **Code-vs-ADR contradictions** (report explicitly without guessing which side is right).
 
 ### Process sediment and committed artifacts
-- Inventory process plans (`docs/plans/**`), old review notes, and one-off checklists: flag completed or aged plans never folded into authoritative docs/code and deleted.
+- Inventory process plans (`docs/plans/**`), superseded incremental PRDs, old review notes, and one-off checklists: flag completed or aged plans/PRDs never folded into tests/code and deleted, while separating **low-frequency operational runbooks** and **non-regenerable external source artifacts** (compliance forms, raw partner specs) so they are not misclassified as dead agent prose.
 - Flag unwanted committed artifacts: build outputs, unintended vendored or large binary blobs, session handoff notes, scratch files outside local trackers, and OS/editor residue.
 
 ### Localized test & comment debt (inventory only)

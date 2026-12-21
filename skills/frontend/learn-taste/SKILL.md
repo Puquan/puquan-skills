@@ -15,8 +15,8 @@ It does one thing: capture durable rules and checks. It never edits component co
 1. **Only the user's taste.** Every item traces back to something the user said, edited, or confirmed. Never add a rule because it seems like good practice.
 2. **Never invent a why.** If the user gave no reason, propose one marked *inferred* and get it confirmed before writing. A wrong why misleads future agents into over-extending the rule.
 3. **Propose, then stop.** Present every candidate with its target layer and write only what the user approves.
-4. **Land at the narrowest enforceable layer (one owner per rule).** Reusable visual/interaction mechanics belong in tokens, shared CSS, or UI primitives; mechanically checkable violations belong in lint rules or tests; exact check commands belong in `package.json` / `docs/agents/workflow.md`; local directory pointers belong in the nearest `AGENTS.md` / `CLAUDE.md`. Design prose is the **last resort**: conditional UI judgment and named anti-patterns go into `.agents/skills/product-design/SKILL.md`; `DESIGN.md` owns only cross-surface visual identity and is **left untouched by default** unless the user confirms a whole-product visual direction change. If a candidate conflicts with an existing owner, stop and ask the user to decide.
-5. **Match abstraction to the destination.** Write for an agent that wasn't here—no "like we discussed" or "the card from earlier". Keep `.agents/skills/product-design/` and `DESIGN.md` at the design-judgment level (component classes, scenarios, interaction semantics, why); keep authoritative file paths and internal CSS `@layer` / class pointers in the nearest `AGENTS.md`, and regexes/commands in checks or `docs/agents/workflow.md`.
+4. **Land at the narrowest enforceable layer (one owner per rule).** Reusable visual/interaction mechanics belong in tokens, shared CSS, or UI primitives; mechanically checkable violations belong in lint rules or tests; exact check commands belong in `package.json` or the repo task runner (`Makefile`, etc.); local directory pointers belong in the nearest `AGENTS.md` / `CLAUDE.md` only when a real local boundary needs one. Design prose is the **last resort**: conditional UI judgment and named anti-patterns go into `.agents/skills/product-design/SKILL.md`; `DESIGN.md` owns only cross-surface visual identity and is **left untouched by default** unless the user confirms a whole-product visual direction change. If a candidate conflicts with an existing owner, stop and ask the user to decide.
+5. **Match abstraction to the destination.** Write for an agent that wasn't here—no "like we discussed" or "the card from earlier". Keep `.agents/skills/product-design/` and `DESIGN.md` at the design-judgment level (component classes, scenarios, interaction semantics, why); keep authoritative file paths and internal CSS `@layer` / class pointers in the nearest `AGENTS.md`, and regexes/commands in checks or `package.json` / the repo task runner.
 6. **Respect the target document's contract; no conversation logs.** Before editing any existing doc, inherit its location, language, section structure, prose style, and validator rules (e.g. `designmd lint`). Never insert dated quote comments (`<!-- YYYY-MM-DD: "..." -->`) or forced English `Why:` prefixes—Git history owns provenance.
 
 ## Workflow
@@ -66,7 +66,7 @@ Would a fresh agent working on a DIFFERENT component in this repo make the same 
     ├── Can a violation be caught mechanically in code?
     │   └── Yes → Check candidate
     ├── Is it codebase wiring (authoritative style/primitive path or internal class/@layer pointer)?
-    │   └── Yes → Scoped AGENTS.md / CLAUDE.md (keep exact check commands in package.json / docs/agents/workflow.md)
+    │   └── Yes → Scoped AGENTS.md / CLAUDE.md (keep exact check commands in package.json / task runner)
     └── Otherwise → Conditional design judgment → .agents/skills/product-design/SKILL.md
         (Only route to DESIGN.md if the user confirms a cross-surface visual identity change)
 ```
@@ -100,7 +100,7 @@ Route each item to the **highest-enforcement, lowest-drift** layer that fits:
 | Layer | Destination | What belongs here | What does NOT belong here |
 | --- | --- | --- | --- |
 | **1. Primitive** | Design tokens, shared CSS, or UI primitives (`components/ui/*`) | Reusable visual/interaction mechanics that should exist once in code | Prose asking agents to re-implement the mechanic manually |
-| **2. Check** | Lint rule, token restriction, or test | Mechanically detectable bans (raw hex, forbidden utility class/regex, disallowed property). Put the *why* and fix in the check's diagnostic message; keep the command in `package.json` / `docs/agents/workflow.md` | Duplicating the regex, class list, or script command into `DESIGN.md` or `AGENTS.md` |
+| **2. Check** | Lint rule, token restriction, or test | Mechanically detectable bans (raw hex, forbidden utility class/regex, disallowed property). Put the *why* and fix in the check's diagnostic message; keep the command in `package.json` / task runner | Duplicating the regex, class list, or script command into `DESIGN.md` or `AGENTS.md` |
 | **3. Engineering wiring** | Nearest scoped `AGENTS.md` / `CLAUDE.md` (fallback: repo-root `AGENTS.md`) | Concise pointers to authoritative style/primitive paths, internal CSS `@layer` / class conventions, and where check commands live | Copying full check commands or dumping implementation wiring into `DESIGN.md` |
 | **4. Design judgment** | `.agents/skills/product-design/SKILL.md` (default) · existing `DESIGN.md` (only for confirmed cross-surface visual identity changes) | Conditional UI/interaction judgment and named anti-patterns that code and checks cannot enforce (single-way reference to `DESIGN.md`; never restate it) | Token dumps already owned by CSS, internal class names, script commands, conversation logs |
 | **5. Global preference** | User's global rules file (path confirmed by user) | Cross-project workflow or collaboration habits (e.g. comparing visual options in an interactive HTML page) | Project `DESIGN.md` or project design skill (never fall back here) |
@@ -131,7 +131,7 @@ Write only the approved items and show the resulting diff.
 | # | You said | Rule | Why | Where |
 | --- | --- | --- | --- | --- |
 | 1 | "no, semi-transparent shadow, not a border" | Raised surfaces separate from the background with a subtle translucent shadow rather than a solid border | Solid borders look flat and heavy; translucent shadows adapt cleanly across themes | `.agents/skills/product-design/SKILL.md › Visual & Layout Judgment` |
-| 2 | "don't hand-write ring-2, use our focus class" | Focus styling uses the shared focus primitive in `styles/focus.css` | Keeps keyboard focus consistent without per-component drift | `frontend/components/ui/AGENTS.md` (pointer; check command in `docs/agents/workflow.md`) |
+| 2 | "don't hand-write ring-2, use our focus class" | Focus styling uses the shared focus primitive in `styles/focus.css` | Keeps keyboard focus consistent without per-component drift | `frontend/components/ui/AGENTS.md` (pointer; check command in `package.json` / task runner) |
 | 3 | "show visual options as an interactive HTML page" | Present multi-option visual choices as a single-file interactive HTML comparison using real project tokens | Avoids blind text-only design picks | `Global (needs path)` |
 
 ### Needs your answer

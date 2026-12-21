@@ -13,7 +13,7 @@ Canonical seed for creating or migrating a repo-local `.agents/skills/product-de
 4. **Exclusive scope (one owner per rule).**
    - `DESIGN.md` (if present) owns **cross-surface visual identity and baseline** (brand feel, global palette/type/scale direction). Reference it one-way; never restate it here.
    - Code primitives, CSS tokens, and linters own concrete values, internal class names, and checkable bans.
-   - `package.json` / `docs/agents/workflow.md` own exact check commands.
+   - `package.json` / the repo task runner (`Makefile`, etc.) own exact check commands.
    - This skill owns **conditional, task- or surface-scoped design judgments and named anti-patterns** that code and linters cannot express.
    - If a proposed rule conflicts with `DESIGN.md`, a linter, or existing code, stop and ask the user to resolve ownership before writing.
 
@@ -32,7 +32,7 @@ description: Project-specific UI judgment, interaction semantics, and anti-patte
 Project-local judgment rules that code primitives and linters cannot enforce.
 
 - Cross-surface visual identity and baseline: see `<path-to-DESIGN.md>` (omit this line if the repo has no `DESIGN.md`).
-- UI primitives, tokens, and check commands live in code and `docs/agents/workflow.md`—do not duplicate them here.
+- UI primitives, tokens, and check commands live in code and `package.json` / the repo task runner—do not duplicate them here.
 
 ## Visual & Layout Judgment
 

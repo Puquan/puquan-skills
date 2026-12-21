@@ -10,7 +10,7 @@ Turn a rough idea, pain point, or draft requirement into a grounded, unambiguous
 
 ## Step 0: First-Hand Grounding & Alignment
 
-1. **Read first-hand materials first**: inspect the actual referenced files, schemas, configs, logs, `GLOSSARY.md`, and relevant ADRs before asking anything (dispatch a read-only fresh-context subagent when broad repo scouting is needed). Never rely on secondhand guesses.
+1. **Read first-hand materials first**: inspect the actual referenced files, schemas, configs, logs, and relevant accepted ADRs if present before asking anything (dispatch a read-only fresh-context subagent when broad repo scouting is needed). Never rely on secondhand guesses.
 2. **Restate in plain words**: open with 2–4 plain sentences stating **the goal**, **the real problem**, and **the current starting point or blocker**—strictly from what the user said and what you verified, without smuggling in unasked features.
 3. **Confirm alignment**: ask the user to confirm (`A: Accurate, continue (Recommended)` / `B: Adjust — tell me what's off`) before moving on.
 4. **Lightweight short-circuit**: if the request is already small, bounded, and low-ambiguity after grounding, skip Beats 1–2, emit a concise chat Requirements Contract, and offer the Step 3 handoff directly.
@@ -80,7 +80,7 @@ Emit the **Requirements Contract** using the exact top-half headings consumed by
 - **Objective Verification**: Concrete programmatic/empirical checks; completion criteria may not be relaxed on blockers.
 ```
 
-**Persist when earned**: keep small single-session scopes in chat; for multi-branch, risky, or cross-session work (or when asked), write this requirements-only contract to `docs/plans/YYYY-MM-DD-<slug>.md` (with no premature implementation units) so `/puquan-plan` enriches the **same file** in place.
+**Persist when earned**: keep small single-session scopes in chat; for multi-branch, risky, or cross-session work (or when asked), write this requirements-only contract to `docs/plans/YYYY-MM-DD-<slug>.md` (with no premature implementation units) as temporary execution scaffolding so `/puquan-plan` enriches the **same file** in place.
 
 Close with a single-letter next-step choice:
 - **A (Recommended)**: Continue straight into [`../../engineering/puquan-plan/SKILL.md`](../../engineering/puquan-plan/SKILL.md) (Fast-Path) to enrich this same contract/file in place with architecture, PR groups, and verifiable units.

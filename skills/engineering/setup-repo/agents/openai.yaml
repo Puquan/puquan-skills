@@ -1,5 +1,5 @@
 interface:
   display_name: "Setup Repo"
-  short_description: "Set up a new or existing repo for the full agent workflow"
+  short_description: "Set up a repo's minimal capability baseline: gates, CI parity, and lean AGENTS.md"
 policy:
   allow_implicit_invocation: false

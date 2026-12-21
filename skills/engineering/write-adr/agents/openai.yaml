@@ -1,0 +1,5 @@
+interface:
+  display_name: "Write ADR"
+  short_description: "Record, replace, or retire a high-bar Architecture Decision Record"
+policy:
+  allow_implicit_invocation: false
