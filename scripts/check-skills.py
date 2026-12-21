@@ -263,23 +263,29 @@ def check_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], dict[str, dict[s
         elif name not in skills:
             errors.append(f"upstreams.json: stale entry '{name}' has no SKILL.md under skills/")
 
-    # 3. Check top-level README.md parity and relative links
-    root_links = parse_readme_sections(root_readme_path, "./skills/")
+    # 3. Check top-level README.md (and README.en.md when present) parity and relative links
     expected_root_links = {
         f"./{info['local_path']}/SKILL.md": (name, info["invocation"])
         for name, info in skills.items()
     }
-    for target, (name, expected_inv) in sorted(expected_root_links.items()):
-        if target not in root_links:
-            errors.append(f"README.md: missing link '{target}' for skill '{name}'")
-        elif root_links[target] != expected_inv:
-            errors.append(
-                f"README.md: '{name}' is under '{root_links[target]}', expected '{expected_inv}'"
-            )
-    for target in sorted(root_links):
-        if target not in expected_root_links:
-            errors.append(f"README.md: stale skill link '{target}'")
-    errors.extend(check_relative_links(root_readme_path, repo_root))
+    root_readmes = [root_readme_path]
+    en_readme_path = repo_root / "README.en.md"
+    if en_readme_path.exists():
+        root_readmes.append(en_readme_path)
+    for readme_path in root_readmes:
+        readme_label = readme_path.name
+        root_links = parse_readme_sections(readme_path, "./skills/")
+        for target, (name, expected_inv) in sorted(expected_root_links.items()):
+            if target not in root_links:
+                errors.append(f"{readme_label}: missing link '{target}' for skill '{name}'")
+            elif root_links[target] != expected_inv:
+                errors.append(
+                    f"{readme_label}: '{name}' is under '{root_links[target]}', expected '{expected_inv}'"
+                )
+        for target in sorted(root_links):
+            if target not in expected_root_links:
+                errors.append(f"{readme_label}: stale skill link '{target}'")
+        errors.extend(check_relative_links(readme_path, repo_root))
 
     # 4. Check each bucket README.md parity and relative links
     buckets = sorted({str(info["bucket"]) for info in skills.values()})

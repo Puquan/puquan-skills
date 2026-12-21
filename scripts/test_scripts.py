@@ -187,6 +187,31 @@ class TestCheckSkills(unittest.TestCase):
                 errors,
             )
 
+    def test_validates_optional_english_readme_parity_and_links(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            build_minimal_repo(
+                root,
+                skill_md="---\nname: sample\ndescription: Clean skill.\n---\n",
+                extra_files={
+                    "README.en.md": (
+                        "# Test EN\n\n"
+                        "### User-invoked\n\n"
+                        "- [sample](./skills/engineering/sample/SKILL.md)\n"
+                        "- [broken](./MISSING.md)\n"
+                    )
+                },
+            )
+            errors, _ = check_skills.check_repo(root)
+            self.assertTrue(
+                any("README.en.md: 'sample' is under 'user', expected 'model'" in e for e in errors),
+                errors,
+            )
+            self.assertTrue(
+                any("README.en.md: broken relative link './MISSING.md'" in e for e in errors),
+                errors,
+            )
+
 
 class TestCheckUpstreamsCli(unittest.TestCase):
     def test_accepts_bump_and_discovery_with_all_flag(self) -> None:
