@@ -32,7 +32,7 @@ Treat the existing test harness, fixtures, and module boundaries as **suspects t
    - **State & environment isolation**: can tests leak DB rows, caches, or global singletons across tests, depend on execution order, or accidentally hit local dev state/databases?
    - **Cross-layer fidelity**: do tests exercise real routing, serialization, validation, and transaction boundaries, or bypass them to call internal helpers directly?
 2. **Test pyramid balance**: is the suite inverted—dominated by heavy-mock unit tests while real-dependency contract/integration tests covering core seams are sparse or excluded from CI?
-3. **Upstream production seams**: when heavy mocking or brittle fixtures recur across modules, trace whether production code forces it via hardwired global singletons, hidden state, or constructed-inside dependencies (see [`../codebase-design/SKILL.md`](../codebase-design/SKILL.md)).
+3. **Upstream production seams**: when heavy mocking or brittle fixtures recur across modules, trace whether production code forces it via hardwired global singletons, hidden state, or constructed-inside dependencies that need a cleaner module seam first.
 
 **Stop-and-surface rule:** if Phase 0 finds a broken harness or missing production seams causing systemic test rot, put those structural root causes at the top of the report and **pause bulk test rewrites**. Recommend fixing the harness or opening thin production seams first rather than polishing individual tests on a broken foundation.
 
@@ -84,6 +84,6 @@ Run the scoped test suite, typecheck, and linter. Confirm every rewritten test p
 
 Present findings in priority order so the user can choose the right intervention:
 
-1. **Structural root causes (Phase 0, when run)**: harness auth/isolation defects, pyramid inversion, and production seam blockers (referencing [`../codebase-design/SKILL.md`](../codebase-design/SKILL.md) where module seams must change first).
+1. **Structural root causes (Phase 0, when run)**: harness auth/isolation defects, pyramid inversion, and production seam blockers (naming where module seams must change before test rewrites).
 2. **Scoped test findings (and cleanup results, if Phase 3 ran)**: tests to delete or rewrite with preserved contracts, live mutation survivors, skips audited, and verification results.
 3. **Routed next steps**: clearly separate (a) harness/architecture fixes to tackle first, (b) bounded test cleanup safe to run now, and (c) any recurring mistake class worth handing to [`../correct/SKILL.md`](../correct/SKILL.md) for the user to evaluate. State coverage limitations without estimates or invented trends.

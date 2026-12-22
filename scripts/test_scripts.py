@@ -187,6 +187,54 @@ class TestCheckSkills(unittest.TestCase):
                 errors,
             )
 
+    def test_enforces_always_on_and_local_size_budgets_and_unused_upstreams(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            # 7 model-invoked skills exceed MAX_MODEL_INVOKED_SKILLS (6),
+            # plus an oversized local-original skill and an unused upstream entry.
+            skills_manifest: dict[str, dict[str, object]] = {}
+            readme_lines = ["# Test\n\n### Model-invoked\n"]
+            bucket_lines = ["# Engineering\n\n## Model-invoked\n"]
+            for i in range(7):
+                name = f"s{i}"
+                skill_dir = root / "skills" / "engineering" / name
+                skill_dir.mkdir(parents=True, exist_ok=True)
+                body = ("x" * (check_skills.MAX_LOCAL_SKILL_BYTES + 100)) if i == 0 else "short"
+                (skill_dir / "SKILL.md").write_text(
+                    f"---\nname: {name}\ndescription: {'d' * 300}\n---\n\n{body}\n",
+                    encoding="utf-8",
+                )
+                skills_manifest[name] = {
+                    "local_path": f"skills/engineering/{name}",
+                    "invocation": "model",
+                    "relationship": "local-original",
+                    "sources": [],
+                }
+                readme_lines.append(f"- [{name}](./skills/engineering/{name}/SKILL.md)\n")
+                bucket_lines.append(f"- [{name}](./{name}/SKILL.md)\n")
+
+            manifest = {
+                "upstreams": {
+                    "orphan": {
+                        "repo": "https://example.com/orphan.git",
+                        "branch": "main",
+                        "last_scanned_sha": VALID_SHA,
+                    }
+                },
+                "skills": skills_manifest,
+            }
+            (root / "upstreams.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+            (root / "README.md").write_text("".join(readme_lines), encoding="utf-8")
+            (root / "skills" / "engineering" / "README.md").write_text(
+                "".join(bucket_lines), encoding="utf-8"
+            )
+
+            errors, _ = check_skills.check_repo(root)
+            self.assertTrue(any("exceed cap" in e and "model-invoked skills" in e for e in errors), errors)
+            self.assertTrue(any("total model-invoked description length" in e for e in errors), errors)
+            self.assertTrue(any("local skill size" in e and "exceeds budget" in e for e in errors), errors)
+            self.assertTrue(any("unused upstream 'orphan'" in e for e in errors), errors)
+
     def test_validates_optional_english_readme_parity_and_links(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -218,11 +266,11 @@ class TestCheckUpstreamsCli(unittest.TestCase):
         self.assertEqual(check_upstreams.parse_args(["--bump"]).bump, "--all")
         self.assertEqual(check_upstreams.parse_args(["--bump", "--all"]).bump, "--all")
         self.assertEqual(check_upstreams.parse_args(["--bump", "all"]).bump, "--all")
-        self.assertEqual(check_upstreams.parse_args(["--bump", "code-review"]).bump, "code-review")
+        self.assertEqual(check_upstreams.parse_args(["--bump", "prototype"]).bump, "prototype")
 
         self.assertEqual(check_upstreams.parse_args(["--bump-discovery"]).bump_discovery, "--all")
         self.assertEqual(check_upstreams.parse_args(["--bump-discovery", "--all"]).bump_discovery, "--all")
-        self.assertEqual(check_upstreams.parse_args(["--bump-discovery", "mattpocock"]).bump_discovery, "mattpocock")
+        self.assertEqual(check_upstreams.parse_args(["--bump-discovery", "emilkowalski"]).bump_discovery, "emilkowalski")
 
         skip_args = check_upstreams.parse_args(["--skip", "prototype", "--reason", "not applicable"])
         self.assertEqual(skip_args.skip, "prototype")
@@ -231,10 +279,10 @@ class TestCheckUpstreamsCli(unittest.TestCase):
     def test_rejects_invalid_flag_combinations(self) -> None:
         bad_invocations = [
             ["--all"],
-            ["--bump", "code-review", "--all"],
-            ["--bump-discovery", "mattpocock", "--all"],
+            ["--bump", "prototype", "--all"],
+            ["--bump-discovery", "emilkowalski", "--all"],
             ["--skip", "prototype"],
-            ["--bump", "--diff", "code-review"],
+            ["--bump", "--diff", "prototype"],
         ]
         for argv in bad_invocations:
             with self.subTest(argv=argv):

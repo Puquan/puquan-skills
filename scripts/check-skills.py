@@ -21,6 +21,12 @@ import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
+# Mechanical anti-rot budgets (enforced on every check-skills run)
+MAX_MODEL_INVOKED_SKILLS = 6
+MAX_ALWAYS_ON_DESC_CHARS = 1800
+MAX_LOCAL_SKILL_BYTES = 19000
+LOCAL_RELATIONSHIPS = {"local-original", "diverged-local"}
+
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 CODE_FENCE_RE = re.compile(r"^\s*```")
 SHA40_RE = re.compile(r"^[0-9a-fA-F]{40}$")
@@ -223,6 +229,7 @@ def check_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], dict[str, dict[s
                 f"upstreams.json: upstream '{ukey}' has invalid last_scanned_sha '{sha}'"
             )
 
+    referenced_upstreams: set[str] = set()
     for name, info in sorted(skills.items()):
         if name not in manifest_skills:
             errors.append(f"upstreams.json: missing published skill '{name}'")
@@ -238,12 +245,20 @@ def check_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], dict[str, dict[s
                 f"upstreams.json: '{name}' invocation is '{entry.get('invocation')}', "
                 f"expected '{info['invocation']}'"
             )
+        relationship = entry.get("relationship", "")
+        if relationship in LOCAL_RELATIONSHIPS and int(info["bytes"]) > MAX_LOCAL_SKILL_BYTES:
+            errors.append(
+                f"{info['local_path']}/SKILL.md: local skill size {info['bytes']} bytes exceeds "
+                f"budget {MAX_LOCAL_SKILL_BYTES} bytes (prune prose or disclose to references/)"
+            )
         for src in entry.get("sources", []):
             ukey = src.get("upstream", "")
             if ukey not in manifest_upstreams:
                 errors.append(
                     f"upstreams.json: skill '{name}' references unknown upstream '{ukey}'"
                 )
+            else:
+                referenced_upstreams.add(ukey)
             paths = src.get("paths", [])
             if not isinstance(paths, list) or not paths or not all(isinstance(p, str) and p for p in paths):
                 errors.append(
@@ -254,6 +269,26 @@ def check_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], dict[str, dict[s
                 errors.append(
                     f"upstreams.json: skill '{name}' source '{ukey}' has invalid last_synced_sha '{sha}'"
                 )
+
+    for ukey in sorted(manifest_upstreams):
+        if ukey not in referenced_upstreams:
+            errors.append(
+                f"upstreams.json: unused upstream '{ukey}' is not referenced by any published skill"
+            )
+
+    # 2b. Mechanical always-on context budgets
+    model_skills = [info for info in skills.values() if info["invocation"] == "model"]
+    if len(model_skills) > MAX_MODEL_INVOKED_SKILLS:
+        errors.append(
+            f"always-on budget: {len(model_skills)} model-invoked skills exceed cap "
+            f"{MAX_MODEL_INVOKED_SKILLS} (default specialized workflows to disable-model-invocation: true)"
+        )
+    always_on_chars = sum(int(info["description_chars"]) for info in model_skills)
+    if always_on_chars > MAX_ALWAYS_ON_DESC_CHARS:
+        errors.append(
+            f"always-on budget: total model-invoked description length {always_on_chars} chars "
+            f"exceeds cap {MAX_ALWAYS_ON_DESC_CHARS}"
+        )
 
     for name in sorted(manifest_skills):
         if name in local_only_names:

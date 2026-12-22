@@ -38,7 +38,7 @@ Measure whether a skill addition, edit, or pruning pass improves agent behaviorâ
    - Run automated probes, tests, linters, or skill-bundled check scripts first. Skip subjective judging when deterministic checks already decide the verdict.
    - When subjective judgment is needed, prefer a blinded judge model from a **different vendor** than the generator. If no second vendor is available, fall back to a fresh-context same-model judge with **mandatory swapped-order A/B two-pass judging** (counting order flips as ties), check for **verbosity bias**, and flag `judge == generator` as a limitation in the scorecard.
    - Read every candidate output end-to-end yourself; resolve any disagreement with the judge before deciding.
-   - For human-read prose or framing skills (`unslop`, `plain-decision`, `reframe`, `sharpen`, `pr`), present **blinded baseline-vs-variant pairs** directly to the user.
+   - For human-read prose or framing skills (`unslop`, `plain-decision`, `shape`), present **blinded baseline-vs-variant pairs** directly to the user.
 
 ## 4. Report, verdict, and record
 
