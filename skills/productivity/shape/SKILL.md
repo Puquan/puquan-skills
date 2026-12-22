@@ -40,7 +40,7 @@ Route every open question into one of three buckets before asking the user anyth
 Lock these four concrete anchors before closing Beat 2:
 
 1. **First-Hand Sources**: exact repo files, schemas, configs, or real samples that downstream planning and coding must start from.
-2. **Scope & Forbidden Zones**: explicit non-goals plus directories, modules, or existing contracts that must remain untouched.
+2. **Scope & Forbidden Zones**: explicit non-goals plus directories, modules, or existing contracts that must remain untouched. When Forbidden Zones lock shared docs or contracts solely to avoid parallel-branch merge conflicts, note that shared authoritative docs must be reconciled once branches converge.
 3. **Must-Stop Operations**: every destructive or out-of-repo action (data/file deletion, force/remote push, branch-protection or platform config switches, deployments, external messages, spend) explicitly tagged "stop and confirm before executing".
 4. **Objective External Verification**: programmatic or empirical checks (tests, scripts, DB/API readback, baseline metrics) that prove done—plus the rule that completion criteria are never silently relaxed to claim success.
 

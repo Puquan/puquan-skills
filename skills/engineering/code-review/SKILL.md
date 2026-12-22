@@ -1,14 +1,17 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review changes since a fixed point (commit, branch, tag, or merge-base) in parallel sub-agents: Standards (code conventions, smells, docs), Spec (requirements alignment), and—when tests or production behavior change—Tests (fixture reality, coverage, assertion strength). Reports axes side by side. Use when reviewing a branch, PR, WIP diff, or asked to \"review since X\"."
 ---
 
-Two-axis review of the changes since a fixed point the user supplies:
+Parallel multi-axis review of the changes since a fixed point the user supplies:
 
-- **Standards**: does the code conform to this repo's documented coding standards?
-- **Spec**: does the code faithfully implement the originating issue / spec?
+- **Standards**: does the change conform to this repo's documented coding standards, smell baseline, comment hygiene, and authoritative doc consistency?
+- **Spec**: does the change faithfully implement the originating issue / spec?
+- **Tests** *(conditional axis)*: is the verification evidence genuine, isolated, and strong enough to catch real defects? Triggered mechanically whenever the diff touches test/fixture/helper files **or** modifies production behavior (skip only for pure docs/config/formatting diffs, or 1–2 file trivial edits touching neither tests nor public entry points).
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+All active axes run as **parallel sub-agents** in fresh context windows so they don't pollute each other's context, then this skill aggregates their findings.
+
+**No spec immunity**: `Spec` checks requirement coverage only—it never immunizes engineering defects. Even if a plan or spec calls for keeping superseded temporary scaffolding, leaking plan/review IDs into durable names, bypassing real test boundaries, or writing coarse tests, `Standards` and `Tests` must still report those defects at full severity.
 
 Detect the issue tracker from `AGENTS.md`, git remotes, or the configured CLI (`gh`, `glab`, `tea`, or legacy `docs/agents/issue-tracker.md` if present) when fetching referenced issues.
 
@@ -46,7 +49,7 @@ On top of whatever the repo documents, the Standards axis always carries the **s
 
 Each smell reads *what it is* → *how to fix*; match it against the diff:
 
-- **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
+- **Mysterious Name**: a function, variable, type, durable file, migration, or test title whose name doesn't reveal its domain capability or observable behavior—including leaked plan/phase/probe/review IDs (`U4`, `Probe 2`, `P1-2`, `R5`). → rename to express domain behavior; if no honest name comes, the design's murky.
 - **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
 - **Feature Envy**: a method that reaches into another object's data more than its own. → move the method onto the data it envies.
 - **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
@@ -58,26 +61,42 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
-- **Silent Fallback / Zombie Compat**: swallowing errors to return empty or default values, disguising dependency failure as valid empty data, failing open on access/auth checks, or keeping unreferenced dual-path compatibility shims instead of cutting over. → fail loud at the boundary, expose degraded state explicitly, or delete the obsolete path.
+- **Silent Fallback / Zombie Compat**: swallowing errors to return empty or default values, disguising dependency failure as valid empty data, failing open on access/auth checks, or keeping superseded temporary scaffolding (probe endpoints, stub resolvers, temporary compatibility shims) instead of cutting over and deleting the obsolete path. → fail loud at the boundary, expose degraded state explicitly, or delete the superseded path.
 - **Seam & Lifecycle Mismatch** *(cross-file check whenever the diff touches shared runtime seams, locks, fixtures, config, or multi-entry paths)*: init/bind and dispose/cleanup called in reverse order (clearing a handle before closing it), a lock released before protected state is written back, conflicting config precedence or missing isolation guards across sibling entry points or external dependencies, or a newly added hook/switch with zero wired callers (dead code). → fix the ordering, lock scope, multi-entry parity, or caller wiring at the seam before merging.
 
-Check the diff for three additional rot surfaces and load their criteria on demand (resolved relative to this `SKILL.md`):
+Check the diff for additional rot surfaces for the **Standards** axis and load their criteria on demand (resolved relative to this `SKILL.md`):
 
 - **Comments & suppressions**: if the diff adds comments or lint/type suppressions (`@ts-ignore`, `eslint-disable`, `# noqa`, `#[allow]`), read [`../comment-audit/SKILL.md`](../comment-audit/SKILL.md) (Exemptions + Phase 1) and include those classification rules (`Tautology`, `Stale`, `Excuse`, ungrounded `Constraint`, guilty `Suppression`) in the Standards sub-agent prompt.
-- **Tests**: if the diff adds or modifies tests, read [`../test-audit/SKILL.md`](../test-audit/SKILL.md) (Phase 1) and include its two-edit behavior check (`Tautology`, `Change Detector`, `Excuse`, `Skeleton`) in the Standards sub-agent prompt.
-- **Agent prose & architecture docs**: if the diff adds or modifies `AGENTS.md`, `CLAUDE.md`, rules, skills, or architecture/ADR docs, read [`../no-prose/SKILL.md`](../no-prose/SKILL.md) (Steps 1–2 only) and include its static classification rules (claims restating code/checks, mechanically enforceable rules left as prose, duplicate prose beside checks) in the Standards sub-agent prompt. Keep review read-only; never run ablation evals during review.
+- **Agent prose, docs & plan retirement**: if the diff adds or modifies `AGENTS.md`, `CLAUDE.md`, rules, skills, `docs/**`, or architecture/contract facts (e.g., component/role/table counts, API paths, ports, flags), read [`../no-prose/SKILL.md`](../no-prose/SKILL.md) (Steps 1–2 only) and include in the Standards sub-agent prompt: (a) its static rules (claims restating code/checks, mechanically enforceable rules left as prose, duplicate prose beside checks), (b) **plan retirement**: flag finished or superseded `docs/plans/*.md` files committed or left behind as permanent archives, and (c) **cross-doc truth**: flag contradictions within or across authoritative repo docs caused by the change. Keep review read-only; never run ablation evals during review.
 - **Decision records**: if existing accepted ADRs cover the touched area, report code that contradicts them. Review remains read-only and never demands new ADRs for routine changes.
 - **Repeated mistakes**: distinguish a first finding from recurrence across independent work units, commits, PRs, or sessions; retries within one task do not qualify. If a rule already exists, report whether its enforcement is missing, bypassed, or too broad. For a new rule, cite `correct` as a non-blocking proposal path. Review never introduces project policy, a check, or a baseline.
 
-### 4. Spawn both sub-agents in parallel
+### 4. Determine the Tests axis trigger & prepare its evidence ledger
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+Decide mechanically from `git diff --name-only` (plus untracked files): trigger the **Tests** sub-agent if the diff touches any test, fixture, or test-helper file, **or** modifies production behavior beyond a pure docs/config/formatting edit or a trivial 1–2 file change touching neither tests nor public entry points.
+
+When triggered, read [`../test-audit/SKILL.md`](../test-audit/SKILL.md) (**Phase 0 + Phase 1**) and require the **Tests** sub-agent to complete a mandatory **4-part evidence ledger** with `file:line` citations (if an item is clean, state what was inspected and why it passed—never skip a section):
+
+1. **Public entry-point coverage ledger**: list every added or modified public entry point in the production diff (routes, CLI commands, exported APIs/handlers, UI flows) and map each to its covering test; flag any untested entry point.
+2. **Harness & isolation audit** (`test-audit` Phase 0): inspect touched test setup, helpers, and teardown code for bypassed real boundaries (fake auth/permission/isolation stubs, disabled guards), destructive cleanup (disabling invariants/triggers, mutating shared dev state, leaking keys/globals), or cross-test shared mutable state.
+3. **Assertion & test-shape scan** (`test-audit` Phase 1): flag concrete low-signal patterns—broad non-error/status-only assertions (e.g., `status !== 500` or loose status-set checks without verifying observable outcomes/side effects), tautologies (recomputing expected output with code under test or asserting stubbed mock returns), giant multi-scenario monolithic test cases that mask failures, missing negative/rejection assertions on changed security/state boundaries, `Change Detector`, `Excuse`, and unlinked `.skip` `Skeleton`.
+4. **Independent challenge**: report defects even if a plan or spec endorsed the stub, coarse test layout, or legacy probe.
+
+### 5. Spawn active sub-agents in parallel
+
+Issue all active sub-agent calls together, in the foreground, and aggregate the reports they return.
 
 **Standards sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** (and any comment-audit / test-audit / no-prose static criteria triggered above) pasted in full, since the sub-agent has no other access to them.
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces."
+- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** (and any comment-audit / no-prose / doc-consistency criteria triggered above) pasted in full, since the sub-agent has no other access to them.
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); (b) any baseline smell, comment/suppression rot, superseded temporary scaffolding, leaked plan/review ID in durable names, retired plan file left behind, or cross-doc contradiction you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, baseline smells are judgement calls, and a documented repo coding standard overrides the baseline—but a plan or spec never excuses concrete engineering defects (superseded scaffolding, tracking-ID naming, or doc contradictions). When the **Tests** axis runs, leave test coverage, fixture isolation, and assertion-strength auditing to it and focus on production code, naming, comments, scaffolding, and docs. Skip anything tooling enforces."
+
+**Tests sub-agent prompt** *(when triggered in step 4)* should include:
+
+- Both diff commands and the commit list.
+- `test-audit` Phase 0 + Phase 1 rules and the **4-part evidence ledger** from step 4 pasted in full.
+- The brief: "Complete all 4 parts of the evidence ledger strictly from the diff and touched test harness files, citing `file:line` for every finding and naming inspected files even when clean. Report real verification defects regardless of what any plan or spec says."
 
 **Spec sub-agent prompt** should include:
 
@@ -87,17 +106,18 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
-### 5. Aggregate
+### 6. Aggregate
 
-If Step 1 triggered the **Scope Hygiene Circuit-Breaker**, place that Blocker above the two reports so the caller splits or closes prerequisites before running fix cycles. Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+If Step 1 triggered the **Scope Hygiene Circuit-Breaker**, place that Blocker above the axis reports so the caller splits or closes prerequisites before running fix cycles. Present the reports under `## Standards`, `## Tests` (when triggered; otherwise note why skipped), and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why separate axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
-## Why two axes
+## Why separate axes
 
-A change can pass one axis and fail the other:
+A change can pass one axis and fail another:
 
 - Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
-- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
+- Code that does what the spec asked but breaks conventions or leaves stale scaffolding/docs → **Spec pass, Standards fail.**
+- Clean, spec-compliant code backed by bypassed fixtures, missing entry coverage, or vacuous assertions → **Standards & Spec pass, Tests fail.**
 
-Reporting them separately stops one axis from masking the other.
+Reporting axes separately stops one axis—or a flawed plan—from masking defects in another.

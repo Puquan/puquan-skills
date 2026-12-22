@@ -18,7 +18,7 @@
 
 | 技能 | 分类 | 说明 | 来源 |
 | :--- | :--- | :--- | :--- |
-| [code-review](./skills/engineering/code-review/SKILL.md) | `engineering` | 并行做规范与需求双轴 diff 审查（含未提交改动），带范围污染熔断、切片审查、模块接缝与生命周期检查及按需腐化检查 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review)、[ce-code-review](https://github.com/EveryInc/compound-engineering-plugin/tree/main/skills/ce-code-review) |
+| [code-review](./skills/engineering/code-review/SKILL.md) | `engineering` | 并行多轴 diff 审查（规范 + 需求 + 改动测试或业务行为时按需拉起独立测试验证轴），带范围污染熔断、无计划豁免原则、接缝/生命周期检查与文档/计划退役核查 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review)、[ce-code-review](https://github.com/EveryInc/compound-engineering-plugin/tree/main/skills/ce-code-review) |
 | [codebase-design](./skills/engineering/codebase-design/SKILL.md) | `engineering` | 深模块（deep module）设计词表，用于划分模块边界、设计接缝与提升 AI 可读性 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) |
 | [correct](./skills/engineering/correct/SKILL.md) | `engineering` | 将跨独立任务反复出现的同类失误固化为可维护防线，区分规则合法性与机械强制路径 | [pstack/correct](https://github.com/cursor/plugins/tree/main/pstack/skills/correct) |
 | [diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md) | `engineering` | 面向疑难缺陷与性能退化的复现、假设排除与根因定位流程 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) |

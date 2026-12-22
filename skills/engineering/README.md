@@ -4,7 +4,7 @@ Daily software architecture, planning, red-teaming, issue-driven execution, code
 
 ## Model-invoked
 
-- **[code-review](./code-review/SKILL.md)**: Parallel two-axis diff review (Standards + Spec, including WIP) with Scope Hygiene circuit-breaker, active slice scoping, seam/lifecycle checks, and on-demand rot gates.
+- **[code-review](./code-review/SKILL.md)**: Parallel multi-axis diff review (Standards + Spec + conditional Tests axis when tests or production behavior change, including WIP) with Scope Hygiene circuit-breaker, no-spec-immunity rule, seam/lifecycle checks, doc/plan retirement checks, and a 4-part test evidence ledger.
 - **[codebase-design](./codebase-design/SKILL.md)**: Deep-module design vocabulary for interfaces, seams, and testability.
 - **[correct](./correct/SKILL.md)**: Turn evidenced repeated mistakes into maintainable safeguards; enforce accepted rules or propose new ones before policy changes.
 - **[diagnosing-bugs](./diagnosing-bugs/SKILL.md)**: Structured reproduction and hypothesis loop for hard bugs and regressions.
