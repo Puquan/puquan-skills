@@ -14,6 +14,5 @@ Design engineering, web platform APIs, prototyping, worst-case stress testing, a
 - **[break-ui](./break-ui/SKILL.md)**: Stress-test components with realistic worst-case data behind a dev toggle.
 - **[fix-layout-shift](./fix-layout-shift/SKILL.md)**: Find and fix load-time and post-interaction layout shifts (CLS) on Slow 4G with before/after video proof.
 - **[mobile-native](./mobile-native/SKILL.md)**: Audit and fix mobile browser tells so web apps feel native on hardware.
-- **[review-animations](./review-animations/SKILL.md)**: Review animation and motion code against strict craft standards (easing, duration, origin, interruptibility, GPU, reduced motion).
-- **[interrupt-ui](./interrupt-ui/SKILL.md)**: Interrupt animations halfway and fix jumps, restarts, blocked overlays, or ignored clicks.
+- **[improve-animations](./improve-animations/SKILL.md)**: Review, audit, find, remove, interrupt-test, or debug performance of existing UI animations (`review`/`audit`/`find`/`remove`/`interrupt`/`performance`).
 - **[learn-taste](./learn-taste/SKILL.md)**: Route a session's design corrections to the narrowest durable layer (code primitives, lint checks, local `AGENTS.md`, or judgment-only `DESIGN.md` / project skills).

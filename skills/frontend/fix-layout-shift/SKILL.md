@@ -8,6 +8,12 @@ disable-model-invocation: true
 
 A hunting skill. It does ONE thing: find content that moves when the user didn't move it, trace each move to its cause, fix that cause, and prove the fix on video. It does not polish visuals (that's `emil-design-eng`) or stress-test with long data (that's `break-ui`).
 
+## One shift, or the whole app
+
+If the user points at one shift they can already see, don't run the workflow below. Find the symptom in [CATALOG.md](CATALOG.md), fix its cause in their code, and check what the fix leaves open: the state with no data, the longest label, the error. If text changes in place, like a button going from "Save" to "Saved", keep the change announced to screen readers. Reply with the code and a line on the cause. Write out anything new it needs, like a skeleton, instead of using a component that doesn't exist in their app.
+
+The workflow is for "find the layout shifts in my app".
+
 ## Operating Posture
 
 Layout shift is the bug every developer misses, because they never see it. Their machine has a warm cache, a fast connection, the fonts installed locally, and data that comes back in 40ms. The user on a train sees the page assemble itself in four jumps and taps the wrong button on the third one.

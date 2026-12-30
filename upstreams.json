@@ -9,7 +9,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+      "last_scanned_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423"
     },
     "cursor-pstack": {
       "repo": "https://github.com/cursor/plugins.git",
@@ -20,7 +20,7 @@
       "skills_roots": [
         "pstack/skills"
       ],
-      "last_scanned_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3"
+      "last_scanned_sha": "af458a9b16b38f5777f6961c27cd628910380dfa"
     },
     "tw93-waza": {
       "repo": "https://github.com/tw93/Waza.git",
@@ -31,7 +31,7 @@
       "skills_roots": [
         "skills"
       ],
-      "last_scanned_sha": "5fcfccf136b785556253bf104afabbed235ef099"
+      "last_scanned_sha": "2e4da8393179ad2b6e3a3c4286518e8cabe729dc"
     }
   },
   "skills": {
@@ -46,8 +46,8 @@
           "paths": [
             "skills/break-ui"
           ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "last_synced_at": "2026-12-30"
         }
       ],
       "skipped": [
@@ -64,6 +64,13 @@
           "to_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
           "date": "2026-12-15",
           "reason": "Upstream emilkowalski afa942f only appends aiforui.dev docs/marketing footer links."
+        },
+        {
+          "upstream": "emilkowalski",
+          "from_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "to_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "date": "2026-12-30",
+          "reason": "Upstream 4d18fa4 only renames sibling review-animations -> improve-animations in removed boilerplate/description."
         }
       ]
     },
@@ -79,8 +86,8 @@
             "pstack/skills/no-comments",
             "pstack/agents/comment-sicko.md"
           ],
-          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+          "last_synced_at": "2026-12-30"
         }
       ]
     },
@@ -95,8 +102,8 @@
           "paths": [
             "pstack/skills/correct"
           ],
-          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+          "last_synced_at": "2026-12-30"
         }
       ]
     },
@@ -112,8 +119,8 @@
             "skills/emil-design-eng",
             "skills/choreograph"
           ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "last_synced_at": "2026-12-30"
         }
       ],
       "skipped": [
@@ -137,8 +144,8 @@
           "paths": [
             "skills/fix-layout-shift"
           ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "last_synced_at": "2026-12-30"
         }
       ],
       "skipped": [
@@ -158,19 +165,19 @@
         }
       ]
     },
-    "interrupt-ui": {
-      "local_path": "skills/frontend/interrupt-ui",
+    "improve-animations": {
+      "local_path": "skills/frontend/improve-animations",
       "invocation": "user",
       "relationship": "customized-fork",
-      "local_customizations": "Set disable-model-invocation: true; pruned description; removed Initial Response boilerplate and marketing footer; wired review-animations relative pointer.",
+      "local_customizations": "Replaced retired review-animations and interrupt-ui following upstream 4d18fa4 consolidation; set disable-model-invocation: true; pruned description; removed Initial Response boilerplate, marketing footer, and dangling animate-expo reference; redirected choreograph references to Stagger & Choreography in ../emil-design-eng/SKILL.md.",
       "sources": [
         {
           "upstream": "emilkowalski",
           "paths": [
-            "skills/interrupt-ui"
+            "skills/improve-animations"
           ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "last_synced_at": "2026-12-30"
         }
       ]
     },
@@ -185,8 +192,8 @@
           "paths": [
             "skills/learn-taste"
           ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "last_synced_at": "2026-12-30"
         }
       ]
     },
@@ -201,8 +208,8 @@
           "paths": [
             "skills/mobile-native"
           ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "last_synced_at": "2026-12-30"
         }
       ],
       "skipped": [
@@ -234,8 +241,8 @@
             "pstack/skills/no-prose",
             "pstack/skills/poteto-mode/playbooks/eval.md"
           ],
-          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+          "last_synced_at": "2026-12-30"
         }
       ]
     },
@@ -250,8 +257,8 @@
           "paths": [
             "skills/pick-ui-library"
           ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "last_synced_at": "2026-12-30"
         }
       ],
       "skipped": [
@@ -289,8 +296,8 @@
           "paths": [
             "skills/prototype"
           ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "last_synced_at": "2026-12-30"
         }
       ],
       "skipped": [
@@ -314,6 +321,13 @@
           "to_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
           "date": "2026-12-15",
           "reason": "Upstream emilkowalski afa942f only appends aiforui.dev docs/marketing footer links."
+        },
+        {
+          "upstream": "emilkowalski",
+          "from_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+          "to_sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+          "date": "2026-12-30",
+          "reason": "Upstream 4d18fa4 only updates removed sibling skill references in intro paragraph."
         }
       ]
     },
@@ -337,22 +351,6 @@
       "relationship": "local-original",
       "local_customizations": "Unified cross-model adversarial review and bounded Review->Triage->Fix->Re-Review convergence loop replacing retired code-review and interrogate; covers code diffs/PRs, PRDs/architecture designs, and skills; dynamically probes native multi-provider subagents and Herdr (hc) CLIs/templates (disclosed in references/herdr-bridge.md, adapted from ninehills/skills pstack/env/herdr-app.md) with optional ~/.agents/review-defaults.md preference; enforces evidence-only blocking bar, Blast Radius, test reality, no spec immunity, contract-conflict hard stop, and max-2-fix-round circuit-breakers.",
       "sources": []
-    },
-    "review-animations": {
-      "local_path": "skills/frontend/review-animations",
-      "invocation": "user",
-      "relationship": "customized-fork",
-      "local_customizations": "Kept disable-model-invocation: true and STANDARDS.md; pruned description; removed Initial Response boilerplate and marketing footer; redirected ../choreograph/SKILL.md references to Stagger & Choreography in ../emil-design-eng/SKILL.md.",
-      "sources": [
-        {
-          "upstream": "emilkowalski",
-          "paths": [
-            "skills/review-animations"
-          ],
-          "last_synced_sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-          "last_synced_at": "2026-12-21"
-        }
-      ]
     },
     "setup-repo": {
       "local_path": "skills/engineering/setup-repo",
@@ -380,8 +378,8 @@
             "pstack/skills/principle-test-behavior-not-implementation",
             "pstack/skills/tdd"
           ],
-          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+          "last_synced_at": "2026-12-30"
         }
       ]
     },
@@ -403,16 +401,16 @@
           "paths": [
             "pstack/skills/unslop"
           ],
-          "last_synced_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+          "last_synced_at": "2026-12-30"
         },
         {
           "upstream": "tw93-waza",
           "paths": [
             "skills/write"
           ],
-          "last_synced_sha": "5fcfccf136b785556253bf104afabbed235ef099",
-          "last_synced_at": "2026-12-21"
+          "last_synced_sha": "2e4da8393179ad2b6e3a3c4286518e8cabe729dc",
+          "last_synced_at": "2026-12-30"
         }
       ],
       "skipped": [
@@ -429,6 +427,20 @@
           "to_sha": "cf99ad7c39079bfe3f333f2e21a9b66de2b6400b",
           "date": "2026-12-07",
           "reason": "Upstream tw93/Waza 5dd453c mostly deduplicates its longer write skill; local unslop synthesis is already compact."
+        },
+        {
+          "upstream": "cursor-pstack",
+          "from_sha": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+          "to_sha": "af458a9b16b38f5777f6961c27cd628910380dfa",
+          "date": "2026-12-30",
+          "reason": "Upstream tw93/Waza 29e711c/21c5ea3 mostly slims its longer write entrypoint (local unslop is already compact) plus a minor 1-line Reddit escape tip."
+        },
+        {
+          "upstream": "tw93-waza",
+          "from_sha": "5fcfccf136b785556253bf104afabbed235ef099",
+          "to_sha": "2e4da8393179ad2b6e3a3c4286518e8cabe729dc",
+          "date": "2026-12-30",
+          "reason": "Upstream tw93/Waza 29e711c/21c5ea3 mostly slims its longer write entrypoint (local unslop is already compact) plus a minor 1-line Reddit escape tip."
         }
       ]
     },

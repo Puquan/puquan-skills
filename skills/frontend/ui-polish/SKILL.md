@@ -36,8 +36,7 @@ When omitted or ambiguous, ask in **Chinese** using a **compact numbered menu** 
 | :--- | :--- | :--- | :--- |
 | **极端数据压测** | 长名字、空态、单数、1000 条把组件撑破 | [`../break-ui/SKILL.md`](../break-ui/SKILL.md) | Dev 切换器 + 问题表 |
 | **微交互与视觉细节** | press/hover 态、阴影边框、popover origin、对齐 | [`../emil-design-eng/SKILL.md`](../emil-design-eng/SKILL.md) | `Before \| After \| Why` 表 |
-| **动效规范审查** | 曲线、时长、GPU 属性、reduced-motion | [`../review-animations/SKILL.md`](../review-animations/SKILL.md) | `Before \| After \| Why` 表 + 结论 |
-| **动画中途打断** | 开到一半关、连点 5 次跳帧、关闭遮罩吞点击 | [`../interrupt-ui/SKILL.md`](../interrupt-ui/SKILL.md) | 打断复现表（+ 慢放视频） |
+| **动效审查 / 打断 / 减法 / 性能** | 曲线时长审查、连点中途打断、删多余动画、排查掉帧 | [`../improve-animations/SKILL.md`](../improve-animations/SKILL.md) | `Before \| After \| Why` 表 / 结论 |
 | **局部键盘与骨架屏** | 弹窗焦点陷阱 / Esc 归还焦点 / Skeleton 尺寸错位 | [`passes/interaction.md`](passes/interaction.md) | 焦点路径表 / 实测尺寸 + 对比图 |
 | **组件文案减法** | 砍多余说明文字、副标题和冗余次级标签 | [`passes/visual.md`](passes/visual.md) | `compare.html` 前后对比图 |
 
@@ -54,7 +53,7 @@ When omitted or ambiguous, ask in **Chinese** using a **compact numbered menu** 
 | **移动端原生手感** | 粘性 hover、100vh 溢出、输入缩放、安全区 | [`../mobile-native/SKILL.md`](../mobile-native/SKILL.md) | 修改清单 + 真机待检项 |
 | **全站纯键盘通关** | 不碰鼠标 Tab 走完菜单、弹窗、表单与提交 | [`passes/interaction.md`](passes/interaction.md) | 焦点断层清单 + 通关记录 |
 | **骨架屏尺寸对齐** | Playwright 实测真实加载尺寸并校准 Skeleton | [`passes/interaction.md`](passes/interaction.md) | 尺寸对照表 + `compare.html` |
-| **动效审查 / 中途打断 / 细节** | 全站动效规范、连点打断与微交互精修 | [`../review-animations/SKILL.md`](../review-animations/SKILL.md) / [`../interrupt-ui/SKILL.md`](../interrupt-ui/SKILL.md) / [`../emil-design-eng/SKILL.md`](../emil-design-eng/SKILL.md) | `Before \| After \| Why` 表 |
+| **动效审查 / 中途打断 / 性能 / 细节** | 全站动效规范、连点打断、掉帧排查与微交互精修 | [`../improve-animations/SKILL.md`](../improve-animations/SKILL.md) / [`../emil-design-eng/SKILL.md`](../emil-design-eng/SKILL.md) | `Before \| After \| Why` 表 |
 | **首屏体积 & LCP 瘦身** | 生产包 gzip JS 过大、非首屏依赖拖慢首绘 | [`passes/performance.md`](passes/performance.md) | `Before \| After \| Delta` 指标表 |
 | **Web 字体瘦身** | 字体包过大，按实际字符/字重裁剪 + `unicode-range` 拆分 | [`passes/performance.md`](passes/performance.md) | 字节对比表 + 像素 diff `compare.html` |
 
@@ -68,7 +67,7 @@ When the user selects multiple passes on the same target, run them in this order
 1. **打不烂** (`break-ui`)
 2. **不跳动** (`fix-layout-shift` / 骨架屏对齐)
 3. **端与键盘** (`mobile-native` / 多端弱网巡检 / 纯键盘通关)
-4. **动效与减法** (`review-animations` / `interrupt-ui` / `emil-design-eng` / UI 去 AI 味 / 设计规范重建)
+4. **动效与减法** (`improve-animations` / `emil-design-eng` / UI 去 AI 味 / 设计规范重建)
 5. **加载性能** (首屏 JS & LCP / Web 字体瘦身)
 
 ## Step 3 — Read-Only Full Checkup Mode（上线前只读全盘体检）
@@ -77,7 +76,7 @@ When selected, **do not modify application source code**. Run 4 orthogonal read-
 
 1. **视觉层级与 AI 味**：读 [`passes/visual.md`](passes/visual.md)（只执行观察与问题列举，不改代码），拍 `1440` & `390` Before 截图。
 2. **多端弱网与布局稳定**：查 3G/多宽破版 + 加载期/交互后 CLS 风险（参考 [`../fix-layout-shift/SKILL.md`](../fix-layout-shift/SKILL.md) 与 [`../mobile-native/SKILL.md`](../mobile-native/SKILL.md) 症状表）。
-3. **键盘焦点与动效交互**：走 [`passes/interaction.md`](passes/interaction.md) 键盘路径 + [`../review-animations/SKILL.md`](../review-animations/SKILL.md) 红线触发项 + 中途打断隐患。
+3. **键盘焦点与动效交互**：走 [`passes/interaction.md`](passes/interaction.md) 键盘路径 + [`../improve-animations/SKILL.md`](../improve-animations/SKILL.md)（`review` 红线与 `interrupt` 中途打断隐患）。
 4. **首屏体积与字体加载**：跑 [`passes/performance.md`](passes/performance.md) 测量阶段（gzip 首屏 JS、大依赖、字体文件字节数）。
 
 Synthesize into one report grouped by severity (`P0 阻断` / `P1 明显体验问题` / `P2 精修建议`), each row citing `file:line`, observed evidence, and the exact pass that fixes it. If Before screenshots were captured, build `.tmp/ui-polish/<run>/compare.html` via Step 4. End by asking: `"回复「修全部」或「修 1, 3」即可开始按序修复。"`
