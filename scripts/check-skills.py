@@ -134,6 +134,47 @@ def parse_readme_sections(readme_path: Path, link_prefix: str) -> dict[str, str]
     return found
 
 
+def check_readme_counts(readme_path: Path, skills: dict[str, dict[str, object]]) -> list[str]:
+    """Verify explicit total, invocation, and per-bucket skill counts in a top-level README."""
+    errors: list[str] = []
+    label = readme_path.name
+    text = readme_path.read_text(encoding="utf-8")
+    total = len(skills)
+    model_count = sum(1 for info in skills.values() if info["invocation"] == "model")
+    user_count = total - model_count
+    bucket_counts: dict[str, int] = {}
+    for info in skills.values():
+        b = str(info["bucket"])
+        bucket_counts[b] = bucket_counts.get(b, 0) + 1
+
+    count_patterns: list[tuple[str, str, int]] = [
+        ("total", r"(?:共\s*(\d+)\s*个公开技能|collection of (\d+) AI agent skills)", total),
+        ("catalog heading total", r"^##\s+.*?(?:共\s*(\d+)\s*个|\((\d+)\s+total\))", total),
+        ("model-invoked", r"(?:(\d+)\s*个高频基础技能|(\d+)\s+high-frequency skills)", model_count),
+        ("model-invoked heading", r"^###\s+.*?model-invoked.*?(\d+)", model_count),
+        ("user-invoked", r"(?:其余\s*(\d+)\s*个专项工作流|other\s+(\d+)\s+specialized workflows)", user_count),
+        ("user-invoked heading", r"^###\s+.*?user-invoked.*?(\d+)", user_count),
+    ]
+    for kind, pattern, expected in count_patterns:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE | re.MULTILINE):
+            num = int(next(g for g in match.groups() if g is not None))
+            if num != expected:
+                errors.append(
+                    f"{label}: {kind} count is {num}, expected {expected}"
+                )
+
+    bucket_re = re.compile(r"\[`?([a-z0-9-]+)`?\]\(\./skills/\1/README\.md\)\s*[（(](\d+)[）)]")
+    for match in bucket_re.finditer(text):
+        bucket, num = match.group(1), int(match.group(2))
+        expected = bucket_counts.get(bucket, 0)
+        if num != expected:
+            errors.append(
+                f"{label}: bucket '{bucket}' count is {num}, expected {expected}"
+            )
+
+    return errors
+
+
 def check_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], dict[str, dict[str, object]]]:
     errors: list[str] = []
     skills_root = repo_root / "skills"
@@ -320,6 +361,7 @@ def check_repo(repo_root: Path = REPO_ROOT) -> tuple[list[str], dict[str, dict[s
         for target in sorted(root_links):
             if target not in expected_root_links:
                 errors.append(f"{readme_label}: stale skill link '{target}'")
+        errors.extend(check_readme_counts(readme_path, skills))
         errors.extend(check_relative_links(readme_path, repo_root))
 
     # 4. Check each bucket README.md parity and relative links

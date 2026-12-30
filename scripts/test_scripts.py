@@ -258,6 +258,54 @@ class TestCheckSkills(unittest.TestCase):
                 errors,
             )
 
+    def test_catches_drifted_readme_skill_counts(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            build_minimal_repo(
+                root,
+                skill_md="---\nname: sample\ndescription: Clean skill.\n---\n",
+            )
+            (root / "README.md").write_text(
+                "共 9 个公开技能，2 个高频基础技能，其余 7 个专项工作流。\n"
+                "- [`engineering`](./skills/engineering/README.md)（3）\n\n"
+                "## 技能列表（共 9 个）\n\n"
+                "### 自动触发（Model-invoked，2 个）\n\n"
+                "- [sample](./skills/engineering/sample/SKILL.md)\n\n"
+                "### 显式调用（User-invoked，7 个）\n",
+                encoding="utf-8",
+            )
+            (root / "README.en.md").write_text(
+                "Personal curated collection of 9 AI agent skills. "
+                "2 high-frequency skills remain model-invoked; the other 7 specialized workflows.\n"
+                "- [`engineering`](./skills/engineering/README.md) (3)\n\n"
+                "## Skills catalog (9 total)\n\n"
+                "### Model-invoked (2 skills)\n\n"
+                "- [sample](./skills/engineering/sample/SKILL.md)\n\n"
+                "### User-invoked (7 skills)\n",
+                encoding="utf-8",
+            )
+            errors, _ = check_skills.check_repo(root)
+            for expected_fragment in (
+                "README.md: total count is 9, expected 1",
+                "README.md: catalog heading total count is 9, expected 1",
+                "README.md: model-invoked count is 2, expected 1",
+                "README.md: model-invoked heading count is 2, expected 1",
+                "README.md: user-invoked count is 7, expected 0",
+                "README.md: user-invoked heading count is 7, expected 0",
+                "README.md: bucket 'engineering' count is 3, expected 1",
+                "README.en.md: total count is 9, expected 1",
+                "README.en.md: catalog heading total count is 9, expected 1",
+                "README.en.md: model-invoked count is 2, expected 1",
+                "README.en.md: model-invoked heading count is 2, expected 1",
+                "README.en.md: user-invoked count is 7, expected 0",
+                "README.en.md: user-invoked heading count is 7, expected 0",
+                "README.en.md: bucket 'engineering' count is 3, expected 1",
+            ):
+                self.assertTrue(
+                    any(expected_fragment in e for e in errors),
+                    f"Missing '{expected_fragment}' in {errors}",
+                )
+
 
 class TestCheckUpstreamsCli(unittest.TestCase):
     def test_accepts_bump_and_discovery_with_all_flag(self) -> None:

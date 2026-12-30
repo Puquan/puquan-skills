@@ -50,21 +50,26 @@ Forensic probes for Step 1 of [`SKILL.md`](./SKILL.md). Run read-only checks aga
 - Check manifests and tool configs for leftover rot: stale template/fork package metadata, orphaned comments for deleted dependencies, stale path-scoped ignores pointing to nonexistent files, and configured analysis tools (dead-code, boundary, dependency checks) never wired into lint or CI.
 - Scan for committed secrets or credentials (`.env` files, plaintext tokens in CI configs, hardcoded credentials in scripts or example configs); flag for rotation and removal as `Mechanical` reports without echoing secret values.
 
-## Axis 2: Agent Prose & Paper Gates
+## Axis 2: Agent Prose, Carriers & Contradictions
 
-Use the **active-check & foundation inventory** from Axis 1 when classifying whether a claim is already enforced or blocked by an architectural prerequisite.
+Use the **active-check & foundation inventory** from Axis 1 when classifying whether a claim is already enforced or blocked by an architectural prerequisite. Evaluate guidance from a **current frontier-model capability perspective**—flag yesterday's crutches that constrain capable agents and docs that contradict live code.
 
-### Inventory and sprawl
-- Inventory every agent-facing file with line count and UTF-8 byte size: root and nested `AGENTS.md` / `CLAUDE.md` (distinguishing symlinks from independent duplicates), agent skill/rule directories (`.agents/**`, `.claude/**`, `.cursor/rules/**`, etc.), `docs/agents/**`, `DESIGN.md` (anywhere in the repo), and architecture/standards docs (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/**`).
-- Compute total always-on bytes, largest single instruction file, and deepest effective ancestor-chain bytes.
+### Inventory by context tier
+- Inventory every agent-facing file with line count and UTF-8 byte size grouped into the four `no-prose` tiers—**Always-on** (root `AGENTS.md` / `CLAUDE.md`, `model-invoked` skill descriptions), **Path-scoped** (nested `AGENTS.md` / directory rules), **On-demand carriers** (`user-invoked` skills, `docs/agents/**`), and **Reference, runbooks & external sources** (`DESIGN.md`, `docs/engineering/**`, `docs/qa/**`, low-frequency runbooks, raw external specs). Distinguish symlinks from independent duplicates.
+- Record per-tier byte totals, always-on root bytes, and deepest effective ancestor-chain bytes as an observational ledger (never sum across tiers to decide deletion).
 - Flag meta-checkers or doc policies that institutionalize sprawl (e.g., enforcing a large mandatory list of nested instruction files or oversized prose budgets).
 
+### Carrier necessity, stale AI crutches, and factual rot
+- **Stale capability crutches**: flag skills, rules, or workflows that teach frontier models generic engineering (Git conflict resolution, generic TDD/refactoring choreography, rigid file-reading rituals) instead of project-specific knowledge—mark the whole carrier for retirement.
+- **Redundant wrapper carriers**: flag project skills or guides that mostly duplicate `Makefile` targets, CLI `--help`, or an existing authoritative runbook—identify the few irreducible guardrails to fold into that single source of truth so the wrapper carrier can be retired cleanly.
+- **Factual contradictions and multi-source rot**: spot-check surviving instructions, skills, and runbooks against live scripts, code, and configs; flag doc-vs-code lies (changed command side effects, renamed flags/paths, broken defaults) and duplicated multi-source rules drifting apart.
+
 ### Paper gates and prose classification
-- Scan instruction files, rules, and engineering guides for prohibitive/mandatory clauses and self-confessed enforcement gaps (prose admitting a rule is review-only, manual discipline, or lacks automated checks).
+- Scan surviving instruction files, rules, and engineering guides for prohibitive/mandatory clauses and self-confessed enforcement gaps (prose admitting a rule is review-only, manual discipline, or lacks automated checks).
 - Classify every claim into the three `no-prose` buckets:
   1. **Restates code, types, manifests, or active checks**: formatting settings already in tool configs, command cheat sheets duplicating manifests/task runners, directory trees, or product/UI behavior duplicated from code or specs.
-  2. **Mechanically enforceable (paper gates)**: layer/import direction bans, prose-only allowlists of reverse edges, forbidden framework/API couplings, banned deprecated APIs, structural conventions, or checker bugs documented as prose warnings instead of fixed in code. Note for each whether it can be resolved cleanly via deletion, types, or a standard linter—versus requiring a heavy custom script or hitting an unfixed architectural prerequisite.
-  3. **Irreducible judgment or runtime boundary**: genuinely uncheckable tradeoffs, external contracts, or operational guardrails—candidates to keep concisely, subject to blinded ablation when non-trivial.
+  2. **Mechanically enforceable (paper gates)**: layer/import direction bans, prose-only allowlists of reverse edges, forbidden framework/API couplings, banned deprecated APIs, structural conventions, or checker bugs documented as prose warnings instead of fixed in code. Note for each whether it can be resolved cleanly via deletion, types, a standard linter, or a small deterministic behavior test—versus requiring a heavy custom script or hitting an unfixed architectural prerequisite.
+  3. **Irreducible judgment or runtime boundary**: genuinely uncheckable tradeoffs, external contracts, or operational guardrails—candidates to keep concisely in one source of truth (escalate to unit-scoped ablation only if genuinely disputed).
 
 ### Frontend design-doc drift (`DESIGN.md`)
 - Audit every `DESIGN.md` and frontend style guide against code-first governance:

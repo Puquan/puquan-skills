@@ -2,15 +2,15 @@
 
 [简体中文](./README.md) | **English**
 
-Personal curated collection of 23 AI agent skills focused on the two real bottlenecks in AI software engineering: **(1) aligning human intent & bridging domain knowledge gaps in plain language** before building, and **(2) preventing code and doc rot** through executable repo gates and cross-model adversarial review—so humans can trust the shipped product without reading every line of code or docs. 4 high-frequency skills remain model-invoked; the other 19 specialized workflows set `disable-model-invocation: true`, with always-on budgets mechanically enforced by `scripts/check-skills.py`.
+Personal curated collection of 22 AI agent skills focused on the two real bottlenecks in AI software engineering: **(1) aligning human intent & bridging domain knowledge gaps in plain language** before building, and **(2) preventing code and doc rot** through executable repo gates and cross-model adversarial review—so humans can trust the shipped product without reading every line of code or docs. 4 high-frequency skills remain model-invoked; the other 18 specialized workflows set `disable-model-invocation: true`, with always-on budgets mechanically enforced by `scripts/check-skills.py`.
 
 Repository layout and maintenance conventions:
 
-- `skills/<bucket>/<name>/` holds all published skills across [`engineering`](./skills/engineering/README.md) (9), [`frontend`](./skills/frontend/README.md) (10), and [`productivity`](./skills/productivity/README.md) (4), compatible with `npx skills add` and local symlinks.
+- `skills/<bucket>/<name>/` holds all published skills across [`engineering`](./skills/engineering/README.md) (9), [`frontend`](./skills/frontend/README.md) (9), and [`productivity`](./skills/productivity/README.md) (4), compatible with `npx skills add` and local symlinks.
 - `.agents/skills/` holds repo-only maintenance skills (`sync-upstreams`, `eval-skill`); they are never published or symlinked into global skill directories.
 - `upstreams.json` tracks upstream repositories, sync watermarks, and local guardrails. After editing skills or metadata, run `./scripts/check-skills.py` to verify frontmatter, context/size budgets, catalog parity, and relative links, and run `./scripts/link-skills.sh --clean` to refresh symlinks and prune broken links.
 
-## Skills catalog (23 total)
+## Skills catalog (22 total)
 
 ### Model-invoked (4 skills)
 
@@ -23,7 +23,7 @@ Active automatically when relevant, with count and total description characters 
 | [plain-decision](./skills/productivity/plain-decision/SKILL.md) | `productivity` | Translate jargon-heavy technical or product choices into plain language and concrete consequences before deciding | Original |
 | [writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md) | `productivity` | Modern 2026 authoring & pruning guide for `SKILL.md`, `AGENTS.md`, and `CLAUDE.md` (structure/scripts first, degrees of freedom, progressive disclosure, empirical pruning) | Local evolution (2026 primary sources) |
 
-### User-invoked (19 skills)
+### User-invoked (18 skills)
 
 All set `disable-model-invocation: true`, staying out of the default system prompt until invoked explicitly.
 
@@ -32,10 +32,10 @@ All set `disable-model-invocation: true`, staying out of the default system prom
 | `/review` ([SKILL.md](./skills/engineering/review/SKILL.md)) | `engineering` | Cross-model adversarial review and bounded `Review → Triage → Fix → Re-Review` convergence loop for code diffs, PRDs, architecture designs, or skills; probes native multi-provider subagents and Herdr (`hc`) CLIs with optional `~/.agents/review-defaults.md` | Original (Herdr bridge adapted from [ninehills/skills](https://github.com/ninehills/skills)) |
 | `/comment-audit` ([SKILL.md](./skills/engineering/comment-audit/SKILL.md)) | `engineering` | Diagnose comment rot, guilty suppressions, and clustered architectural excuses (report-first, optional approved cleanup, no standing gates) | [pstack/no-comments](https://github.com/cursor/plugins/tree/main/pstack/skills/no-comments) |
 | `/test-audit` ([SKILL.md](./skills/engineering/test-audit/SKILL.md)) | `engineering` | Diagnose test harness flaws, pyramid inversion, and low-signal tests via the two-edit behavior bar (report-first, optional approved cleanup) | [pstack/principle-test-behavior-not-implementation](https://github.com/cursor/plugins/tree/main/pstack/skills/principle-test-behavior-not-implementation), [pstack/tdd](https://github.com/cursor/plugins/tree/main/pstack/skills/tdd) |
-| `/no-prose` ([SKILL.md](./skills/engineering/no-prose/SKILL.md)) | `engineering` | Audit agent-facing prose and ADR docs, move enforceable rules into checks, protect low-frequency runbooks and external sources, and prune surviving text by blinded ablation | [pstack/no-prose](https://github.com/cursor/plugins/tree/main/pstack/skills/no-prose) |
+| `/no-prose` ([SKILL.md](./skills/engineering/no-prose/SKILL.md)) | `engineering` | Audit agent-facing docs, skills, rules, and ADRs from a current frontier-model perspective: retire stale crutches and redundant wrapper carriers, fix doc-vs-code contradictions, move enforceable rules into checks, and use opt-in targeted ablation only for disputed units | [pstack/no-prose](https://github.com/cursor/plugins/tree/main/pstack/skills/no-prose) |
 | `/write-adr` ([SKILL.md](./skills/engineering/write-adr/SKILL.md)) | `engineering` | Record, replace, or retire a high-bar ADR for an irreducible, hard-to-reverse architectural tradeoff that code, types, and tests cannot express | Original |
 | `/setup-repo` ([SKILL.md](./skills/engineering/setup-repo/SKILL.md)) | `engineering` | Set up new or existing repos on the minimal capability baseline: executable quality checks, CI parity, tracker CLI checks, and a lean root `AGENTS.md` with zero default prose scaffolds | Diverged local |
-| `/rebuild-repo` ([SKILL.md](./skills/engineering/rebuild-repo/SKILL.md)) | `engineering` | Audit an existing repo's engineering foundations (test isolation, environment parity, CI permissions, bloated custom scripts), agent prose, and ADRs, then run a subtraction-first rebuild | Original (orchestrates `setup-repo`, `correct`, `no-prose`, `write-adr`, `test-audit`, `comment-audit`) |
+| `/rebuild-repo` ([SKILL.md](./skills/engineering/rebuild-repo/SKILL.md)) | `engineering` | Audit an existing repo from a current frontier-model perspective (test isolation, environment parity, CI permissions, bloated custom scripts, stale AI crutches, contradicting docs, and ADRs), then run a subtraction-first rebuild | Original (orchestrates `setup-repo`, `correct`, `no-prose`, `write-adr`, `test-audit`, `comment-audit`) |
 | `/report-skill-issue` ([SKILL.md](./skills/engineering/report-skill-issue/SKILL.md)) | `engineering` | Collect real-world `puquan-skills` defects or friction from any host project, diagnose structural/deletion/script fixes first, sanitize, and submit to `Puquan/puquan-skills` after approval | Original |
 | `/ui-polish` ([SKILL.md](./skills/frontend/ui-polish/SKILL.md)) | `frontend` | Unified frontend polish router covering component vs page scope, read-only audit, UI unslop, keyboard, skeletons, first-load bundle/fonts, and a `compare.html` generator | Original (routes to sibling frontend skills) |
 | `/prototype` ([SKILL.md](./skills/frontend/prototype/SKILL.md)) | `frontend` | Build 3-5 working UI variants on an isolated dev-only route behind a live floating picker with hybrid promotion | [emilkowalski/prototype](https://github.com/emilkowalski/skills/tree/main/skills/prototype) |
@@ -106,7 +106,7 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 
 Skills in this repository build on or synthesize work from these open-source projects:
 
-- **[Emil Kowalski: `emilkowalski/skills`](https://github.com/emilkowalski/skills)** (MIT): design engineering craft, animation physics, `prototype` picker, `break-ui`, `fix-layout-shift`, `mobile-native`, and `pick-ui-library`.
+- **[Emil Kowalski: `emilkowalski/skills`](https://github.com/emilkowalski/skills)** (MIT): design engineering craft, animation physics & auditing (`improve-animations`), `prototype` picker, `break-ui`, `fix-layout-shift`, `mobile-native`, `pick-ui-library`, and `learn-taste`.
 - **[Lauren Tan (`@poteto`) & Cursor: `cursor/plugins` (`pstack`)](https://github.com/cursor/plugins/tree/main/pstack)** (MIT): `unslop` rule density, `no-comments`, `no-prose` ablation audit, `correct` safeguard loop, adversarial verification, and behavior-testing bar.
 - **[Tw93: `tw93/Waza`](https://github.com/tw93/Waza)** (MIT): Chinese/English editorial stance (`Voice > Rules`, `Material Gate`) and deterministic CJK/Latin punctuation checking.
 - **[Ninehills: `ninehills/skills`](https://github.com/ninehills/skills)** (MIT): Herdr (`hc`) persistent interactive terminal multi-CLI orchestration and drift-control patterns.
