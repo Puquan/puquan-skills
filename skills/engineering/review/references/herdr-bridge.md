@@ -1,6 +1,6 @@
 # Herdr Cross-Vendor Bridge (`hc`)
 
-Read this file only when `/review` dispatches one or more cross-vendor reviewers through **Herdr** (`hc` persistent interactive terminals). Never use this bridge when the current host's native subagent already provides the requested cross-vendor model cleanly.
+Read this file only when `/review` dispatches one or more cross-vendor reviewers through **Herdr** (`hc` persistent interactive terminals). Prefer the host's native cross-vendor subagent when it already provides the requested model cleanly, unless the user explicitly chooses a Herdr CLI/subscription channel.
 
 ## 1. Preconditions & Discovery
 

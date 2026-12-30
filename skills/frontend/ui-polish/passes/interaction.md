@@ -49,7 +49,7 @@ List every screen/control that passed cleanly, plus any flow requiring live brow
 
 ### Steps
 1. **Inventory every Skeleton** in scope and map each one to its loaded counterpart component.
-2. **Measure real loaded UI** using Playwright or `agent-browser` (`getBoundingClientRect()` and computed `lineHeight` / `gap` / `padding` / `borderRadius`) across:
+2. **Measure real loaded UI** using the harness's browser automation tool or Playwright (`getBoundingClientRect()` and computed `lineHeight` / `gap` / `padding` / `borderRadius`) across:
    - Target widths (`1440` and `390` for pages; real container width + `320` for components).
    - Representative states (single-line vs multi-line titles, populated rows, optional badges/avatars).
 3. **Capture Before screenshots** comparing the current Skeleton state against the loaded state into `.tmp/ui-polish/<run>/before/`.

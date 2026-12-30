@@ -26,7 +26,7 @@ Out of scope (route out immediately):
 
 Infer **Scope** (`组件级` vs `页面/全站级`), **Target** (file/component/route), and **Pass(es)** directly from the user's message when given (e.g. `/ui-polish 键盘 /settings`, `/ui-polish MemberCard.tsx`, `/ui-polish 体检`).
 
-When omitted or ambiguous, ask in **Chinese** (using the structured question tool when available, or a compact numbered menu) in **one round**:
+When omitted or ambiguous, ask in **Chinese** using a **compact numbered menu** (since pass lists exceed typical 4-option structured-question limits; use the harness's interactive question tool only when narrowing ≤4 choices, e.g., scope first):
 1. **粒度与目标**：`组件级`（单组件/弹窗/卡片/表单）还是 `页面 / 全站级`（路由/流程/上线前），以及具体路径或路由。
 2. **情景选择**（按粒度只展示对应选项，支持多选）：
 

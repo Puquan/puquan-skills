@@ -9,7 +9,7 @@ Loaded on demand from [`../SKILL.md`](../SKILL.md). Follow the parent skill's Pr
 **Best for:** Page/App (also works on a component mounted in a page).
 
 ### Steps
-1. **Capture Before baseline** in a real browser (`agent-browser` or Playwright) across:
+1. **Capture Before baseline** in a real browser (using the harness's browser automation tool or Playwright) across:
    - Desktop (`1440×900`), tablet (`768×1024` when responsive breakpoints exist), and mobile (`390×844`).
    - Touch emulation enabled on mobile width.
    - Throttled network (3G / Slow 4G) with cache disabled on initial load.
@@ -59,7 +59,7 @@ Loaded on demand from [`../SKILL.md`](../SKILL.md). Follow the parent skill's Pr
 **Safety valve:** diagnose and propose the token scale first; stop for user approval before rewriting styles.
 
 ### Steps
-1. **Audit live visuals first**: run the app, open every target page in Chrome/Playwright, and capture Before screenshots at `1440` and `390` into `.tmp/ui-polish/<run>/before/`.
+1. **Audit live visuals first**: run the app, open every target page in a real browser (browser automation tool or Playwright), and capture Before screenshots at `1440` and `390` into `.tmp/ui-polish/<run>/before/`.
 2. **Name the 5 biggest problems**: list the top 5 hierarchy and density problems (e.g. competing visual weights, inconsistent card padding, too many font sizes, noisy accent colors, weak figure-ground separation).
 3. **Define a tight scale** (aligning with the repo's existing design system if one exists; otherwise proposing a clean local scale):
    - **Spacing scale** (e.g. `4 / 8 / 12 / 16 / 24 / 32 / 48px`)

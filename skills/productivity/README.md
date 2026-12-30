@@ -9,5 +9,5 @@ Plain-language human alignment, concrete decision framing, prose hygiene, and ag
 
 ## User-invoked
 
-- **[shape](./shape/SKILL.md)**: Clarify messy ideas, unfamiliar domains, or pasted references in plain language via interactive `ask_user`, verbatim contract grounding, and dated primary-source checks before building or persisting a durable doc.
+- **[shape](./shape/SKILL.md)**: Clarify messy ideas, unfamiliar domains, or pasted references in plain language via interactive questions, verbatim contract grounding, and dated primary-source checks before building or persisting a durable doc.
 - **[unslop](./unslop/SKILL.md)**: Strip AI tells from Chinese/English prose, docs, release/social copy, and PPTX decks (`gate.py` included).

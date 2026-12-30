@@ -16,7 +16,7 @@ Run independent, cross-vendor adversarial review—and optionally a bounded `Rev
 2. **Scope Hygiene circuit-breaker (Code)**: inspect `git diff --stat` and commit log first. If the branch visibly mixes hundreds of unrelated bulk-formatting/cleanup files with core logic, emit `Blocker: Scope Contamination` and recommend splitting before spending cross-model tokens (continue only if the user explicitly asks to review the combined diff).
 3. **Restate intent**: summarize the goal and hard invariants in 2–4 plain sentences (from conversation, linked issue/PRD, or prompt). If intent is unclear, clarify before fanning out.
 
-## 2. Dynamic Runtime Probe & User Confirmation (`ask_user`)
+## 2. Dynamic Runtime Probe & User Confirmation
 
 Never hardcode stale model slugs. Before fanning out, silently probe what is actually available right now:
 
@@ -25,7 +25,7 @@ Never hardcode stale model slugs. Before fanning out, silently probe what is act
 3. **Herdr bridge availability**: check whether `$HC_TERMINAL_ID` is set and `hc` is in `PATH`; if so, run `hc templates` and `command -v claude codex agy pi opencode grok` to see live installed CLIs/templates.
 4. **Saved user preference (optional)**: check `~/.agents/review-defaults.md` if present (read-only peek to pre-fill the recommended default—never write into business repos).
 
-Unless the user already specified both reviewer and mode in their invoking prompt, ask **once** via `ask_user`:
+Unless the user already specified both reviewer and mode in their invoking prompt, ask **once** via the harness's interactive question tool (or concise numbered options when unavailable):
 
 - **Q1 — Reviewer channel & seats** (pre-select the strongest detected **different-vendor** option or saved default as Recommended):
   - **1-seat Cross-Vendor Review** (routine changes): 1 strong different-vendor model/CLI via native multi-provider subagent OR Herdr CLI (user may pick Herdr even inside a multi-provider host if they prefer a specific CLI/subscription).
@@ -39,7 +39,7 @@ After the user's first custom choice (when `~/.agents/review-defaults.md` does n
 
 ## 3. Fan Out Adversarial Reviewers (Evidence-Only Proof Bar)
 
-- **Native channel**: spawn fresh-context subagent(s) with the chosen cross-vendor model; use isolated `git worktree` when reviewing code so reviewers can run real repros without dirtying the working tree (copy scoped uncommitted changes in).
+- **Native channel**: spawn fresh-context subagent(s) with the chosen cross-vendor model; use isolated `git worktree` for committed code diffs so reviewers can run real repros without dirtying the working tree (built-in subagent worktree isolation starts from `HEAD` and cannot see uncommitted changes—for uncommitted diffs, create a temporary worktree with the scoped diff applied or pass the full diff to a read-only reviewer).
 - **Herdr channel**: read [`references/herdr-bridge.md`](./references/herdr-bridge.md) and follow its exact `hc run --bg`, `first_message.sent`, `hc wait --children`, and `hc kill && hc rm` protocol.
 
 Every reviewer brief must include the target, restated intent, any on-demand criteria triggered below, and these **non-negotiable proof rules**:
