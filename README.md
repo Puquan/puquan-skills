@@ -2,17 +2,17 @@
 
 **简体中文** | [English](./README.en.md)
 
-个人维护的 AI Agent 技能仓库，共 24 个公开技能，聚焦 AI 编程时代真正的两个瓶颈：**用朴素人话拉齐人的认知与意图**（上游），以及**用可执行机检与跨模型对抗收敛持续防腐烂**（下游），让人不必逐行读代码和文档也能信任最终产品。5 个高频基础技能保留模型自动触发（model-invoked），其余 19 个专项工作流统一设置 `disable-model-invocation: true`，常驻上下文预算由 `scripts/check-skills.py` 机械强制。
+个人维护的 AI Agent 技能仓库，共 23 个公开技能，聚焦 AI 编程时代真正的两个瓶颈：**用朴素人话拉齐人的认知与意图**（上游），以及**用可执行机检与跨模型对抗收敛持续防腐烂**（下游），让人不必逐行读代码和文档也能信任最终产品。4 个高频基础技能保留模型自动触发（model-invoked），其余 19 个专项工作流统一设置 `disable-model-invocation: true`，常驻上下文预算由 `scripts/check-skills.py` 机械强制。
 
 仓库结构与维护约定：
 
-- `skills/<bucket>/<name>/` 存放全部公开技能，按 [`engineering`](./skills/engineering/README.md)（9）、[`frontend`](./skills/frontend/README.md)（11）、[`productivity`](./skills/productivity/README.md)（4）三个目录分组，兼容 `npx skills add` 与本地目录软链。
+- `skills/<bucket>/<name>/` 存放全部公开技能，按 [`engineering`](./skills/engineering/README.md)（9）、[`frontend`](./skills/frontend/README.md)（10）、[`productivity`](./skills/productivity/README.md)（4）三个目录分组，兼容 `npx skills add` 与本地目录软链。
 - `.agents/skills/` 存放仓库自用维护技能（`sync-upstreams`、`eval-skill`），不会发布，也不会被软链到全局技能目录。
 - `upstreams.json` 记录各技能的上游仓库、同步水印与本地定制约束；修改技能目录或元数据后，运行 `./scripts/check-skills.py` 校验 frontmatter、常驻与体量预算、索引一致性及相对链接，运行 `./scripts/link-skills.sh --clean` 同步软链并清理失效链接。
 
-## 技能列表（共 24 个）
+## 技能列表（共 23 个）
 
-### 自动触发（Model-invoked，5 个）
+### 自动触发（Model-invoked，4 个）
 
 在相关场景下由模型自动激活，总数与描述总字符受 `check-skills.py` 硬上限约束。
 
@@ -20,7 +20,6 @@
 | :--- | :--- | :--- | :--- |
 | [correct](./skills/engineering/correct/SKILL.md) | `engineering` | 将跨独立任务反复出现的同类失误固化为可维护防线，区分规则合法性与机械强制路径 | [pstack/correct](https://github.com/cursor/plugins/tree/main/pstack/skills/correct) |
 | [emil-design-eng](./skills/frontend/emil-design-eng/SKILL.md) | `frontend` | 前端 UI 工艺、微交互、缓动与时长选择及多元素编排，合并了 `choreograph` 核心规则 | [emilkowalski/skills](https://github.com/emilkowalski/skills)（`emil-design-eng` + `choreograph`） |
-| [modern-web-guidance](./skills/frontend/modern-web-guidance/SKILL.md) | `frontend` | 写前端代码前先查最新的 HTML、CSS 与 Web API 规范，避免沿用过时写法 | [googlechrome/modern-web-guidance](https://github.com/googlechrome/modern-web-guidance) |
 | [plain-decision](./skills/productivity/plain-decision/SKILL.md) | `productivity` | 把满是术语的技术或产品方案翻成直白话与具体后果，对比后再拍板 | 自建 |
 | [writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md) | `productivity` | 面向 2026 前沿模型的 `SKILL.md`、`AGENTS.md` 与 `CLAUDE.md` 编写与裁剪准则（结构/脚本优先、自由度分级、渐进披露与实证减法） | 自建演进（综合 2026 官方指南与实证研究） |
 
@@ -111,7 +110,6 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 - **[Emil Kowalski: `emilkowalski/skills`](https://github.com/emilkowalski/skills)**（MIT）：设计工程工艺、动效物理规范、`prototype` 切换器、`break-ui`、`fix-layout-shift`、`mobile-native` 与 `pick-ui-library`。
 - **[Lauren Tan (`@poteto`) & Cursor: `cursor/plugins` (`pstack`)](https://github.com/cursor/plugins/tree/main/pstack)**（MIT）：`unslop` 规则密度、`no-comments`、`no-prose` 消融审计、`correct` 防线固化、跨模型实证红队与行为测试标尺。
 - **[Tw93: `tw93/Waza`](https://github.com/tw93/Waza)**（MIT）：中英文写作立场（`Voice > Rules`、`Material Gate`）与确定性中英文标点排版校验。
-- **[Google Chrome: `modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance)**（Apache-2.0）：现代 HTML、CSS 与 Web API 最佳实践。
 - **[Ninehills: `ninehills/skills`](https://github.com/ninehills/skills)**（MIT）：Herdr（`hc`）持久交互终端多 CLI 编排与反漂移收敛思路。
 
 许可证：[MIT](./LICENSE)

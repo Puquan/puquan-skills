@@ -32,17 +32,6 @@
         "skills"
       ],
       "last_scanned_sha": "5fcfccf136b785556253bf104afabbed235ef099"
-    },
-    "chrome-web-guidance": {
-      "repo": "https://github.com/googlechrome/modern-web-guidance.git",
-      "branch": "main",
-      "author": "Google Chrome",
-      "license": "Apache-2.0",
-      "url": "https://github.com/googlechrome/modern-web-guidance",
-      "skills_roots": [
-        "skills"
-      ],
-      "last_scanned_sha": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0"
     }
   },
   "skills": {
@@ -230,22 +219,6 @@
           "to_sha": "8660acef2380863cd8a6f40febd208e4f396d0d2",
           "date": "2026-12-15",
           "reason": "Upstream emilkowalski afa942f only appends aiforui.dev docs/marketing footer links."
-        }
-      ]
-    },
-    "modern-web-guidance": {
-      "local_path": "skills/frontend/modern-web-guidance",
-      "invocation": "model",
-      "relationship": "upstream-mirror",
-      "local_customizations": "Tracks GoogleChrome/modern-web-guidance (skills/modern-web-guidance).",
-      "sources": [
-        {
-          "upstream": "chrome-web-guidance",
-          "paths": [
-            "skills/modern-web-guidance"
-          ],
-          "last_synced_sha": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
-          "last_synced_at": "2026-12-15"
         }
       ]
     },

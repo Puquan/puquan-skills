@@ -91,8 +91,6 @@ class TestCheckSkills(unittest.TestCase):
         errors, skills = check_skills.check_repo(REPO_ROOT)
         self.assertEqual(errors, [])
         self.assertGreater(len(skills), 0)
-        # Multiline YAML block description in modern-web-guidance must parse to real text, not "|"
-        self.assertGreater(skills["modern-web-guidance"]["description_chars"], 100)
 
     def test_parses_multiline_yaml_descriptions(self) -> None:
         with tempfile.TemporaryDirectory() as td:

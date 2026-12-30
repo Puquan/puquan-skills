@@ -5,7 +5,6 @@ Design engineering, web platform APIs, prototyping, worst-case stress testing, a
 ## Model-invoked
 
 - **[emil-design-eng](./emil-design-eng/SKILL.md)**: UI polish, micro-interactions, easing/timing rules, and multi-element choreography.
-- **[modern-web-guidance](./modern-web-guidance/SKILL.md)**: Search up-to-date HTML, CSS, and Web API guidance before building UI.
 
 ## User-invoked
 

@@ -2,17 +2,17 @@
 
 [简体中文](./README.md) | **English**
 
-Personal curated collection of 24 AI agent skills focused on the two real bottlenecks in AI software engineering: **(1) aligning human intent & bridging domain knowledge gaps in plain language** before building, and **(2) preventing code and doc rot** through executable repo gates and cross-model adversarial review—so humans can trust the shipped product without reading every line of code or docs. 5 high-frequency skills remain model-invoked; the other 19 specialized workflows set `disable-model-invocation: true`, with always-on budgets mechanically enforced by `scripts/check-skills.py`.
+Personal curated collection of 23 AI agent skills focused on the two real bottlenecks in AI software engineering: **(1) aligning human intent & bridging domain knowledge gaps in plain language** before building, and **(2) preventing code and doc rot** through executable repo gates and cross-model adversarial review—so humans can trust the shipped product without reading every line of code or docs. 4 high-frequency skills remain model-invoked; the other 19 specialized workflows set `disable-model-invocation: true`, with always-on budgets mechanically enforced by `scripts/check-skills.py`.
 
 Repository layout and maintenance conventions:
 
-- `skills/<bucket>/<name>/` holds all published skills across [`engineering`](./skills/engineering/README.md) (9), [`frontend`](./skills/frontend/README.md) (11), and [`productivity`](./skills/productivity/README.md) (4), compatible with `npx skills add` and local symlinks.
+- `skills/<bucket>/<name>/` holds all published skills across [`engineering`](./skills/engineering/README.md) (9), [`frontend`](./skills/frontend/README.md) (10), and [`productivity`](./skills/productivity/README.md) (4), compatible with `npx skills add` and local symlinks.
 - `.agents/skills/` holds repo-only maintenance skills (`sync-upstreams`, `eval-skill`); they are never published or symlinked into global skill directories.
 - `upstreams.json` tracks upstream repositories, sync watermarks, and local guardrails. After editing skills or metadata, run `./scripts/check-skills.py` to verify frontmatter, context/size budgets, catalog parity, and relative links, and run `./scripts/link-skills.sh --clean` to refresh symlinks and prune broken links.
 
-## Skills catalog (24 total)
+## Skills catalog (23 total)
 
-### Model-invoked (5 skills)
+### Model-invoked (4 skills)
 
 Active automatically when relevant, with count and total description characters mechanically capped by `check-skills.py`.
 
@@ -20,7 +20,6 @@ Active automatically when relevant, with count and total description characters 
 | :--- | :--- | :--- | :--- |
 | [correct](./skills/engineering/correct/SKILL.md) | `engineering` | Turn evidenced repeated mistakes into maintainable safeguards, separating rule legitimacy from mechanical enforcement | [pstack/correct](https://github.com/cursor/plugins/tree/main/pstack/skills/correct) |
 | [emil-design-eng](./skills/frontend/emil-design-eng/SKILL.md) | `frontend` | UI craft, micro-interactions, easing/timing decisions, and multi-element choreography (with core `choreograph` rules folded in) | [emilkowalski/skills](https://github.com/emilkowalski/skills) (`emil-design-eng` + `choreograph`) |
-| [modern-web-guidance](./skills/frontend/modern-web-guidance/SKILL.md) | `frontend` | Query current HTML, CSS, and Web API best practices before writing frontend code | [googlechrome/modern-web-guidance](https://github.com/googlechrome/modern-web-guidance) |
 | [plain-decision](./skills/productivity/plain-decision/SKILL.md) | `productivity` | Translate jargon-heavy technical or product choices into plain language and concrete consequences before deciding | Original |
 | [writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md) | `productivity` | Modern 2026 authoring & pruning guide for `SKILL.md`, `AGENTS.md`, and `CLAUDE.md` (structure/scripts first, degrees of freedom, progressive disclosure, empirical pruning) | Local evolution (2026 primary sources) |
 
@@ -111,7 +110,6 @@ Skills in this repository build on or synthesize work from these open-source pro
 - **[Emil Kowalski: `emilkowalski/skills`](https://github.com/emilkowalski/skills)** (MIT): design engineering craft, animation physics, `prototype` picker, `break-ui`, `fix-layout-shift`, `mobile-native`, and `pick-ui-library`.
 - **[Lauren Tan (`@poteto`) & Cursor: `cursor/plugins` (`pstack`)](https://github.com/cursor/plugins/tree/main/pstack)** (MIT): `unslop` rule density, `no-comments`, `no-prose` ablation audit, `correct` safeguard loop, adversarial verification, and behavior-testing bar.
 - **[Tw93: `tw93/Waza`](https://github.com/tw93/Waza)** (MIT): Chinese/English editorial stance (`Voice > Rules`, `Material Gate`) and deterministic CJK/Latin punctuation checking.
-- **[Google Chrome: `modern-web-guidance`](https://github.com/googlechrome/modern-web-guidance)** (Apache-2.0): modern HTML, CSS, and Web API best practices.
 - **[Ninehills: `ninehills/skills`](https://github.com/ninehills/skills)** (MIT): Herdr (`hc`) persistent interactive terminal multi-CLI orchestration and drift-control patterns.
 
 License: [MIT](./LICENSE)
