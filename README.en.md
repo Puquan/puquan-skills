@@ -66,7 +66,7 @@ npx skills@latest add Puquan/puquan-skills --skill review
 
 ### 2. Local symlink workflow
 
-For ongoing maintenance or local edits, clone the repo and run the symlink script. By default it symlinks every published skill into `~/.agents/skills` and `~/.claude/skills` (covering Pi, Antigravity, Codex, Cursor, OpenCode, and Claude Code) so edits or `git pull` take effect immediately:
+For ongoing maintenance or local edits, clone the repo and run the symlink script. By default it symlinks every published skill into `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills` (covering Pi, Codex, Cursor, OpenCode, Claude Code, and Google Antigravity) so edits or `git pull` take effect immediately:
 
 ```bash
 git clone https://github.com/Puquan/puquan-skills.git

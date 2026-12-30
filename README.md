@@ -66,7 +66,7 @@ npx skills@latest add Puquan/puquan-skills --skill review
 
 ### 2. 本地克隆并软链
 
-适合持续维护或本地修改。运行软链脚本后，全部公开技能默认软链至 `~/.agents/skills` 与 `~/.claude/skills`，覆盖 Pi、Antigravity、Codex、Cursor、OpenCode 与 Claude Code，本地编辑或 `git pull` 即时生效：
+适合持续维护或本地修改。运行软链脚本后，全部公开技能默认软链至 `~/.agents/skills`、`~/.claude/skills` 与 `~/.gemini/config/skills`，覆盖 Pi、Codex、Cursor、OpenCode、Claude Code 与 Google Antigravity，本地编辑或 `git pull` 即时生效：
 
 ```bash
 git clone https://github.com/Puquan/puquan-skills.git

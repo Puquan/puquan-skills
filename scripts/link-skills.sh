@@ -3,8 +3,9 @@ set -euo pipefail
 shopt -s nullglob dotglob
 
 # Symlinks every published skill in this repository into local agent skill directories:
-#   - ~/.agents/skills (Pi, Antigravity, Codex, Cursor, OpenCode, etc.)
+#   - ~/.agents/skills (Pi, Codex, Cursor, OpenCode, etc.)
 #   - ~/.claude/skills (Claude Code)
+#   - ~/.gemini/config/skills (Google Antigravity)
 #
 # Usage:
 #   ./scripts/link-skills.sh                 # validate, link all skills, prune stale repo links & .DS_Store
@@ -28,7 +29,7 @@ Usage: link-skills.sh [options]
 
 Options:
   --clean          Also remove broken symlinks pointing outside this repo
-  --dest <dir>     Target skills directory (repeatable; defaults to ~/.agents/skills and ~/.claude/skills)
+  --dest <dir>     Target skills directory (repeatable; defaults to ~/.agents/skills, ~/.claude/skills, and ~/.gemini/config/skills)
   --repo <dir>     Repository root (defaults to parent of scripts/)
   --skip-check     Skip running scripts/check-skills.py before linking
   -v, --verbose    Print every linked skill
@@ -74,7 +75,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ ${#DESTS[@]} -eq 0 ]]; then
-  DESTS=("$HOME/.agents/skills" "$HOME/.claude/skills")
+  DESTS=("$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.gemini/config/skills")
 fi
 
 if [[ "$SKIP_CHECK" == false && -f "$REPO/scripts/check-skills.py" ]]; then
